@@ -441,7 +441,7 @@
     ['طقم إحرام','طقم إحرام كامل بحقيبته',85,'ihram',4],];
   window.__zSWP=SWP;window.__zSWCATS=SWCATS;
   window.__zOpen=function(n){try{var d=f.contentDocument,w=f.contentWindow,x=SWP.filter(function(p){return p[0]===n})[0];if(!x)return;
-    w.__zprod={t:x[0],s:x[1],p:String(x[2]),i:'img/cut/'+x[3]+'.png'};try{w.sessionStorage.setItem('zprod',JSON.stringify(w.__zprod))}catch(e){}
+    w.__zprod={t:x[0],s:x[1],p:String(x[2]),i:(window.__zPHOTO&&window.__zPHOTO[x[0]])||'img/cut/'+x[3]+'.png'};try{w.sessionStorage.setItem('zprod',JSON.stringify(w.__zprod))}catch(e){}
     if((w.location.hash||'')!=='#product')w.location.hash='product';zsync(d,w);w.scrollTo(0,0)}catch(e){}};
   function swiper(d,w){
     var h=arr(d.querySelectorAll('h1,h2,h3')).filter(function(e){return (e.__zswH||norm(e.textContent)==='وصل حديثا')&&!e.closest('.s-product-card-entry')})[0];if(!h)return;
@@ -864,6 +864,18 @@
       +'<p class="th">شكرا لاختياركم زاد الضيف</p>';
     box.parentElement.insertBefore(z,box);imp(box,'display','none');
   }
+  /* صور منتجات حقيقية (مثل قاصد الحرم) بدال الصور المقصوصة */
+  var PHOTO={'سقيا ماء':'img/ph/water.jpg'};window.__zPHOTO=PHOTO;
+  var PHCSS='.s-product-card-entry.zphoto .s-product-card-image img{position:absolute!important;inset:0!important;margin:0!important;max-width:none!important;border-radius:999px 999px 10px 10px!important;transform:none!important;object-fit:cover!important;padding:0!important;width:100%!important;height:100%!important;filter:none!important;background:none!important}'
+    +'.zcs .zc.zphoto i::before,.zcs .zc.zphoto i::after{display:none!important}.zcs .zc.zphoto>i{margin:0 -12px 10px!important;width:calc(100% + 24px)!important;height:clamp(200px,19vw,240px)!important;overflow:hidden;border-bottom:4px solid #b88458}.zcs .zc.zphoto>i img{width:100%!important;height:100%!important;object-fit:cover;filter:none!important;margin:0!important}.zcs .zc.zphoto:hover>i img{scale:1.06}';
+  function photos(d){
+    if(!d.getElementById('zphoto-css')){var st=d.createElement('style');st.id='zphoto-css';st.textContent=PHCSS;d.head.appendChild(st)}
+    arr(d.querySelectorAll('.s-product-card-entry,.zcs .zc')).forEach(function(c){
+      var t=c.querySelector('.s-product-card-content-title,b');if(!t)return;var u=PHOTO[norm(t.textContent)];if(!u)return;
+      var im=c.querySelector('.s-product-card-image img,i img');if(!im)return;c.classList.add('zphoto');
+      if(im.getAttribute('src')!==u){im.removeAttribute('srcset');im.removeAttribute('data-src');im.src=u;im.__cut=1}if(c.classList.contains('s-product-card-entry')){imp(im,'padding','0');imp(im,'object-fit','cover');imp(im,'width','100%');imp(im,'height','100%')}
+    });
+  }
   function fixImgs(d){
     arr(d.querySelectorAll('.s-product-card-entry:not(.zadd)')).forEach(function(c){
       if(c.__zfi)return;var t=c.querySelector('.s-product-card-content-title');if(!t||key(t.textContent)!==key('مصحف باسم من تحب'))return;
@@ -1143,7 +1155,7 @@
     try{
       var d=f.contentDocument,w=f.contentWindow;if(!d||!d.body||!d.head)return;
       try{if(window.__zadChat)window.__zadChat(d,w)}catch(e){}
-      [function(){cutouts(d)},function(){cats(d)},function(){addCats(d)},function(){wheel(d,w)},function(){steps(d)},function(){trust(d)},function(){placeholders(d,w)},function(){prices(d)},function(){altCards(d)},function(){topTags(d)},function(){cta(d)},function(){swiper(d,w)},function(){prodHero(d)},function(){prodCards(d)},function(){footer(d,w)},function(){reviews(d,w)},function(){catSecs(d,w)},function(){proof(d,w)},function(){shopMode(d,w)},function(){ptools()},function(){pframe()},function(){offerBanner(d,w)},function(){mob(d)},function(){fitTitles(d,w)},function(){discounts(d)},function(){feedback(d,w)},function(){about(d)},function(){pages(d)},function(){fixImgs(d)},function(){allProducts(d,w)},function(){noBox(d)},function(){hideHero(d)},function(){marq(d,w)},function(){vfab(d)},function(){prodInit(d,w)},function(){prodApply(d,w)},function(){clean(d)}].forEach(function(fn){try{fn()}catch(e){}});
+      [function(){cutouts(d)},function(){cats(d)},function(){addCats(d)},function(){wheel(d,w)},function(){steps(d)},function(){trust(d)},function(){placeholders(d,w)},function(){prices(d)},function(){altCards(d)},function(){topTags(d)},function(){cta(d)},function(){swiper(d,w)},function(){prodHero(d)},function(){prodCards(d)},function(){footer(d,w)},function(){reviews(d,w)},function(){catSecs(d,w)},function(){proof(d,w)},function(){shopMode(d,w)},function(){ptools()},function(){pframe()},function(){offerBanner(d,w)},function(){mob(d)},function(){fitTitles(d,w)},function(){discounts(d)},function(){feedback(d,w)},function(){about(d)},function(){pages(d)},function(){fixImgs(d)},function(){photos(d)},function(){allProducts(d,w)},function(){noBox(d)},function(){hideHero(d)},function(){marq(d,w)},function(){vfab(d)},function(){prodInit(d,w)},function(){prodApply(d,w)},function(){clean(d)}].forEach(function(fn){try{fn()}catch(e){}});
       arr(d.querySelectorAll('h1,h2,h3,h4')).forEach(function(e){if(norm(e.textContent)==='ثلاث خطوات وتوصل هديتك'){center(e,w);e.classList.add('zt');var tn0=arr(e.childNodes).filter(function(n){return n.nodeType===3&&n.nodeValue.trim()})[0],k0=KASH[norm(e.textContent)];if(tn0&&k0&&tn0.nodeValue.indexOf('\u0640')<0)tn0.nodeValue=k0}});
       var h=arr(d.querySelectorAll('h1,h2,h3,h4')).filter(function(e){return norm(e.textContent)===TITLE})[0];
       if(!h)return;
