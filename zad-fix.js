@@ -682,7 +682,7 @@
   /* أقسام التصنيفات بالرئيسية: بنر مقوس + منتجات القسم بشكل «القبة» في شريط يسحب */
   var CSBN={1:'img/bn/05.jpg',2:'img/bn/01.jpg',3:'img/bn/06.jpg',4:'img/bn/03.jpg'};
   var CSTX={1:'ماء وتمر ووجبات توصل لضيوف الرحمن باسمك',2:'مصاحف وسجاد وسبح ومساويك تهدى باسم من تحب',3:'كل اللي يحتاجه الحاج والمعتمر في طريقه',4:'هدايا مرتبة وجاهزة تقدم لضيوف الرحمن'};
-  var CSCSS='.zcs{direction:rtl;margin:34px 0 0}.zcs *{box-sizing:border-box}'
+  var CSCSS='.zcs{direction:rtl;margin:34px 0 0}.zcs .bn{display:none!important}.zcs~section:has(>#zsw){display:none!important}.zcs .zg.zg{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;overflow:visible!important;max-width:1280px;cursor:default}@media(max-width:1023px){.zcs .zg.zg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}.zcs *{box-sizing:border-box}'
     +'.zcs .bn{position:relative;overflow:hidden;background:#425548 left center/cover no-repeat;min-height:clamp(190px,19vw,270px);display:flex;align-items:center;justify-content:center;text-align:center;border-radius:50% 50% 22px 22px/clamp(70px,9vw,150px) clamp(70px,9vw,150px) 22px 22px}'
     +'.zcs .bn::before{content:"";position:absolute;inset:0;background:rgba(58,76,64,.72)}'
     +'.zcs .bn.np::before{background:radial-gradient(circle at 50% 0,#62796a,#425548 70%)}'
@@ -1037,7 +1037,7 @@
       if(CSBN[g])z.querySelector('.bn').style.backgroundImage='url('+CSBN[g]+')';
       z.querySelector('h3').textContent=SWCATS[g];z.querySelector('p').textContent=CSTX[g];
       z.querySelector('.all').onclick=function(){var na=d.querySelector('#zh .zh2 a[data-t="كل الهدايا"]');if(na){na.click();w.__zCat=g;w.__zOffers=0;try{w.scrollTo(0,0)}catch(e){}return}var tb=sw.querySelector('.tabs a[data-g="'+g+'"]');if(tb)tb.click();var zh=d.getElementById('zh');w.scrollTo({top:sw.getBoundingClientRect().top+w.pageYOffset-((zh?zh.offsetHeight:0)+16),behavior:'smooth'})};
-      var gr=z.querySelector('.zg'),items=SWP.filter(function(p){return p[4]===g});if(items.length<4)gr.classList.add('zctr');
+      var gr=z.querySelector('.zg'),z1=d.querySelector('.zcs');if(g===1){var tt=sec.querySelector('.s-block__title');if(tt){tt=tt.cloneNode(true);var ta=tt.querySelector('a');if(ta)ta.remove();z.insertBefore(tt,gr)}}else if(z1){gr=z1.querySelector('.zg');z.style.display='none'}var items=SWP.filter(function(p){return p[4]===g});if(items.length<4)gr.classList.add('zctr');
       items.forEach(function(p){var c=d.createElement('div');c.className='zc';c.innerHTML='<i><img alt=""></i><b></b><small></small><span class="zpr"></span><a class="zad"></a>';
         c.querySelector('img').src='img/cut/'+p[3]+'.png';c.querySelector('b').textContent=p[0];c.querySelector('small').textContent=p[1];c.querySelector('.zpr').textContent=p[2]+' ر.س';
         var real=allCards.filter(function(k){var t=k.querySelector('.s-product-card-content-title');return t&&key(norm(t.textContent))===key(p[0])})[0],btn=real&&(real.querySelector('[data-add]')||real.querySelector('button:not(.s-product-card-wishlist-btn)'));
