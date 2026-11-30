@@ -865,7 +865,7 @@
     box.parentElement.insertBefore(z,box);imp(box,'display','none');
   }
   /* صور منتجات حقيقية (مثل قاصد الحرم) بدال الصور المقصوصة */
-  var PHOTO={'سقيا ماء':'img/ph/water.jpg','كرسي متحرك':'img/ph/wheelchair.jpg','طقم إحرام':'img/ph/ihram.jpg','كرسي صلاة قابل للطي':'img/ph/chair.jpg','قرآن كريم':'img/ph/quran.jpg','سجادة صلاة':'img/ph/rugs.jpg','مظلة الحاج':'img/ph/umbrella.jpg','سبحة الضيف':'img/ph/misbaha.jpg'};window.__zPHOTO=PHOTO;
+  var PHOTO={'سقيا ماء':'img/ph/water.jpg','كرسي متحرك':'img/ph/wheelchair.jpg','طقم إحرام':'img/ph/ihram.jpg','كرسي صلاة قابل للطي':'img/ph/chair.jpg','قرآن كريم':'img/ph/quran.jpg','سجادة صلاة':'img/ph/rugs.jpg','مظلة الحاج':'img/ph/umbrella.jpg','سبحة الضيف':'img/ph/misbaha.jpg','تمر الضيافة':'img/ph/dates.jpg'};window.__zPHOTO=PHOTO;
   var PHCSS='.s-product-card-entry.zphoto .s-product-card-image img{position:absolute!important;inset:0!important;margin:0!important;max-width:none!important;border-radius:999px 999px 10px 10px!important;transform:none!important;object-fit:cover!important;padding:0!important;width:100%!important;height:100%!important;filter:none!important;background:none!important}'
     +'.zcs .zc.zphoto i::before,.zcs .zc.zphoto i::after{display:none!important}.zcs .zg.zg>.zc>i{margin:0 -12px 10px!important;width:calc(100% + 24px)!important;height:auto!important;aspect-ratio:1/1}.zcs .zc.zphoto>i{overflow:hidden;border-bottom:4px solid #b88458}.zcs .zc.zphoto>i img{width:100%!important;height:100%!important;object-fit:cover;filter:none!important;margin:0!important}.zcs .zc.zphoto:hover>i img{scale:1.06}';
   function photos(d){
