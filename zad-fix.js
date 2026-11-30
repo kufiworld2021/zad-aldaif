@@ -787,16 +787,16 @@
   }
   function marq(d,w){
     var zx=d.getElementById('zmq');
-    if(zx){var cw=d.documentElement.clientWidth;if(zx.style.width!==cw+'px')zx.style.width=cw+'px';var cl=parseFloat(zx.style.left)||0,nat=zx.getBoundingClientRect().left-cl;if(Math.abs(nat+cl)>.5)zx.style.left=(-nat)+'px';return}
+    if(zx){var zhd=d.getElementById('zh');if(zhd&&zhd.parentElement&&zx.nextElementSibling!==zhd)zhd.parentElement.insertBefore(zx,zhd);var cw=d.documentElement.clientWidth;if(zx.style.width!==cw+'px')zx.style.width=cw+'px';var cl=parseFloat(zx.style.left)||0,nat=zx.getBoundingClientRect().left-cl;if(Math.abs(nat+cl)>.5)zx.style.left=(-nat)+'px';return}
     var wh=d.getElementById('zwh');if(!wh)return;
     var sec=wh.closest('section')||wh;if(!sec.parentElement)return;
     var st=d.createElement('style');
-    st.textContent='#zmq{position:relative;max-width:none;direction:ltr;overflow:hidden;background:#425548;border-block:3px solid #b88458;padding:14px 0;margin:34px 0 10px;box-sizing:border-box}#zmq div{display:flex;width:max-content;animation:zmqa 38s linear infinite}#zmq:hover div{animation-play-state:paused}#zmq span{display:inline-flex;align-items:center;gap:26px;padding-inline-end:26px;white-space:nowrap;direction:rtl;color:#f4efe6;font:900 clamp(15px,1.5vw,21px) "Noto Kufi Arabic",sans-serif}#zmq span::after{content:"";width:9px;height:9px;rotate:45deg;background:#b88458;flex:none}@keyframes zmqa{to{transform:translateX(-50%)}}';
+    st.textContent='#zmq{position:relative;max-width:none;direction:ltr;overflow:hidden;background:#425548;border-block:3px solid #b88458;padding:14px 0;margin:0;box-sizing:border-box}#zmq div{display:flex;width:max-content;animation:zmqa 38s linear infinite}#zmq:hover div{animation-play-state:paused}#zmq span{display:inline-flex;align-items:center;gap:26px;padding-inline-end:26px;white-space:nowrap;direction:rtl;color:#f4efe6;font:900 clamp(15px,1.5vw,21px) "Noto Kufi Arabic",sans-serif}#zmq span::after{content:"";width:9px;height:9px;rotate:45deg;background:#b88458;flex:none}@keyframes zmqa{to{transform:translateX(-50%)}}';
     d.head.appendChild(st);
     var T=['شحن مجاني','شحن سريع'],h='';
     for(var i=0;i<16;i++)T.forEach(function(t){h+='<span>'+t+'</span>'});
     var z=d.createElement('div');z.id='zmq';z.innerHTML='<div>'+h+'</div>';
-    sec.parentElement.insertBefore(z,sec.nextSibling);
+    var zh0=d.getElementById('zh');if(zh0&&zh0.parentElement)zh0.parentElement.insertBefore(z,zh0);else sec.parentElement.insertBefore(z,sec.nextSibling);
   }
   function hideHero(d){
     arr(d.querySelectorAll('h1,h2')).forEach(function(h){
