@@ -208,7 +208,7 @@
   }
   /* الأقسام المعتمدة: نصف عجلة جانبي يسار مع لوحة (نموذج ٤ المعدل) */
   var PHR={'سقيا ماء':'اسق ضيف الرحمن ولك الأجر','تعبئة ماء زمزم':'عبوة خفيفة يعبي فيها الضيف ماء زمزم','تمور':'تمر فاخر يقدم لضيوف الرحمن باسمك','وجبات':'وجبة متكاملة مرتبة لضيف الرحمن','بوكسات':'تمر ومسواك وسبحة ومصلية في بوكس واحد','هدايا':'هدية مرتبة بكيس زاد الضيف','قرآن':'مصحف يهدى لضيف الرحمن','مصاحف':'مصحف باسم من تحب مكتوب على الغلاف','سجاد':'سجادة صلاة رفيقة الصلاة والسكينة','سبح':'سبحة تبقى مع الضيف وتذكره بالدعاء','مساويك':'مسواك مغلف بعناية','طقم إحرام':'طقم إحرام كامل بحقيبته','مظلات':'مظلة تظلل الحاج في طريقه','كراسي صلاة':'كرسي خفيف راحة أثناء الصلاة','كراسي متحركة':'عون لكبار السن من ضيوف الرحمن','مستلزمات الحجاج':'كل اللي يحتاجه الحاج في طريقه'};
-  var ZWCSS='#zwh{--S:min(1320px,112vw);--H:min(var(--S),720px);--off:0px;--I:calc(var(--S)*.14);--R:calc(var(--S)*.39);direction:rtl;font-family:"Noto Kufi Arabic",sans-serif;color:#2e3a33}'
+  var ZWCSS='section.s-block:has(>#zwh){display:none!important}#zwh{--S:min(1320px,112vw);--H:min(var(--S),720px);--off:0px;--I:calc(var(--S)*.14);--R:calc(var(--S)*.39);direction:rtl;font-family:"Noto Kufi Arabic",sans-serif;color:#2e3a33}'
    +'#zwh *{box-sizing:border-box}'
    +'#zwh .zw-side{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:nowrap}'
    +'#zwh .zw-panel{flex:1 1 auto;min-width:0;text-align:center}'
