@@ -373,7 +373,7 @@
     arr(d.querySelectorAll('h1,h2,h3')).forEach(function(h){
       if(norm(h.textContent)!=='الأكثر طلبا'||h.closest('.s-product-card-entry'))return;
       var sec=h.closest('section')||h.parentElement.parentElement;if(!sec)return;
-      var cards=arr(sec.querySelectorAll('.s-product-card-entry')),Q='.s-product-card-image>:not(img):not(.ph)';
+      var cards=arr(sec.querySelectorAll('.s-product-card-entry')),Q='.s-product-card-image>:not(img):not(.ph):not(.zphl)';
       var tpl=null;cards.forEach(function(c){tpl=tpl||c.querySelector(Q)});
       if(!tpl)tpl=d.querySelector('.s-product-card-entry '+Q);if(!tpl)return;
       cards.forEach(function(c){
@@ -866,14 +866,16 @@
   }
   /* صور منتجات حقيقية (مثل قاصد الحرم) بدال الصور المقصوصة */
   var PHOTO={'سقيا ماء':'img/ph/water.jpg','كرسي متحرك':'img/ph/wheelchair.jpg','طقم إحرام':'img/ph/ihram.jpg','كرسي صلاة قابل للطي':'img/ph/chair.jpg','قرآن كريم':'img/ph/quran.jpg','سجادة صلاة':'img/ph/rugs.jpg','مظلة الحاج':'img/ph/umbrella.jpg','سبحة الضيف':'img/ph/misbaha.jpg','تمر الضيافة':'img/ph/dates.jpg','مستلزمات الحجاج':'img/ph/supplies.jpg','مسواك الضيف':'img/ph/miswak.jpg','وجبة':'img/ph/meal.jpg'};window.__zPHOTO=PHOTO;
-  var PHCSS='.s-product-card-entry.zphoto .s-product-card-image img{position:absolute!important;inset:0!important;margin:0!important;max-width:none!important;border-radius:999px 999px 10px 10px!important;transform:none!important;object-fit:cover!important;padding:0!important;width:100%!important;height:100%!important;filter:none!important;background:none!important}'
+  /* اسم المنتج فوق الصورة بـ HTML (الشعار + الشريط الأخضر) */
+  var PHL={'سقيا ماء':'مياه شرب','قرآن كريم':'المصحف الشريف','سجادة صلاة':'سجادة الصلاة','مظلة الحاج':'مظلة شمسية','طقم إحرام':'طقم الإحرام','كرسي صلاة قابل للطي':'كرسي الصلاة','تمر الضيافة':'تمر','سبحة الضيف':'خاتم التسبيح','كرسي متحرك':'كرسي متحرك','وجبة':'وجبة'};
+  var PHCSS='.zphoto .s-product-card-image,.zcs .zc.zphoto>i{container-type:inline-size;position:relative}.zphl{position:absolute;left:0;right:0;top:5cqw;display:flex;flex-direction:column;align-items:center;gap:2.4cqw;pointer-events:none;z-index:2}.s-product-card-entry.zphoto .s-product-card-image>.zphl{position:absolute!important;left:0!important;right:0!important;top:14cqw!important;bottom:auto!important;width:auto!important;height:auto!important;background:none!important;transform:none!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;inset-inline:0!important}.s-product-card-entry.zphoto .s-product-card-image>.zphl b{position:static!important;inset:auto!important;transform:none!important;rotate:none!important}.zcs .zc.zphoto>i .zphl img,.s-product-card-entry.zphoto .s-product-card-image .zphl img{position:static!important;inset:auto!important;width:34cqw!important;height:auto!important;object-fit:contain!important;border-radius:0!important;filter:none!important;margin:0!important;scale:1!important}.zphl b{background:#3d5446;color:#f4efe6;font:700 5.6cqw/1.3 Alexandria,\'Noto Kufi Arabic\',sans-serif;padding:1.8cqw 7cqw 2.2cqw;border-radius:999px;white-space:nowrap;letter-spacing:.2px;box-shadow:0 1cqw 3cqw -1cqw rgba(0,0,0,.25)}.s-product-card-entry.zphoto .s-product-card-image img{position:absolute!important;inset:0!important;margin:0!important;max-width:none!important;border-radius:999px 999px 10px 10px!important;transform:none!important;object-fit:cover!important;padding:0!important;width:100%!important;height:100%!important;filter:none!important;background:none!important}'
     +'.zcs .zc.zphoto i::before,.zcs .zc.zphoto i::after{display:none!important}.zcs .zg.zg>.zc>i{margin:0 -12px 10px!important;width:calc(100% + 24px)!important;height:auto!important;aspect-ratio:1/1}.zcs .zc.zphoto>i{overflow:hidden;border-bottom:4px solid #b88458}.zcs .zc.zphoto>i img{width:100%!important;height:100%!important;object-fit:cover;filter:none!important;margin:0!important}.zcs .zc.zphoto:hover>i img{scale:1.06}';
   function photos(d){
     if(!d.getElementById('zphoto-css')){var st=d.createElement('style');st.id='zphoto-css';st.textContent=PHCSS;d.head.appendChild(st)}
     arr(d.querySelectorAll('.s-product-card-entry,.zcs .zc')).forEach(function(c){
       var t=c.querySelector('.s-product-card-content-title,b');if(!t)return;var u=PHOTO[norm(t.textContent)];if(!u)return;
       var im=c.querySelector('.s-product-card-image img,i img');if(!im)return;c.classList.add('zphoto');
-      if(im.getAttribute('src')!==u){im.removeAttribute('srcset');im.removeAttribute('data-src');im.src=u;im.__cut=1}if(c.classList.contains('s-product-card-entry')){imp(im,'padding','0');imp(im,'object-fit','cover');imp(im,'width','100%');imp(im,'height','100%')}
+      if(im.getAttribute('src')!==u){im.removeAttribute('srcset');im.removeAttribute('data-src');im.src=u;im.__cut=1}var lb=PHL[norm(t.textContent)],box=im.parentElement;if(lb&&box&&!box.querySelector(':scope>.zphl')){var o=d.createElement('div');o.className='zphl';o.innerHTML='<img alt="" src="img/logo-olive.svg"><b></b>';o.querySelector('b').textContent=lb;box.appendChild(o)}if(c.classList.contains('s-product-card-entry')){imp(im,'padding','0');imp(im,'object-fit','cover');imp(im,'width','100%');imp(im,'height','100%')}
     });
   }
   function fixImgs(d){
