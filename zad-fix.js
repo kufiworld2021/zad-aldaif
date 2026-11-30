@@ -438,7 +438,7 @@
     ['سقيا ماء','كرتون مياه لضيوف الرحمن',3,'water',1],['عبوة ماء زمزم','عبوة خفيفة يعبي فيها الضيف ماء زمزم',5,'zamzam',1],['تمر الضيافة','علبة تمر باسمك أو باسم من تحب',45,'dates',1],['وجبة إفطار','وجبة متكاملة مرتبة',20,'meal',1],
     ['قرآن كريم','مصحف يهدى لضيف الرحمن',40,'quran',2],['مصحف باسم من تحب','مصحف مع كتابة الاسم',60,'quran-brown',2],['سجادة صلاة','رفيقة الصلاة والسكينة',55,'rugs',2],['سبحة الضيف','سبحة تبقى مع الضيف وتذكره بالدعاء',10,'misbaha',2],['مسواك الضيف','مسواك مغلف بعناية',3,'miswak',2],
     ['مظلة الحاج','مظلة تظلل الحاج في طريقه',25,'umbrella',3],['مستلزمات الحجاج','كل اللي يحتاجه الحاج في طريقه',65,'supplies',3],['كرسي صلاة قابل للطي','راحة أثناء الصلاة',95,'chair',3],['كرسي متحرك','عون لكبار السن من ضيوف الرحمن',450,'wheelchair',3],
-    ['طقم إحرام','طقم إحرام كامل بحقيبته',85,'ihram',4],['طقم مصاحف الضيف','ثلاثة مصاحف بألوان مختلفة تهدى لضيوف الرحمن',165,'quran-trio',4],['كيس هدايا زاد الضيف','هدية مرتبة بكيس زاد الضيف',35,'bag',4]];
+    ['طقم إحرام','طقم إحرام كامل بحقيبته',85,'ihram',4],['كيس هدايا زاد الضيف','هدية مرتبة بكيس زاد الضيف',35,'bag',4]];
   window.__zSWP=SWP;window.__zSWCATS=SWCATS;
   window.__zOpen=function(n){try{var d=f.contentDocument,w=f.contentWindow,x=SWP.filter(function(p){return p[0]===n})[0];if(!x)return;
     w.__zprod={t:x[0],s:x[1],p:String(x[2]),i:'img/cut/'+x[3]+'.png'};try{w.sessionStorage.setItem('zprod',JSON.stringify(w.__zprod))}catch(e){}
@@ -701,7 +701,7 @@
     +'.zcs .zc i{position:relative;display:grid;place-items:center;width:100%;height:clamp(200px,19vw,240px);margin-bottom:10px}'
     +'.zcs .zc i::before{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:64%;background:#425548;border-radius:50% 50% 0 0/100% 100% 0 0}'
     +'.zcs .zc i::after{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:4px;background:#b88458}'
-    +'.zcs .zc img{position:relative;width:72%;height:74%;object-fit:contain;filter:drop-shadow(0 14px 10px rgba(0,0,0,.35));margin-top:8px;transition:scale .4s;pointer-events:none}.zcs .zc:hover img{scale:1.1}'
+    +'.zcs .zc img{position:relative;width:72%;height:74%;object-fit:contain;filter:drop-shadow(0 14px 10px rgba(0,0,0,.35));margin-top:8px;transition:scale .4s;pointer-events:none}.zcs .zc img{height:68%!important;margin-top:0!important}.zcs .zc:hover img{scale:1.04}'
     +'.zcs .zc b{font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:#2e3a33}.zcs .zc small{font-size:12.500px;color:#6b756e;margin-bottom:6px;min-height:2.800em;line-height:1.5}'
     +'.zcs .zpr{font-size:22px!important;line-height:1.2!important;color:#b88458;display:inline-flex!important;align-items:center;margin:6px 0 12px!important;height:auto!important}.zcs .zpr .zsar{width:.8em!important;height:.9em!important;margin:0 .25em!important}'
     +'.zcs .zad{display:block;width:100%;margin-top:auto;background:#425548;color:#f4efe6;border-radius:999px;padding:10px;font-size:14px;transition:background .25s}.zcs .zad:hover{background:#b88458}';
