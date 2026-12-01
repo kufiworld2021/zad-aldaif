@@ -1063,6 +1063,8 @@
       sec.parentElement.insertBefore(z,sec);
       try{var io=new w.IntersectionObserver(function(es){es.forEach(function(e){z.classList.toggle('in',e.isIntersecting)})},{threshold:.18});io.observe(z)}catch(e){z.classList.add('in')}
     });
+    /* منتجاتنا فوق مكان الأكثر طلبا */
+    var zf=d.querySelector('.zcs'),bs=arr(sec.parentElement.children).filter(function(e){var h=e.querySelector&&e.querySelector('h1,h2,h3');return h&&/الأكثر/.test(h.textContent.replace(/ـ/g,''))})[0];if(zf&&bs)bs.parentElement.insertBefore(zf,bs);
   }
 
   /* ===== الوضع الداكن واللغة الإنجليزية ===== */
