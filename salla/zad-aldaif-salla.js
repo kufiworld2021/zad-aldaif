@@ -600,3 +600,32 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* ===== منتجاتنا ما تختفي لما ترجع فوق ===== */
 (function(){function go(){[].slice.call(document.querySelectorAll('.zcs:not(.zseen)')).forEach(function(z){if(z.__zs)return;z.__zs=1;try{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){z.classList.add('zseen');io.disconnect()}})},{rootMargin:'0px 0px -80px 0px'});io.observe(z)}catch(e){z.classList.add('zseen')}})}go();document.addEventListener('DOMContentLoaded',go);window.addEventListener('load',go);setTimeout(go,1500);setTimeout(go,4000)})();
+
+/* ===== منتجات زاد الضيف: حذف المنتجات الملغاة + الصور الجديدة + الضغط يفتح المنتج ويضيف للسلة ===== */
+(function(){
+  var GONE=['كيس هدايا زاد الضيف','طقم مصاحف الضيف','مصحف باسم من تحب','عبوة ماء زمزم'];
+  var PH={water:1,dates:1,meal:1,quran:1,rugs:1,misbaha:1,miswak:1,umbrella:1,supplies:1,chair:1,wheelchair:1,ihram:1};
+  var PHB='https://kufiworld2021.github.io/zad-aldaif/img/ph/';
+  var ALIAS={'وجبة':'وجبة إفطار','وجبة إفطار':'وجبة'};
+  var NAMES=['سقيا ماء','تمر الضيافة','وجبة','وجبة إفطار','قرآن كريم','سجادة صلاة','سبحة الضيف','مسواك الضيف','مظلة الحاج','مستلزمات الحجاج','كرسي صلاة قابل للطي','كرسي متحرك','طقم إحرام'].concat(GONE);
+  var MAP={},busy=0;
+  function nm(t){return (t||'').replace(/[ً-ْـ]/g,'').replace(/\s+/g,' ').trim()}
+  function load(){try{if(!window.salla||!salla.product||!salla.product.api)return;salla.product.api.fetch({source:'latest',limit:50}).then(function(r){var d=r&&(r.data||r);d=Array.isArray(d)?d:(d&&d.data)||[];d.forEach(function(p){var k=nm(p.name);MAP[k]={id:p.id,url:p.url};if(ALIAS[k])MAP[ALIAS[k]]=MAP[ALIAS[k]]||{id:p.id,url:p.url}})}).catch(function(){})}catch(e){}}
+  function titles(){var out=[];[].slice.call(document.querySelectorAll('b,h2,h3,h4,h5,strong,a,span,p,div')).forEach(function(e){if(e.children.length>1)return;if(e.closest('#zh,header,footer,.zad-chat,#zchat,[class*=chat]'))return;var t=nm(e.textContent);if(t.length<3||t.length>30)return;if(NAMES.indexOf(t)>-1)out.push(e)});return out}
+  function item(t,all){var a=t;for(var i=0;i<7&&a&&a.parentElement&&a.parentElement!==document.body;i++){var p=a.parentElement;for(var j=0;j<all.length;j++){var o=all[j];if(o!==t&&!a.contains(o)&&p.contains(o))return a}a=p}return null}
+  function run(){if(busy)return;busy=1;try{
+    var all=titles();
+    all.forEach(function(t){var name=nm(t.textContent),it=item(t,all);if(!it)return;
+      if(GONE.indexOf(name)>-1){it.remove();return}
+      if(!it.__zfp){it.__zfp=name;it.style.cursor='pointer'}
+      [].slice.call(it.querySelectorAll('img')).forEach(function(im){var m=(im.getAttribute('src')||'').match(/img\/cut\/([a-z-]+)\.png/);if(m&&PH[m[1]]&&!im.__zph){im.__zph=1;im.removeAttribute('srcset');im.src=PHB+m[1]+'.jpg';im.style.setProperty('object-fit','cover','important');im.style.setProperty('filter','none','important');im.style.setProperty('padding','0','important');im.style.setProperty('background','none','important')}});
+    });
+  }catch(e){}busy=0}
+  function go(it,e){var name=it.__zfp,p=MAP[name]||MAP[ALIAS[name]];if(!p)return false;var t=e.target,btn=t.closest('a,button');var add=btn&&/أضف للسلة|اطلب الآن|Add to cart|Order now/.test(btn.textContent);
+    e.preventDefault();e.stopPropagation();
+    if(add&&window.salla&&salla.cart){try{salla.cart.addItem({id:p.id,quantity:1})}catch(x){location.href=p.url}}else{location.href=p.url}return true}
+  document.addEventListener('click',function(e){var it=e.target.closest&&e.target.closest('*');while(it&&!it.__zfp)it=it.parentElement;if(!it)return;var a=e.target.closest('a[href]');if(a){var h=a.getAttribute('href')||'';if(h&&h.charAt(0)!=='#'&&!/^javascript/i.test(h))return}go(it,e)},true);
+  var tm;function soon(){clearTimeout(tm);tm=setTimeout(run,250)}
+  load();run();document.addEventListener('DOMContentLoaded',function(){load();run()});window.addEventListener('load',function(){load();run()});setTimeout(run,1500);setTimeout(run,4000);
+  try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes.length){soon();break}}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+})();
