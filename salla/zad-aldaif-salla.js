@@ -597,3 +597,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* ===== الشريط المتحرك فوق الهيدر ===== */
 (function(){function mv(){var x=document.getElementById('zadx-03'),h=document.getElementById('zh');if(!x||!h)return false;if(x.nextElementSibling===h)return true;var s=x.closest('section');h.parentNode.insertBefore(x,h);if(s)s.style.display='none';return true}if(!mv()){var t=setInterval(function(){if(mv())clearInterval(t)},100);setTimeout(function(){clearInterval(t)},10000)}})();
+
+/* ===== منتجاتنا ما تختفي لما ترجع فوق ===== */
+(function(){function go(){[].slice.call(document.querySelectorAll('.zcs:not(.zseen)')).forEach(function(z){if(z.__zs)return;z.__zs=1;try{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){z.classList.add('zseen');io.disconnect()}})},{rootMargin:'0px 0px -80px 0px'});io.observe(z)}catch(e){z.classList.add('zseen')}})}go();document.addEventListener('DOMContentLoaded',go);window.addEventListener('load',go);setTimeout(go,1500);setTimeout(go,4000)})();

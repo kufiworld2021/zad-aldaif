@@ -1061,7 +1061,7 @@
       gr.addEventListener('pointermove',function(e){if(!dn)return;var dx=e.clientX-dn.x;gr.__mv=Math.max(gr.__mv,Math.abs(dx));gr.scrollLeft=dn.s-dx});
       w.addEventListener('pointerup',function(){dn=null});
       sec.parentElement.insertBefore(z,sec);
-      try{var io=new w.IntersectionObserver(function(es){es.forEach(function(e){z.classList.toggle('in',e.isIntersecting)})},{threshold:.18});io.observe(z)}catch(e){z.classList.add('in')}
+      try{var io=new w.IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){z.classList.add('in');io.disconnect()}})},{threshold:0,rootMargin:'0px 0px -80px 0px'});io.observe(z)}catch(e){z.classList.add('in')}
     });
     /* منتجاتنا فوق مكان الأكثر طلبا */
     var zf=d.querySelector('.zcs'),bs=arr(sec.parentElement.children).filter(function(e){var h=e.querySelector&&e.querySelector('h1,h2,h3');return h&&/الأكثر/.test(h.textContent.replace(/ـ/g,''))})[0];if(zf&&bs)bs.parentElement.insertBefore(zf,bs);

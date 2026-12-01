@@ -874,3 +874,5 @@ body.theme-raed #main-content>section.s-block--bundle-html-content{background:#f
 #zadx-03>div{margin:0!important}
 /* ===== إخفاء أقسام التصنيفات وكل الهدايا (بدلها منتجاتنا) ===== */
 #main-content>section.s-block:has(#zadx-07),#main-content>section.s-block:has(#zadx-08),#main-content>section.s-block:has(#zadx-09),#main-content>section.s-block:has(#zadx-10){display:none!important}
+/* ===== منتجاتنا ما تختفي لما ترجع فوق ===== */
+.zcs.zseen .zc,.zcs.zseen .tx>*{opacity:1!important;translate:0 0!important}
