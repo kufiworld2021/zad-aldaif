@@ -1,0 +1,7 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><title>copy</title></head><body style="margin:0;font:14px sans-serif">
+<div id="st" style="padding:6px;background:#425548;color:#fff">...</div>
+<textarea id="t" style="width:100vw;height:90vh;box-sizing:border-box" dir="ltr"></textarea>
+<script>
+var f=new URLSearchParams(location.search).get('f');
+fetch(f+'?v='+Date.now()).then(r=>r.text()).then(x=>{var t=document.getElementById('t');t.value=x;document.getElementById('st').textContent=f+' : '+x.length;t.focus();t.select()});
+</script></body></html>
