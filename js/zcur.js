@@ -18,12 +18,12 @@
     '.zl-cs{font-weight:800}',
     '#zh .zhlg.zl-t{width:auto!important;min-width:0!important;padding:0 12px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:7px;white-space:nowrap}',
     '#zh .zhlg.zl-t b{font-size:12.5px;font-weight:700;letter-spacing:0}',
-    '#zh .zl-t .zl-gl{width:15px;height:15px;flex:none;display:inline-block;vertical-align:middle;position:static!important}',
+    '#zh .zl-t .zl-gl{width:17px;height:17px;flex:none;display:inline-block;vertical-align:middle;position:static!important}',
     '#zh .zhlg.zl-t .zl-gl{color:#F4EFE6}#zh .zhlgd.zl-t .zl-gl{margin-inline-end:6px}',
     '#zh .zl-t em{display:inline-block;width:1px;height:13px;background:currentColor;opacity:.45;position:static!important}',
     '#zh .zhlg.zl-t em,#zh .zhlg.zl-t .zl-sar{background:#F4EFE6!important}#zh .zhlg.zl-t .zl-cs{color:#F4EFE6!important}',
     '#zh .zl-t .zl-sar{position:static!important;top:auto!important;right:auto!important;left:auto!important;border-radius:0!important;padding:0!important;min-width:0!important}',
-    '#zh .zhlg.zl-t .zl-sar{width:11px;height:12px;vertical-align:middle}',
+    '#zh .zhlg.zl-t .zl-sar{width:13px;height:14px;vertical-align:middle}',
     '#zh .zhlg.zl-t .zl-cs{font-size:13px}',
     '#zh .zhlgd.zl-t{cursor:pointer}#zh .zhlgd.zl-t b{font-weight:inherit}#zh .zhlgd.zl-t em{margin:0 8px;vertical-align:middle}#zh .zhlgd.zl-t .zl-sar{vertical-align:middle}',
     '#zloc{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(30,38,33,.55)}',
@@ -59,7 +59,7 @@
   function sym(k){return k.c==='SAR'?'<span class="zl-sar" role="img" aria-label="'+(EN?'SAR':'ريال')+'"></span>':'<span class="zl-cs">'+esc(k.s)+'</span>'}
   function oname(x){return '<span>'+esc(EN?x[2]:x[1])+'</span><span class="zl-sy">('+(x[0]==='SAR'?'<span class="zl-sar" aria-label="'+(EN?'SAR':'ريال')+'"></span>':esc(x[3]))+')</span>'}
   var GLOBE='<svg class="zl-gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="3.9" ry="9.3"/><path d="M3.2 9.2h17.6M3.2 14.8h17.6"/></svg>';
-  function tl(k){return GLOBE+'<b>'+(EN?'English':'العربية')+'</b><em></em>'+sym(k)}
+  function tl(k){return GLOBE+'<em></em>'+sym(k)}
   /* نافذة اللغة والعملة */
   function close(){var w=document.getElementById('zloc');if(w)w.remove();document.removeEventListener('keydown',onKey)}
   function onKey(e){if(e.key==='Escape')close()}
