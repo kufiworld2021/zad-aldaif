@@ -1,4 +1,4 @@
-/* zad: إضافات كنوز في الرئيسية بهوية زاد الضيف — الشريط + هدية كاملة (البكجات) + شاهد توثيق طلبك + تسوّق وأنت مطمّن + آراء العملاء الحقيقية + أسئلة شائعة */
+/* zad: إضافات كنوز في الرئيسية بهوية زاد الضيف — الشريط + هدية كاملة (البكجات) + شاهد توثيق طلبك + تسوق وأنت مطمن + آراء العملاء الحقيقية + أسئلة شائعة */
 (function(){
   if(window.__zHome)return;window.__zHome=1;
   var GH='https://kufiworld2021.github.io/zad-aldaif/img/';
@@ -7,20 +7,20 @@
   var EN=/(^|\/)en(\/|$)/.test(location.pathname)||LS('zadlang')==='en';
   var BN=[
     {id:'475158523',n:'زاد الجمعة',ne:'Zad Al-Jumuah',sub:'هدية الجمعة باسم من تحب',sube:'A Friday gift in a loved one’s name',tag:'٥ هدايا في مجموعة',tage:'5 gifts in one set',it:['مصحف باسم من تحب','سجادة','سبحة','مسواك','تمر'],ite:['A Quran in a loved one’s name','Prayer rug','Tasbih','Miswak','Dates'],p:65,old:0,img:'jumuah',lab:'زاد الجمعة',labe:'Al-Jumuah'},
-    {id:'650316536',n:'زاد السكينة',ne:'Zad Al-Sakinah',sub:'مصحف وكرسي صلاة باسم من تحب',sube:'A Quran and a prayer chair in a loved one’s name',tag:'مصحف + كرسي · توفّر 10',tage:'Quran + chair · save 10',it:['مصحف باسم من تحب','كرسي صلاة قابل للطي'],ite:['A Quran in a loved one’s name','Foldable prayer chair'],p:94,old:104,img:'sakina',lab:'زاد السكينة',labe:'Al-Sakinah'}
+    {id:'650316536',n:'زاد السكينة',ne:'Zad Al-Sakinah',sub:'مصحف وكرسي صلاة باسم من تحب',sube:'A Quran and a prayer chair in a loved one’s name',tag:'مصحف + كرسي · توفر 10',tage:'Quran + chair · save 10',it:['مصحف باسم من تحب','كرسي صلاة قابل للطي'],ite:['A Quran in a loved one’s name','Foldable prayer chair'],p:94,old:104,img:'sakina',lab:'زاد السكينة',labe:'Al-Sakinah'}
   ];
   var T={
-    ar:{mq:['ما يُهدى بمحبة… يبقى أثره','هدايا نافعة نجهّزها بعناية','التسليم والتوثيق خلال 24 ساعة','السعر واضح داخل كل منتج','فاتورة إلكترونية مع كل طلب','تشوف تفاصيل طلبك قبل الدفع'],
-        bh:'هدية كاملة… باسم من تحب',bs:'مجموعات جاهزة نجهّزها ونسلّمها لضيوف الرحمن، ويوصلك التوثيق خلال 24 ساعة.',order:'اطلبها الآن',instead:'بدل',
-        lh:'شاهد توثيق طلبك',ls:'اكتب رقم طلبك، ونرسل لك مقطع التوثيق على واتساب.',lp:'رقم الطلب',lb:'اطلب التوثيق',ln:'رقم الطلب تلقاه في رسالة تأكيد الطلب.',le:'اكتب رقم الطلب',lw:'السلام عليكم، أبغى مقطع توثيق طلبي رقم: ',
-        th:'تسوّق وأنت مطمّن',ts:'متجر تجاري يبيع بأسعار معلنة.',tc:[['بدون رسوم شحن','ولا تحتاج تدخل عنوان'],['فاتورة إلكترونية','مع كل طلب'],['أسعار معلنة','السعر واضح داخل كل منتج'],['دفع آمن','مدى وأبل باي والبطاقات']],
-        td:'زاد الضيف متجر تجاري لبيع الهدايا والمنتجات، ولا نستقبل أي تبرعات ولسنا مؤهلين لجمعها. جميع منتجاتنا تُباع بأسعار معلنة مع فاتورة إلكترونية، ونجهّز طلبك ونسلّمه لضيوف الرحمن نيابةً عنك، وفق خيارات التنفيذ المتاحة والشروط والأحكام.',
+    ar:{mq:['ما يهدى بمحبة… يبقى أثره','هدايا نافعة نجهزها بعناية','التسليم والتوثيق خلال 24 ساعة','السعر واضح داخل كل منتج','فاتورة إلكترونية مع كل طلب','تشوف تفاصيل طلبك قبل الدفع'],
+        bh:'هدية كاملة… باسم من تحب',bs:'مجموعات جاهزة نجهزها ونسلمها لضيوف الرحمن ويوصلك التوثيق خلال 24 ساعة.',order:'اطلبها الآن',instead:'بدل',
+        lh:'شاهد توثيق طلبك',ls:'اكتب رقم طلبك ونرسل لك مقطع التوثيق على واتساب.',lp:'رقم الطلب',lb:'اطلب التوثيق',ln:'رقم الطلب تلقاه في رسالة تأكيد الطلب.',le:'اكتب رقم الطلب',lw:'السلام عليكم أبغى مقطع توثيق طلبي رقم: ',
+        th:'تسوق وأنت مطمن',ts:'متجر تجاري يبيع بأسعار معلنة.',tc:[['بدون رسوم شحن','ولا تحتاج تدخل عنوان'],['فاتورة إلكترونية','مع كل طلب'],['أسعار معلنة','السعر واضح داخل كل منتج'],['دفع آمن','مدى وأبل باي والبطاقات']],
+        td:'زاد الضيف متجر تجاري لبيع الهدايا والمنتجات ولا نستقبل أي تبرعات ولسنا مؤهلين لجمعها. جميع منتجاتنا تباع بأسعار معلنة مع فاتورة إلكترونية ونجهز طلبك ونسلمه لضيوف الرحمن نيابة عنك وفق خيارات التنفيذ المتاحة والشروط والأحكام.',
         rh:'آراء عملائنا',rs:'تقييمات حقيقية من عملاء طلبوا من زاد الضيف.',rof:'من',rr:'تقييم',rb:'اشترى من المتجر',
-        fh:'أسئلة شائعة',fs:'إجابات سريعة قبل ما تطلب. ما لقيت سؤالك؟',fw:'كلّمنا على واتساب',
-        fq:[['كيف أكتب الاسم أو عبارة الإهداء؟','في صفحة المنتج فيه خانة «الاسم أو عبارة الإهداء»، وهي إلزامية. اكتبها وراجع الإملاء قبل الإضافة للسلة، وما تحتاج تراسلنا على واتساب.'],
-            ['طلبت أكثر من منتج، كم عبارة أكتب؟','كل منتج له خانته الخاصة. وفي المصاحف والكراسي والمجموعات تكتب اسم لكل وحدة، وعدد الخانات يساوي العدد اللي تختاره.'],
-            ['متى يوصلني مقطع التوثيق؟','خلال 24 ساعة من تنفيذ طلبك يوصلك على واتساب، وتقدر تطلبه برقم طلبك من خانة «شاهد توثيق طلبك».'],
-            ['هل فيه رسوم شحن؟','لا. ما نضيف رسوم شحن، وما تحتاج تكتب عنوان لإتمام الطلب.']],
+        fh:'أسئلة شائعة',fs:'إجابات سريعة قبل ما تطلب. ما لقيت سؤالك؟',fw:'كلمنا على واتساب',
+        fq:[['كيف أكتب الاسم أو عبارة الإهداء؟','في صفحة المنتج فيه خانة «الاسم أو عبارة الإهداء» وهي إلزامية. اكتبها وراجع الإملاء قبل الإضافة للسلة وما تحتاج تراسلنا على واتساب.'],
+            ['طلبت أكثر من منتج كم عبارة أكتب؟','كل منتج له خانته الخاصة. وفي المصاحف والكراسي والمجموعات تكتب اسم لكل وحدة وعدد الخانات يساوي العدد اللي تختاره.'],
+            ['متى يوصلني مقطع التوثيق؟','خلال 24 ساعة من تنفيذ طلبك يوصلك على واتساب وتقدر تطلبه برقم طلبك من خانة «شاهد توثيق طلبك».'],
+            ['هل فيه رسوم شحن؟','لا. ما نضيف رسوم شحن وما تحتاج تكتب عنوان لإتمام الطلب.']],
         vid:'توثيق بالفيديو',ord:'اطلب'},
     en:{mq:['What is gifted with love leaves a lasting mark','Useful gifts, prepared with care','Delivery and video proof within 24 hours','Clear prices inside every product','An e-invoice with every order','See your order details before paying'],
         bh:'A complete gift… in a loved one’s name',bs:'Ready sets we prepare and hand to the guests of Allah, with video proof within 24 hours.',order:'Order now',instead:'instead of',
@@ -39,6 +39,10 @@
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function url(b){return '/'+b.n.replace(/\s+/g,'-')+'/p'+b.id}
   var SAR='<i class="zk-sar" aria-label="'+(EN?'SAR':'ريال')+'"></i>';
+  function CUR(){try{var c=salla.config.get('user.currency_code')||'SAR';var a=salla.config.get('currencies')||{};var x=a[c]||{};return {c:c,r:+x.amount||1,s:x.symbol||c}}catch(e){return {c:'SAR',r:1,s:'SAR'}}}
+  function num2(v){var r=Math.round(v*100)/100;return r%1===0?String(r):r.toFixed(2)}
+  function amt(sar){var k=CUR();return k.c==='SAR'?String(sar):num2(sar*k.r)}
+  function sym(cls){var k=CUR();return k.c==='SAR'?(cls?'<i class="'+cls+'" aria-label="ريال"></i>':SAR):'<span class="zk-cs">'+esc(k.s)+'</span>'}
   var IC={
     play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
     bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
@@ -52,6 +56,7 @@
   };
   var CSS=[
     '.zk-sar{display:inline-block!important;width:.8em;height:.9em;background:currentColor;-webkit-mask:url('+GH+'sar.png) center/contain no-repeat;mask:url('+GH+'sar.png) center/contain no-repeat;vertical-align:-.1em;margin:0 .2em}',
+    '.zk-cs{font-weight:800;font-size:.8em;margin:0 .25em}',
     '.zk-sec{direction:rtl;font-family:inherit}.zk-sec *{box-sizing:border-box}.zk-sec[dir=ltr]{direction:ltr}',
     '.zk-in{width:min(1140px,calc(100% - 32px));margin:0 auto}',
     '.zk-hd h2{margin:0!important;font-weight:900!important;font-size:clamp(22px,2.4vw,30px)!important;line-height:1.45!important;color:#2E3A33!important}',
@@ -123,12 +128,12 @@
     var s=sec('zk-bnd');var h='<div class="zk-in"><div class="zk-hd"><h2>'+esc(L.bh)+'</h2><p>'+esc(L.bs)+'</p></div><div class="zk-bg">';
     BN.forEach(function(b){var items=EN?b.ite:b.it;h+='<a class="zk-bc" href="'+esc(url(b))+'"><div class="zk-bi"><img src="'+GH+'ph/'+b.img+'.jpg" alt="'+esc(EN?b.ne:b.n)+'" loading="lazy"><span class="zk-bt">'+esc(EN?b.tage:b.tag)+'</span></div>'
       +'<div class="zk-bb"><h3>'+esc(EN?b.ne:b.n)+'</h3><p>'+esc(EN?b.sube:b.sub)+'</p><ul>'+items.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
-      +'<div class="zk-bf"><span class="zk-bp"><b>'+b.p+'</b>'+SAR+(b.old?'<s>'+esc(L.instead)+' '+b.old+'</s>':'')+'</span><span class="zk-bo">'+esc(L.order)+IC.arr+'</span></div></div></a>'});
+      +'<div class="zk-bf"><span class="zk-bp"><b>'+amt(b.p)+'</b>'+sym()+(b.old?'<s>'+esc(L.instead)+' '+amt(b.old)+'</s>':'')+'</span><span class="zk-bo">'+esc(L.order)+IC.arr+'</span></div></div></a>'});
     s.innerHTML=h+'</div></div>';blk.parentNode.insertBefore(s,blk)}
   /* كروت البكجات داخل منتجاتنا */
   function gridCards(){var g=document.getElementById('zkg');if(!g||g.querySelector('.kc[data-zb]'))return;if(!g.children.length)return;var f=g.querySelector('.kc.f');
     BN.forEach(function(b){var a=document.createElement('a');a.className='kc';a.setAttribute('data-zb',b.id);a.setAttribute('data-n',b.n);a.href=url(b);
-      a.innerHTML='<div class="kp"><img alt="" loading="lazy"><div class="kl"><i></i><b></b></div><span class="kv">'+IC.play+esc(L.vid)+'</span></div><div class="kb"><div class="kt"></div><div class="ks"></div><div class="kf"><span class="kpr"><b>'+b.p+'</b><i class="zsar" aria-label="ريال"></i></span><span class="kbt">'+IC.bag+esc(L.ord)+IC.arr+'</span></div></div>';
+      a.innerHTML='<div class="kp"><img alt="" loading="lazy"><div class="kl"><i></i><b></b></div><span class="kv">'+IC.play+esc(L.vid)+'</span></div><div class="kb"><div class="kt"></div><div class="ks"></div><div class="kf"><span class="kpr"><b>'+amt(b.p)+'</b>'+sym('zsar')+'</span><span class="kbt">'+IC.bag+esc(L.ord)+IC.arr+'</span></div></div>';
       var im=a.querySelector('img');im.__cut=1;im.src=GH+'ph/'+b.img+'.jpg';im.alt=EN?b.ne:b.n;a.querySelector('.kl b').textContent=EN?b.labe:b.lab;a.querySelector('.kt').textContent=EN?b.ne:b.n;a.querySelector('.ks').textContent=EN?b.sube:b.sub;
       if(f)g.insertBefore(a,f);else g.appendChild(a)})}
   /* شاهد توثيق طلبك */
@@ -138,11 +143,11 @@
     fm.addEventListener('submit',function(e){e.preventDefault();var v=(inp.value||'').trim();if(!v){sm.textContent=L.le;sm.className='zk-er';inp.focus();return}sm.textContent=L.ln;sm.className='';
       window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(L.lw+v),'_blank')});
     after(blk,s)}
-  /* تسوّق وأنت مطمّن */
+  /* تسوق وأنت مطمن */
   function trust(){if(document.getElementById('zk-trust'))return;var ref=blockOf('zadx-11');if(!ref)return;var s=sec('zk-trust');var ic=[IC.truck,IC.rec,IC.tag,IC.lock];
     s.innerHTML='<div class="zk-in"><div class="zk-hd"><h2>'+esc(L.th)+'</h2><p>'+esc(L.ts)+'</p></div><div class="zk-tg">'+L.tc.map(function(c,i){return '<div class="zk-tc"><span class="zk-ti">'+ic[i]+'</span><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>'}).join('')+'</div><p class="zk-disc">'+esc(L.td)+'</p></div>';
     after(ref,s)}
-  /* آراء عملائنا: التقييمات الحقيقية فقط، وإذا ما فيه تقييمات نخفي القسم التجريبي */
+  /* آراء عملائنا: التقييمات الحقيقية فقط وإذا ما فيه تقييمات نخفي القسم التجريبي */
   var REV=null,revTry=0;
   function reviews(){var ref=blockOf('zadx-14');if(!ref)return;if(REV===null){if(revTry)return;revTry=1;
       if(!(window.salla&&salla.api&&salla.api.component&&salla.api.component.getReviews)){revTry=0;return}
