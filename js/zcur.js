@@ -1,9 +1,12 @@
-/* zad: العملات (ريال + دولار + يورو + جنيه) — زر العملة في الهيدر والقائمة الجانبية + تحويل أسعار الأقسام الخاصة + رقم الجوال في تواصل معنا */
+/* zad: اللغة والعملة مثل كنوز — زر «العربية | ريال» مكان EN يفتح نافذة (اللغة + العملة + موافق) + تحويل أسعار الأقسام الخاصة + رقم الجوال في تواصل معنا */
 (function(){
   if(window.__zCur)return;window.__zCur=1;
-  function LS(k){try{return localStorage.getItem(k)}catch(e){return null}}
-  var EN=/(^|\/)en(\/|$)/.test(location.pathname)||LS('zadlang')==='en';
+  function LS(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+  function PATHEN(){return /(^|\/)en(\/|$)/.test(location.pathname)}
+  var EN=PATHEN()||LS('zadlang')==='en';
+  var GH='https://kufiworld2021.github.io/zad-aldaif/img/';
   var PHONE='966598995024';
+  var S=EN?'right':'left';
   var LIST=[['SAR','ريال سعودي','Saudi Riyal','ر.س'],['USD','دولار أمريكي','US Dollar','$'],['EUR','يورو','Euro','€'],['GBP','جنيه إسترليني','British Pound','£']];
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function cur(){try{var c=salla.config.get('user.currency_code')||'SAR';var a=salla.config.get('currencies')||{};var x=a[c]||{};return {c:c,r:+x.amount||1,s:x.symbol||c,on:Object.keys(a)}}catch(e){return {c:'SAR',r:1,s:'ر.س',on:['SAR']}}}
@@ -11,30 +14,61 @@
   var AD='٠١٢٣٤٥٦٧٨٩';
   function num(t){t=String(t||'');var o='';for(var i=0;i<t.length;i++){var ch=t.charAt(i),q=AD.indexOf(ch);if(q>-1)o+=q;else if(ch==='٫')o+='.';else if(ch==='٬'||ch===',')continue;else o+=ch}var m=o.match(/[0-9]+(\.[0-9]+)?/);return m?parseFloat(m[0]):null}
   var CSS=[
-    '#zh .zhcur b{font-size:12px;font-weight:800;letter-spacing:0}',
-    '#zcur-menu{position:absolute;z-index:2147483000;min-width:190px;background:#fff;border:1px solid #E6DED1;border-radius:14px;box-shadow:0 18px 40px -18px rgba(46,58,51,.45);padding:6px;direction:'+(EN?'ltr':'rtl')+'}',
-    '#zcur-menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;border-radius:10px;padding:9px 10px;font:inherit;font-weight:700;font-size:13.5px;color:#2E3A33;cursor:pointer;text-align:start}',
-    '#zcur-menu button span{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;border-radius:8px;background:#F4EFE6;color:#425548;font-weight:900;font-size:12px}',
-    '#zcur-menu button:hover{background:#F4EFE6}#zcur-menu button.on{background:#425548;color:#fff}#zcur-menu button.on span{background:rgba(244,239,230,.18);color:#fff}',
-    '#zh .zhcurd{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:12px 16px;border-top:1px solid rgba(66,85,72,.15)}',
-    '#zh .zhcurd small{width:100%;font-weight:800;color:#7a827c;font-size:12px}',
-    '#zh .zhcurd a{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:34px;border-radius:10px;border:1px solid #E6DED1;background:#fff;color:#425548;font-weight:900;cursor:pointer}',
-    '#zh .zhcurd a.on{background:#425548;color:#fff;border-color:#425548}',
+    '.zl-sar{display:inline-block;width:.8em;height:.9em;background:currentColor;-webkit-mask:url('+GH+'sar.png) center/contain no-repeat;mask:url('+GH+'sar.png) center/contain no-repeat;vertical-align:-.1em}',
+    '.zl-cs{font-weight:800}',
+    '#zh .zhlg.zl-t{width:auto!important;min-width:0!important;padding:0 12px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:7px;white-space:nowrap}',
+    '#zh .zhlg.zl-t b{font-size:12.5px;font-weight:700;letter-spacing:0}',
+    '#zh .zl-t em{display:inline-block;width:1px;height:13px;background:currentColor;opacity:.45}',
+    '#zh .zhlg.zl-t .zl-sar{width:11px;height:12px;vertical-align:middle}',
+    '#zh .zhlg.zl-t .zl-cs{font-size:13px}',
+    '#zh .zhlgd.zl-t{display:inline-flex!important;align-items:center;gap:8px;cursor:pointer}',
+    '#zloc{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(30,38,33,.55)}',
+    '#zloc .zl-box{position:relative;width:100%;max-width:380px;background:#fff;border-radius:16px;box-shadow:0 30px 70px -25px rgba(0,0,0,.5);padding:24px 26px 22px;color:#2E3A33;text-align:start;font-family:inherit;animation:zlIn .18s ease-out}',
+    '@keyframes zlIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}',
+    '#zloc .zl-x{position:absolute;top:12px;'+S+':12px;width:34px;height:34px;border:0;background:transparent;color:#B88458;font-size:26px;line-height:1;cursor:pointer;border-radius:50%;padding:0}',
+    '#zloc .zl-x:hover{background:#F4EFE6}',
+    '#zloc h4{margin:0 0 8px;font-size:16px;font-weight:800;color:#2E3A33;font-family:inherit}',
+    '#zloc .zl-h2{margin-top:20px}',
+    '#zloc .zl-r{display:flex;align-items:center;gap:10px;padding:7px 2px;font-size:15px;font-weight:600;cursor:pointer;color:#2E3A33;margin:0}',
+    '#zloc .zl-r input{width:19px;height:19px;margin:0;accent-color:#425548;cursor:pointer;flex:none}',
+    '#zloc .zl-sel{position:relative}',
+    '#zloc select{width:100%;height:48px;border:1px solid #E6DED1;border-radius:10px;background:#fff;padding:0 14px;font:inherit;font-size:15px;font-weight:600;color:#2E3A33;-webkit-appearance:none;appearance:none;cursor:pointer;outline:none;box-shadow:none}',
+    '#zloc select:focus{border-color:#425548}',
+    '#zloc .zl-sel:after{content:"";position:absolute;top:50%;'+S+':17px;width:8px;height:8px;border-right:2px solid #425548;border-bottom:2px solid #425548;transform:translateY(-70%) rotate(45deg);pointer-events:none}',
+    '#zloc .zl-ok{display:block;width:100%;height:48px;margin-top:24px;border:0;border-radius:10px;background:#425548;color:#F4EFE6;font:inherit;font-size:16px;font-weight:800;cursor:pointer}',
+    '#zloc .zl-ok:hover{background:#2E3A33}#zloc .zl-ok[disabled]{opacity:.7;cursor:wait}',
     '.zk-cs{font-weight:800;font-size:.8em;margin:0 .25em}'
   ].join('');
   function css(){if(document.head&&!document.getElementById('zcur-css')){var s=document.createElement('style');s.id='zcur-css';s.textContent=CSS;document.head.appendChild(s)}}
-  function label(k){return k.c==='SAR'?(EN?'SAR':'ر.س'):k.s}
-  function change(c){var m=document.getElementById('zcur-menu');if(m)m.remove();if(c===cur().c)return;try{salla.api.currency.change(c).then(function(){location.reload()}).catch(function(){location.reload()})}catch(e){location.reload()}}
-  function menu(b){var m=document.getElementById('zcur-menu');if(m){m.remove();return}var k=cur();m=document.createElement('div');m.id='zcur-menu';
-    m.innerHTML=LIST.filter(function(x){return k.on.indexOf(x[0])>-1}).map(function(x){return '<button type="button" data-c="'+x[0]+'"'+(x[0]===k.c?' class="on"':'')+'><span>'+esc(x[3])+'</span>'+esc(EN?x[2]:x[1])+'</button>'}).join('');
-    document.body.appendChild(m);var r=b.getBoundingClientRect();var left=r.left+window.scrollX+r.width/2-m.offsetWidth/2;left=Math.max(8,Math.min(left,document.documentElement.clientWidth-m.offsetWidth-8));m.style.top=(r.bottom+window.scrollY+8)+'px';m.style.left=left+'px';
-    m.addEventListener('click',function(e){var x=e.target.closest('button[data-c]');if(x){e.stopPropagation();change(x.getAttribute('data-c'))}});
-    setTimeout(function(){document.addEventListener('click',function h(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener('click',h)}})},0)}
-  function btn(){var g=document.querySelector('#zh .zhg');if(!g||g.querySelector('.zhcur'))return;var k=cur();if(k.on.length<2)return;var b=document.createElement('button');b.type='button';b.className='zhb zhcur';b.setAttribute('aria-label',EN?'Currency':'العملة');b.innerHTML='<b>'+esc(label(k))+'</b>';
-    var lg=g.querySelector('.zhlg');g.insertBefore(b,lg?lg.nextSibling:g.firstChild);b.onclick=function(e){e.stopPropagation();e.preventDefault();menu(b)}}
-  function drawer(){var dr=document.querySelector('#zh .zhdr');if(!dr||dr.querySelector('.zhcurd'))return;var k=cur();if(k.on.length<2)return;var w=document.createElement('div');w.className='zhcurd';
-    w.innerHTML='<small>'+(EN?'Currency':'العملة')+'</small>'+LIST.filter(function(x){return k.on.indexOf(x[0])>-1}).map(function(x){return '<a data-c="'+x[0]+'"'+(x[0]===k.c?' class="on"':'')+' title="'+esc(EN?x[2]:x[1])+'">'+esc(x[3])+'</a>'}).join('');
-    w.addEventListener('click',function(e){var a=e.target.closest('a[data-c]');if(a){e.stopPropagation();e.preventDefault();change(a.getAttribute('data-c'))}});dr.appendChild(w)}
+  function sym(k){return k.c==='SAR'?'<i class="zl-sar" aria-label="'+(EN?'SAR':'ريال')+'"></i>':'<span class="zl-cs">'+esc(k.s)+'</span>'}
+  function tl(k){return '<b>'+(EN?'English':'العربية')+'</b><em></em>'+sym(k)}
+  /* نافذة اللغة والعملة */
+  function close(){var w=document.getElementById('zloc');if(w)w.remove();document.removeEventListener('keydown',onKey)}
+  function onKey(e){if(e.key==='Escape')close()}
+  function setLang(L){if(L==='en'){LS('zadlang','en');location.reload();return}LS('zadlang',null);if(PATHEN()){var p=location.pathname.replace(/\/en(?=\/|$)/,'')||'/';location.href=p+location.search;return}location.reload()}
+  function apply(w){var r=w.querySelector('input[name="zl-lang"]:checked');var L=r?r.value:(EN?'en':'ar');var sel=w.querySelector('select');var k=cur();var C=sel?sel.value:k.c;var lc=(L==='en')!==EN,cc=C!==k.c;if(!lc&&!cc){close();return}
+    var b=w.querySelector('.zl-ok');b.disabled=true;
+    var p=cc?new Promise(function(res){setTimeout(res,5000);try{salla.api.currency.change(C).then(res,res)}catch(e){res()}}):Promise.resolve();
+    p.then(function(){if(lc)setLang(L);else location.reload()})}
+  function open(){close();css();var k=cur();var on=LIST.filter(function(x){return k.on.indexOf(x[0])>-1});
+    var w=document.createElement('div');w.id='zloc';w.setAttribute('dir',EN?'ltr':'rtl');w.setAttribute('lang',EN?'en':'ar');
+    w.innerHTML='<div class="zl-box" role="dialog" aria-modal="true" aria-label="'+(EN?'Language and currency':'اللغة والعملة')+'">'
+      +'<button type="button" class="zl-x" aria-label="'+(EN?'Close':'إغلاق')+'">×</button>'
+      +'<h4>'+(EN?'Language':'اللغة')+'</h4>'
+      +'<label class="zl-r"><input type="radio" name="zl-lang" value="ar"'+(EN?'':' checked')+'><span>العربية</span></label>'
+      +'<label class="zl-r"><input type="radio" name="zl-lang" value="en"'+(EN?' checked':'')+'><span>English</span></label>'
+      +(on.length>1?'<h4 class="zl-h2">'+(EN?'Currency':'العملة')+'</h4><div class="zl-sel"><select aria-label="'+(EN?'Currency':'العملة')+'">'+on.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===k.c?' selected':'')+'>'+esc(EN?x[2]:x[1])+'</option>'}).join('')+'</select></div>':'')
+      +'<button type="button" class="zl-ok">'+(EN?'OK':'موافق')+'</button></div>';
+    document.body.appendChild(w);
+    w.addEventListener('click',function(e){if(e.target===w||e.target.closest('.zl-x'))close()});
+    w.querySelector('.zl-ok').onclick=function(){apply(w)};
+    document.addEventListener('keydown',onKey)}
+  window.zLocOpen=open;
+  /* زر «العربية | ريال» مكان EN في الهيدر + القائمة الجانبية */
+  function go(e){e.stopPropagation();e.preventDefault();open()}
+  function trig(){var k=cur();var b=document.querySelector('#zh .zhg .zhlg');
+    if(b&&b.getAttribute('data-zl')!==k.c){b.classList.add('zl-t');b.setAttribute('data-zl',k.c);b.innerHTML=tl(k);b.setAttribute('aria-label',EN?'Language and currency':'اللغة والعملة');b.onclick=go}
+    [].forEach.call(document.querySelectorAll('#zh .zhlgd'),function(a){if(a.getAttribute('data-zl')===k.c)return;a.classList.add('zl-t');a.setAttribute('data-zl',k.c);a.innerHTML=tl(k);a.onclick=go})}
   /* تحويل أسعار الأقسام المصممة (منتجاتنا الأكثر طلبا العجلة) من الريال للعملة المختارة */
   function conv(){var k=cur();if(k.c==='SAR')return;[].forEach.call(document.querySelectorAll('#zkg i.zsar, .zadx i.zsar'),function(ic){var p=ic.parentElement;if(!p)return;var hold=null,tn=null;
       var bs=p.querySelector('b');if(bs&&/[0-9٠-٩]/.test(bs.textContent))hold=bs;
@@ -46,7 +80,7 @@
   function phone(){var ct=document.querySelector('#zft .ct');if(!ct||ct.querySelector('.zph'))return;var r=document.createElement('div');r.className='zph';
     r.innerHTML='<u><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg></u><span><small>'+(EN?'Mobile':'الجوال')+'</small><b style="direction:ltr;cursor:pointer">+'+PHONE+'</b></span>';
     r.querySelector('b').onclick=function(){location.href='tel:+'+PHONE};var kids=ct.children;ct.insertBefore(r,kids.length>1?kids[1]:null)}
-  function run(){try{css()}catch(e){}try{btn()}catch(e){}try{drawer()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}}
+  function run(){try{css()}catch(e){}try{trig()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
   if(document.readyState!=='loading')run();
   document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
