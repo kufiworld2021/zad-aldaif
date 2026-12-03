@@ -25,6 +25,7 @@
     '#zh .zl-t .zl-sar{position:static!important;top:auto!important;right:auto!important;left:auto!important;border-radius:0!important;padding:0!important;min-width:0!important}',
     '#zh .zhlg.zl-t .zl-sar{width:13px;height:14px;vertical-align:middle}',
     '#zh .zhlg.zl-t .zl-cs{font-size:13px}',
+    '#zh .zhlgd.zl-t .zl-gl{color:#425548!important;stroke:#425548!important;fill:none!important}#zh .zhlgd.zl-t em,#zh .zhlgd.zl-t .zl-sar{background:#425548!important}#zh .zhlgd.zl-t .zl-cs{color:#425548!important}',
     '#zh .zhlgd.zl-t{cursor:pointer}#zh .zhlgd.zl-t b{font-weight:inherit}#zh .zhlgd.zl-t em{margin:0 8px;vertical-align:middle}#zh .zhlgd.zl-t .zl-sar{vertical-align:middle}',
     '#zloc{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(30,38,33,.55)}',
     '#zloc .zl-box{position:relative;width:100%;max-width:380px;background:#fff;border-radius:16px;box-shadow:0 30px 70px -25px rgba(0,0,0,.5);padding:24px 26px 22px;color:#2E3A33;text-align:start;font-family:inherit;animation:zlIn .18s ease-out}',
@@ -53,6 +54,8 @@
     '.zk-strip{position:relative!important;z-index:6!important;margin-top:30px!important;margin-bottom:14px!important;clear:both}',
     '.zk-strip #ztr{position:relative;z-index:6}',
     '@media (max-width:768px){.zk-strip{margin-top:22px!important}}',
+    '#zh .zhlo{display:flex!important;align-items:center;justify-content:center;gap:8px;color:#B4463C!important;font-weight:800;cursor:pointer;text-decoration:none}',
+    '#zh .zhlo svg{width:18px;height:18px;stroke:currentColor!important;fill:none!important;flex:none}',
     '.zk-cs{font-weight:800;font-size:.8em;margin:0 .25em}'
   ].join('');
   function css(){if(document.head&&!document.getElementById('zcur-css')){var s=document.createElement('style');s.id='zcur-css';s.textContent=CSS;document.head.appendChild(s)}}
@@ -107,7 +110,12 @@
   function fix(){[].forEach.call(document.querySelectorAll('.zadx,.s-block-html-content'),function(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf('الحرم')<0)continue;var o=v;FIX.forEach(function(p){o=o.split(p[0]).join(p[1])});if(o!==v)n.nodeValue=o}})}
   /* شريط المميزات الاربعة: تحت البنر مباشرة ومنفصل عنه وما يدخل تحته */
   function strip(){var t=document.getElementById('ztr');if(!t)return;var sb=t.closest('section.s-block')||t.closest('.s-block');if(!sb||sb.classList.contains('zk-strip'))return;sb.classList.add('zk-strip')}
-  function run(){try{css()}catch(e){}try{trig()}catch(e){}try{fix()}catch(e){}try{strip()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}}
+  /* تسجيل الخروج في قائمة الجوال للعميل المسجل */
+  function guest(){try{if(salla.config.isGuest)return salla.config.isGuest()}catch(e){}try{return salla.config.get('user.type')==='guest'}catch(e){}return true}
+  function lout(){if(guest())return;var dr=document.querySelector('#zh .zhdr');if(!dr||dr.querySelector('.zhlo'))return;var a=document.createElement('a');a.className='zhlo';a.href='/logout';
+    a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>'+(EN?'Log out':'تسجيل الخروج')+'</span>';
+    a.onclick=function(e){e.stopPropagation()};dr.appendChild(a)}
+  function run(){try{css()}catch(e){}try{lout()}catch(e){}try{trig()}catch(e){}try{fix()}catch(e){}try{strip()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
   if(document.readyState!=='loading')run();
   document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
