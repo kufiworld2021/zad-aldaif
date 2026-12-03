@@ -135,7 +135,7 @@
     '#zname .zk-row{display:flex;align-items:center;gap:8px}',
     '#zname .zk-row .zk-n{background:#E9EFE8;color:#425548}',
     '#zname .zk-ft{display:flex;justify-content:space-between;gap:10px;margin:8px 0 0;color:#8A6A4A;font-size:12px}',
-    '#zname .zk-ft b{color:#6B7A70;font-weight:700;direction:ltr}',
+    '#zname .zk-ft b{display:inline-block;color:#6B7A70;font-weight:700;direction:ltr;unicode-bidi:isolate}',
     '#zname .zn-e{color:#B3261E;font-size:12.5px;font-weight:700;margin:8px 0 0}',
     '#zname.zn-err textarea,#zname.zn-err input.zn-x{border-color:#B3261E}',
     '#zk-ok{display:flex;align-items:flex-start;gap:7px;margin:4px 2px 12px;color:#6B7A70;font-size:12px;line-height:1.8}',
@@ -212,9 +212,10 @@
   /* ===== الخطوة ١: اختيارات الباقة كأزرار ===== */
   var OPT=null;
   function getPrice(id,o,v){var c='zkp:'+id+':'+v;try{var s=sessionStorage.getItem(c);if(s)return Promise.resolve(+s)}catch(e){}
-    var op={};op[o]=v;return salla.product.getPrice({id:+id,quantity:1,options:op}).then(function(r){var p=r&&r.data&&(r.data.price!=null?r.data.price:(r.data.base_currency_price&&r.data.base_currency_price.amount));if(p!=null){try{sessionStorage.setItem(c,String(p))}catch(e){}}return p})}
+    var op={};op[o]=v;if(OPT)OPT.net=1;return salla.product.getPrice({id:+id,quantity:1,options:op}).then(function(r){var p=r&&r.data&&(r.data.price!=null?r.data.price:(r.data.base_currency_price&&r.data.base_currency_price.amount));if(p!=null){try{sessionStorage.setItem(c,String(p))}catch(e){}}return p})}
   function loadPrices(){if(!OPT||OPT.loading)return;if(!(window.salla&&salla.product&&salla.product.getPrice)){setTimeout(loadPrices,700);return}OPT.loading=1;var id=cfg().id;
-    OPT.order.reduce(function(pr,v){return pr.then(function(){return getPrice(id,OPT.oid,v).then(function(p){if(p!=null){PR[v]=p;var b=document.querySelector('#zk-s1 .zk-chip[data-v="'+v+'"] .zk-cp');if(b){b.innerHTML=priceText(p);b.parentNode.hidden=false}paintPrice()}}).catch(function(){})})},Promise.resolve())}
+    OPT.net=0;OPT.order.reduce(function(pr,v){return pr.then(function(){return getPrice(id,OPT.oid,v).then(function(p){if(p!=null){PR[v]=p;var b=document.querySelector('#zk-s1 .zk-chip[data-v="'+v+'"] .zk-cp');if(b){b.innerHTML=priceText(p);b.parentNode.hidden=false}paintPrice()}}).catch(function(){})})},Promise.resolve()).then(function(){if(OPT.net)refreshNative()})}
+  function refreshNative(){var c=cfg();if(!(c&&c.k==='opt'&&OPT&&SEL))return;try{var op={};op[OPT.oid]=+SEL;salla.product.getPrice({id:+c.id,quantity:qty(),options:op})}catch(e){}}
   function chooseOpt(v,silent){var oc=form()&&form().querySelector('salla-product-options');var sel=oc&&oc.querySelector('select');if(!sel)return;SEL=String(v);
     if(String(sel.value)!==String(v)){sel.value=v;try{sel.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}
     [].forEach.call(document.querySelectorAll('#zk-s1 .zk-chip'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===String(v))});paintPrice()}
