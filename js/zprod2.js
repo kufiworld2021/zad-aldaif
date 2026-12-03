@@ -226,14 +226,15 @@
       var w=document.createElement('div');w.id='zk-s1';w.className='zk-card';if(EN)w.setAttribute('dir','ltr');
       var h='<div class="zk-sh"><span class="zk-n">'+ard(1)+'</span><span>'+esc(trn(o.name))+'</span>'+(o.required?'<i>*</i>':'')+'</div><div class="zk-chips">';
       OPT.order.forEach(function(v,i){h+='<button type="button" class="zk-chip" data-v="'+v+'">'+(c.tag&&i===1?'<span class="zk-tag">'+esc(L.best)+'</span>':'')+'<span>'+esc(trn(OPT.vals[v]))+'</span><em hidden>· <b class="zk-cp"></b></em></button>'});
-      w.innerHTML=h+'</div>';oc.parentNode.insertBefore(w,oc);oc.classList.add('zk-h');oc.style.setProperty('display','none','important');
+      w.innerHTML=h+'</div>';f.insertBefore(w,startRef(f));oc.classList.add('zk-h');oc.style.setProperty('display','none','important');
       w.addEventListener('click',function(e){var b=e.target.closest('.zk-chip');if(b)chooseOpt(b.getAttribute('data-v'))});
       var cur=sel.value&&OPT.vals[String(sel.value)]?String(sel.value):OPT.order[0];chooseOpt(cur);loadPrices();return}
     if(c.k==='qty'){var w2=document.createElement('div');w2.id='zk-s1';w2.className='zk-card';if(EN)w2.setAttribute('dir','ltr');var u=UN[LG][c.u];
       var h2='<div class="zk-sh"><span class="zk-n">'+ard(1)+'</span><span>'+esc(L.cnt)+'</span></div><p class="zk-sd">'+esc(u[0])+'</p><div class="zk-chips zk-num">';
       c.ch.forEach(function(n){h2+='<button type="button" class="zk-chip" data-n="'+n+'">'+ard(n)+'</button>'});w2.innerHTML=h2+'</div>';
-      var anchor=oc||f.querySelector('#zname')||f.firstElementChild;f.insertBefore(w2,anchor&&anchor.parentNode===f?anchor:f.firstChild);
+      f.insertBefore(w2,startRef(f));
       w2.addEventListener('click',function(e){var b=e.target.closest('.zk-chip');if(!b)return;setQty(+b.getAttribute('data-n'));markQty();var nb=document.getElementById('zname');if(nb)qInputs(nb)});markQty()}}
+  function startRef(f){var a=f.querySelector(':scope>salla-product-options')||f.querySelector(':scope>salla-hook[name="product:single.form.start"]');return a?a.nextSibling:f.firstChild}
   function markQty(){var n=qty();[].forEach.call(document.querySelectorAll('#zk-s1 .zk-chip[data-n]'),function(b){b.classList.toggle('on',+b.getAttribute('data-n')===n)})}
   /* ===== الخطوة ٢: الاسم أو عبارة الإهداء / اسم لكل وحدة ===== */
   function qInputs(b){var n=qty();var box=b.querySelector('.zn-l');if(!box)return;var cur=box.querySelectorAll('input.zn-x');if(cur.length===n)return;var vals=[].map.call(cur,function(x){return x.value});box.innerHTML='';var u=UN[LG][cfg().u||'q'];
@@ -241,6 +242,8 @@
   function counter(b){var t=b.querySelector('textarea'),k=b.querySelector('.zk-cnt');if(t&&k){var s=ard(t.value.length)+' / '+ard(120);if(k.textContent!==s)k.textContent=s}}
   function nameCard(){var c=cfg(),f=form();if(!c||!f||!nativeNote())return;var b=document.getElementById('zname');
     if(b&&b.__v2){if(b.__q)qInputs(b);hideNativeRow();return}
+    var s1=document.getElementById('zk-s1');
+    if(c.k==='opt'&&!s1){var oc0=f.querySelector(':scope>salla-product-options');var chip=false;try{var op0=JSON.parse(oc0&&oc0.getAttribute('options')||'[]');chip=op0.length===1&&op0[0].type==='single-option'}catch(e){}if(chip)return}
     var pre=nativeNote().value;if(b)b.remove();
     b=document.createElement('div');b.id='zname';b.__v2=1;b.__q=(c.k==='qty');if(EN)b.setAttribute('dir','ltr');
     var stepN=c.k==='one'?1:2;var u=b.__q?UN[LG][c.u]:null;
@@ -248,9 +251,7 @@
     h+=b.__q?'<div class="zn-l"></div>':'<textarea rows="3" maxlength="120" placeholder="'+esc(L.p)+'"></textarea>';
     h+='<div class="zk-ft"><span>'+esc(L.s)+'</span>'+(b.__q?'':'<b class="zk-cnt"></b>')+'</div><p class="zn-e" hidden>'+esc(b.__q?L.qe:L.e)+'</p>';
     b.innerHTML=h;
-    var s1=document.getElementById('zk-s1');var oc=f.querySelector('salla-product-options');
-    if(s1&&s1.parentNode===f){var ref=s1.nextSibling;while(ref&&ref.nodeType===1&&ref.tagName==='SALLA-PRODUCT-OPTIONS')ref=ref.nextSibling;f.insertBefore(b,ref)}
-    else if(oc&&oc.parentNode)oc.parentNode.insertBefore(b,oc.nextSibling);else{var add=f.querySelector('salla-add-product-button');var bar=add&&(add.closest('section')||add);if(bar&&bar.parentNode)bar.parentNode.insertBefore(b,bar);else f.appendChild(b)}
+    if(s1&&s1.parentNode===f)f.insertBefore(b,s1.nextSibling);else f.insertBefore(b,startRef(f));
     if(pre&&!b.__q)b.querySelector('textarea').value=pre.slice(0,120);
     if(b.__q)qInputs(b);counter(b);
     b.addEventListener('input',function(){sync();counter(b);if(filled()){b.classList.remove('zn-err');b.querySelector('.zn-e').hidden=true}});
