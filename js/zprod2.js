@@ -204,7 +204,8 @@
     if(!meta){meta=document.createElement('div');meta.id='zk-meta';meta.innerHTML='<span class="zk-pill">'+esc(L.pill)+'</span><div class="zk-pr"></div><div class="zk-tl" hidden></div>';
       var sub=m.querySelector(':scope>h2.product-entry__sub-title');var after=sub||h1;m.insertBefore(meta,after.nextSibling)}
     var np=[].filter.call(m.children,function(x){return x.tagName==='DIV'&&!x.id&&x.querySelector('p.font-bold,.total-price')&&x.getBoundingClientRect().height<120&&x.compareDocumentPosition(meta)&Node.DOCUMENT_POSITION_PRECEDING})[0];
-    if(np){if(BASE==null){var pp=np.querySelector('.gap-4 p.font-bold')||np.querySelector('p.font-bold');BASE=num(pp&&pp.textContent)}hide(np)}
+    if(np){if(BASE==null){var ps=[].filter.call(np.querySelectorAll('p.font-bold,.total-price'),function(p){return p.offsetParent!==null});var bv=num(ps[0]&&ps[0].textContent);if(bv)BASE=bv}hide(np)}
+    if(BASE==null){var tpE=[].filter.call(document.querySelectorAll('form.product-form .total-price'),function(x){return x.offsetParent!==null})[0];var tv=num(tpE&&tpE.textContent);if(tv)BASE=Math.round(tv/qty()*100)/100}
     paintPrice()}
   function paintPrice(){var meta=document.getElementById('zk-meta');if(!meta)return;var c=cfg();var v=null;if(c&&c.k==='opt'&&SEL&&PR[SEL]!=null)v=PR[SEL];if(v==null)v=BASE;
     var pr=meta.querySelector('.zk-pr');var want=v==null?'':priceText(v);if(pr.__v!==want){pr.__v=want;pr.innerHTML=want}
