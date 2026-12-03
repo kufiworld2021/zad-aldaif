@@ -112,7 +112,7 @@
     '#zk-meta .zk-pill{display:inline-flex;align-items:center;gap:8px;background:#2E3A33;color:#F4EFE6;font-weight:700;font-size:12.5px;padding:7px 14px 8px;border-radius:999px}',
     '#zk-meta .zk-pill:before{content:"";width:8px;height:8px;border-radius:50%;background:#7BC48F;box-shadow:0 0 0 3px rgba(123,196,143,.25)}',
     '#zk-meta .zk-pr{display:flex;align-items:center;gap:4px;margin:12px 0 0;color:#425548;font-weight:900;font-size:30px;line-height:1.2}',
-    '#zk-meta .zk-pr .zk-sar{width:.72em;height:.82em}',
+    '#zk-meta .zk-pr .zk-sar{width:.72em;height:.82em}','#zk-meta .zk-old{margin-inline-start:8px;color:#8a948c;font-size:14px;font-weight:700}',
     '#zk-meta .zk-tl{margin:2px 0 0;color:#2E3A33;font-weight:700;font-size:13px}',
     '.zk-card{background:#fff;border:1px solid #E6DED1;border-radius:18px;padding:16px 18px;margin:14px 0}',
     '.zk-sh{display:flex;align-items:center;gap:8px;font-weight:800;color:#2E3A33;font-size:15px;margin:0 0 4px}',
@@ -197,7 +197,7 @@
   function filled(){var b=document.getElementById('zname');if(!b)return true;var xs=b.querySelectorAll(b.__q?'input.zn-x':'textarea');for(var i=0;i<xs.length;i++)if(!xs[i].value.trim())return false;return true}
   function hideNativeRow(){var t=nativeNote();if(!t)return;var cc=t.closest('.collapse-content');var row=t.closest('.sm\\:grid')||(cc&&cc.parentElement&&cc.parentElement.parentElement);if(!row||row.__zh)return;row.__zh=1;row.style.display='none';var sec=row.closest('section');if(sec&&!sec.contains(document.getElementById('zname'))){var other=[].some.call(sec.children,function(c){return c!==row&&c.offsetParent!==null&&c.textContent.trim()});if(!other)sec.style.display='none'}}
   /* ===== أعلى الصفحة: شارة + توثيق + السعر ===== */
-  var PR={},BASE=null,SEL=null;
+  var PR={},BASE=null,SEL=null,OLD=null;
   function priceText(n){return '<span>'+esc(fmt(n))+'</span>'+SAR}
   function top(){var m=main(),c=cfg();if(!m||!c)return;var h1=m.querySelector(':scope>h1');if(!h1)return;
     if(c.best&&!document.getElementById('zk-badge')){var b=document.createElement('div');b.id='zk-badge';b.textContent=L.best;m.insertBefore(b,h1)}
@@ -205,11 +205,11 @@
     if(!meta){meta=document.createElement('div');meta.id='zk-meta';meta.innerHTML='<span class="zk-pill">'+esc(L.pill)+'</span><div class="zk-pr"></div><div class="zk-tl" hidden></div>';
       var sub=m.querySelector(':scope>h2.product-entry__sub-title');var after=sub||h1;m.insertBefore(meta,after.nextSibling)}
     var np=[].filter.call(m.children,function(x){return x.tagName==='DIV'&&!x.id&&x.querySelector('p.font-bold,.total-price')&&x.getBoundingClientRect().height<120&&x.compareDocumentPosition(meta)&Node.DOCUMENT_POSITION_PRECEDING})[0];
-    if(np){if(BASE==null){var ps=[].filter.call(np.querySelectorAll('p.font-bold,.total-price'),function(p){return p.offsetParent!==null});var bv=num(ps[0]&&ps[0].textContent);if(bv)BASE=bv}hide(np)}
+    if(np){if(BASE==null){var ps=[].filter.call(np.querySelectorAll('p.font-bold,.total-price'),function(p){return p.offsetParent!==null});var bv=num(ps[0]&&ps[0].textContent);if(bv)BASE=bv;var ol=[].filter.call(np.querySelectorAll('.line-through'),function(p){return p.offsetParent!==null})[0];var ov=num(ol&&ol.textContent);if(ov&&bv&&ov>bv)OLD=ov}hide(np)}
     if(BASE==null){var tpE=[].filter.call(document.querySelectorAll('form.product-form .total-price'),function(x){return x.offsetParent!==null})[0];var tv=num(tpE&&tpE.textContent);if(tv)BASE=Math.round(tv/qty()*100)/100}
     paintPrice()}
   function paintPrice(){var meta=document.getElementById('zk-meta');if(!meta)return;var c=cfg();var v=null;if(c&&c.k==='opt'&&SEL&&PR[SEL]!=null)v=PR[SEL];if(v==null)v=BASE;
-    var pr=meta.querySelector('.zk-pr');var want=v==null?'':priceText(v);if(pr.__v!==want){pr.__v=want;pr.innerHTML=want}
+    var pr=meta.querySelector('.zk-pr');var want=v==null?'':priceText(v)+(OLD&&c&&c.k!=='opt'?'<s class="zk-old">'+esc((EN?'instead of ':'بدل ')+fmt(OLD))+'</s>':'');if(pr.__v!==want){pr.__v=want;pr.innerHTML=want}
     var tl=meta.querySelector('.zk-tl');var lab=SEL&&OPT&&OPT.vals[SEL];if(lab){var tx=L.tot+trn(lab);if(tl.textContent!==tx)tl.textContent=tx;tl.hidden=false}else tl.hidden=true}
   /* ===== الخطوة ١: اختيارات الباقة كأزرار ===== */
   var OPT=null;
