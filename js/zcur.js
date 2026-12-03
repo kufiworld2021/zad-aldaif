@@ -96,7 +96,12 @@
   function phone(){var ct=document.querySelector('#zft .ct');if(!ct||ct.querySelector('.zph'))return;var r=document.createElement('div');r.className='zph';
     r.innerHTML='<u><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect><path d="M10.5 18.5h3"></path></svg></u><span><small>'+(EN?'Mobile':'الجوال')+'</small><b style="direction:ltr;cursor:pointer">+'+PHONE+'</b></span>';
     r.querySelector('b').onclick=function(){location.href='tel:+'+PHONE};var kids=ct.children;ct.insertBefore(r,kids.length>1?kids[1]:null)}
-  function run(){try{css()}catch(e){}try{trig()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}}
+  /* التوزيع في مكة بدل الحرم في أقسام الرئيسية */
+  var FIX=[['توزيع في الحرم','توزيع في مكة'],['لضيوف الرحمن يدا بيد','للحجاج والمعتمرين'],['وصلنا الحرم وجاري التوزيع','وصلنا موقع التوزيع في مكة'],['وجبة الحرم','وجبة الضيف'],['في الحرم','في مكة']];
+  function fix(){[].forEach.call(document.querySelectorAll('.zadx,.s-block-html-content'),function(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf('الحرم')<0)continue;var o=v;FIX.forEach(function(p){o=o.split(p[0]).join(p[1])});if(o!==v)n.nodeValue=o}})}
+  /* شريط المميزات الاربعة ينزل تحت المنتجات */
+  function strip(){var t=document.getElementById('ztr');var g=document.getElementById('zkg');if(!t||!g)return;var sb=t.closest('section.s-block')||t.closest('.s-block');var gb=g.closest('section.s-block')||g.closest('.s-block');if(!sb||!gb||sb===gb||sb.getAttribute('data-zmv'))return;sb.setAttribute('data-zmv','1');gb.parentNode.insertBefore(sb,gb.nextSibling)}
+  function run(){try{css()}catch(e){}try{trig()}catch(e){}try{fix()}catch(e){}try{strip()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
   if(document.readyState!=='loading')run();
   document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
