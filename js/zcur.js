@@ -56,6 +56,8 @@
     '@media (max-width:768px){.zk-strip{margin-top:22px!important}}',
     '#zh .zhlo{display:flex!important;align-items:center;justify-content:center;gap:8px;color:#B4463C!important;font-weight:800;cursor:pointer;text-decoration:none}',
     '#zh .zhlo svg{width:18px;height:18px;stroke:currentColor!important;fill:none!important;flex:none}',
+    '#zh .zh2 nav .zhlo{display:none!important}',
+    '@media (max-width:760px){#zh .zh2 nav .zhlo{display:flex!important}}',
     '#zft .zdn{margin:12px auto 0;max-width:560px;font-size:14px;line-height:1.9;font-weight:700;color:inherit;opacity:.92;text-align:center}',
     '.zk-cs{font-weight:800;font-size:.8em;margin:0 .25em}'
   ].join('');
@@ -113,9 +115,10 @@
   function strip(){var t=document.getElementById('ztr');if(!t)return;var sb=t.closest('section.s-block')||t.closest('.s-block');if(!sb||sb.classList.contains('zk-strip'))return;sb.classList.add('zk-strip')}
   /* تسجيل الخروج في قائمة الجوال للعميل المسجل */
   function guest(){try{if(salla.config.isGuest)return salla.config.isGuest()}catch(e){}try{return salla.config.get('user.type')==='guest'}catch(e){}return true}
-  function lout(){if(guest())return;var dr=document.querySelector('#zh .zhdr');if(!dr||dr.querySelector('.zhlo'))return;var a=document.createElement('a');a.className='zhlo';a.href='/logout';
+  function mklo(){var a=document.createElement('a');a.className='zhlo';a.href='/logout';
     a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>'+(EN?'Log out':'تسجيل الخروج')+'</span>';
-    a.onclick=function(e){e.stopPropagation()};dr.appendChild(a)}
+    a.onclick=function(e){e.stopPropagation()};return a}
+  function lout(){if(guest())return;[].forEach.call(document.querySelectorAll('#zh .zh2 nav, #zh .zhdr'),function(c){if(!c.querySelector('.zhlo'))c.appendChild(mklo())})}
   function run(){try{css()}catch(e){}try{lout()}catch(e){}try{trig()}catch(e){}try{fix()}catch(e){}try{strip()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
   if(document.readyState!=='loading')run();
