@@ -18,9 +18,10 @@
     '1660205379':{k:'one'},
     '1020385356':{k:'qty',best:1,u:'c',ch:[1,3,5,10,50]},
     '247392077':{k:'one'},
-    '1486554702':{k:'opt'}
+    '1486554702':{k:'opt'},
+    '475158523':{k:'qty',u:'b',ch:[1,2,3,5,10,50],sku:1,d:'jm'},
+    '650316536':{k:'qty',u:'b',ch:[1,2,3,5,10,50],sku:1,d:'sk'}
   };
-  /*ZBUNDLES*/
   var BUN={'زاد الجمعة':{k:'qty',u:'b',ch:[1,2,3,5,10,50],sku:1,d:'jm'},'زاد السكينة':{k:'qty',u:'b',ch:[1,2,3,5,10,50],sku:1,d:'sk'}};
   var UN={
     ar:{q:['كل وحدة = مصحف. العدد اللي تختاره هو كمية طلبك.','اسم لكل مصحف','كل مصحف يُكتب عليه اسمه. عدد الخانات يساوي الكمية اللي تختارها.','اسم المصحف'],
@@ -239,7 +240,7 @@
   /* ===== الخطوة ٢: الاسم أو عبارة الإهداء / اسم لكل وحدة ===== */
   function qInputs(b){var n=qty();var box=b.querySelector('.zn-l');if(!box)return;var cur=box.querySelectorAll('input.zn-x');if(cur.length===n)return;var vals=[].map.call(cur,function(x){return x.value});box.innerHTML='';var u=UN[LG][cfg().u||'q'];
     for(var i=0;i<n;i++){var r=document.createElement('div');r.className='zk-row';r.innerHTML='<span class="zk-n">'+ard(i+1)+'</span>';var inp=document.createElement('input');inp.className='zn-x';inp.type='text';inp.maxLength=60;inp.placeholder=u[3]+' '+ard(i+1);inp.value=vals[i]||'';r.appendChild(inp);box.appendChild(r)}sync()}
-  function counter(b){var t=b.querySelector('textarea'),k=b.querySelector('.zk-cnt');if(t&&k){var s=ard(t.value.length)+' / '+ard(120);if(k.textContent!==s)k.textContent=s}}
+  function counter(b){var t=b.querySelector('textarea'),k=b.querySelector('.zk-cnt');if(t&&k){var s=t.value.length+' / 120';if(k.textContent!==s)k.textContent=s}}
   function nameCard(){var c=cfg(),f=form();if(!c||!f||!nativeNote())return;var b=document.getElementById('zname');
     if(b&&b.__v2){if(b.__q)qInputs(b);hideNativeRow();return}
     var s1=document.getElementById('zk-s1');
