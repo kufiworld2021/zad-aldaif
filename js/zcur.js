@@ -48,6 +48,9 @@
     '#zloc .zl-sy{display:inline-flex;align-items:center;gap:1px;color:inherit;opacity:.85}#zloc .zl-sy .zl-sar{width:.8em;height:.9em}',
     '#zloc .zl-ok{display:block;width:100%;height:48px;margin-top:24px;border:0;border-radius:10px;background:#425548;color:#F4EFE6;font:inherit;font-size:16px;font-weight:800;cursor:pointer}',
     '#zloc .zl-ok:hover{background:#2E3A33}#zloc .zl-ok[disabled]{opacity:.7;cursor:wait}',
+    '.zk-strip{position:relative!important;z-index:6!important;margin-top:30px!important;margin-bottom:14px!important;clear:both}',
+    '.zk-strip #ztr{position:relative;z-index:6}',
+    '@media (max-width:768px){.zk-strip{margin-top:22px!important}}',
     '.zk-cs{font-weight:800;font-size:.8em;margin:0 .25em}'
   ].join('');
   function css(){if(document.head&&!document.getElementById('zcur-css')){var s=document.createElement('style');s.id='zcur-css';s.textContent=CSS;document.head.appendChild(s)}}
@@ -99,8 +102,8 @@
   /* التوزيع في مكة بدل الحرم في أقسام الرئيسية */
   var FIX=[['توزيع في الحرم','توزيع في مكة'],['لضيوف الرحمن يدا بيد','للحجاج والمعتمرين'],['وصلنا الحرم وجاري التوزيع','وصلنا موقع التوزيع في مكة'],['وجبة الحرم','وجبة الضيف'],['في الحرم','في مكة']];
   function fix(){[].forEach.call(document.querySelectorAll('.zadx,.s-block-html-content'),function(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var v=n.nodeValue;if(v.indexOf('الحرم')<0)continue;var o=v;FIX.forEach(function(p){o=o.split(p[0]).join(p[1])});if(o!==v)n.nodeValue=o}})}
-  /* شريط المميزات الاربعة ينزل تحت المنتجات */
-  function strip(){var t=document.getElementById('ztr');var g=document.getElementById('zkg');if(!t||!g)return;var sb=t.closest('section.s-block')||t.closest('.s-block');var gb=g.closest('section.s-block')||g.closest('.s-block');if(!sb||!gb||sb===gb||sb.getAttribute('data-zmv'))return;sb.setAttribute('data-zmv','1');gb.parentNode.insertBefore(sb,gb.nextSibling)}
+  /* شريط المميزات الاربعة: تحت البنر مباشرة ومنفصل عنه وما يدخل تحته */
+  function strip(){var t=document.getElementById('ztr');if(!t)return;var sb=t.closest('section.s-block')||t.closest('.s-block');if(!sb||sb.classList.contains('zk-strip'))return;sb.classList.add('zk-strip')}
   function run(){try{css()}catch(e){}try{trig()}catch(e){}try{fix()}catch(e){}try{strip()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
   if(document.readyState!=='loading')run();
