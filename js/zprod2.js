@@ -35,7 +35,7 @@
         b:['Each unit = one set. The number you pick is your order quantity.','A name for each set','Each set carries its own name. The number of fields matches the quantity you choose.','Set name']}
   };
   var DS={
-    '880309113':{ar:['حزم مياه شرب معبأة نسلمها باسمك لضيوف الرحمن في الحرم.','الحزمة فيها 20 عبوة وأقل طلب 3 حزم (60 عبوة).'],en:['Packs of bottled drinking water, handed out in your name to the guests of Allah at the Haram.','Each pack has 20 bottles; the minimum order is 3 packs (60 bottles).']},
+    '880309113':{ar:['حزم مياه شرب معبأة نسلمها باسمك لضيوف الرحمن في مكة.','الحزمة فيها 20 عبوة وأقل طلب 3 حزم (60 عبوة).'],en:['Packs of bottled drinking water, handed out in your name to the guests of Allah in Makkah.','Each pack has 20 bottles; the minimum order is 3 packs (60 bottles).']},
     '1344516475':{ar:['تمر مختار في عبوات مرتبة نوزعه باسمك على ضيوف الرحمن.','العبوة فيها 5 تمرات وأقل طلب 10 عبوات (50 تمرة).'],en:['Selected dates in neat packs, handed out in your name to the guests of Allah.','Each pack has 5 dates; the minimum order is 10 packs (50 dates).']},
     '571002948':{ar:['وجبة متكاملة مرتبة في علبة محكمة نقدمها باسمك لضيوف الرحمن.','الوجبة تجهز طازجة يوم التوزيع وأقل طلب 3 وجبات.'],en:['A complete meal neatly packed in a sealed box, served in your name to the guests of Allah.','Meals are prepared fresh on the day of distribution; the minimum order is 3 meals.']},
     '2144730949':{ar:['مصحف بغلاف فاخر يكتب عليه الاسم أو الإهداء للاقتناء أو الإهداء لضيوف الرحمن.','مصحف واحد لكل وحدة وكل مصحف يكتب عليه اسمه.'],en:['A Quran with a premium cover inscribed with the name or dedication, to keep or to gift to the guests of Allah.','One Quran per unit, each inscribed with its own name.']},
@@ -49,35 +49,35 @@
     '1486554702':{ar:['طقم إحرام قطني مريح مع حقيبته يحتاجه كل حاج ومعتمر.','أقل طلب طقمين.'],en:['A comfortable cotton ihram set with its bag, needed by every Hajj and Umrah pilgrim.','The minimum order is 2 sets.']},
     jm:{ar:['خمس هدايا في مجموعة وحدة: مصحف يكتب عليه الاسم وسجادة صلاة ومسبحة إلكترونية ومسواك وتمر.','مجموعة كاملة لكل وحدة. تقدر تكتب اسم واحد للكل أو اسم مختلف لكل مجموعة.'],en:['Five gifts in one set: a Quran inscribed with the name, a prayer rug, a digital tasbih, a miswak and dates.','A full set per unit. Write one name for all, or a different name for each set.']},
     sk:{ar:['مصحف يكتب عليه الاسم مع كرسي صلاة قابل للطي هدية تعين ضيف الرحمن على عبادته.','مصحف وكرسي صلاة لكل وحدة وكل مجموعة يكتب عليها اسمها.'],en:['A Quran inscribed with the name plus a foldable prayer chair, a gift that helps the guest of Allah in worship.','A Quran and a prayer chair per unit, each set with its own name.']},
-    jd:{ar:['عشر وجبات وعشرة مصاحف وعشرة خواتم تسبيح في مجموعة وحدة نوزعها على ضيوف الرحمن في ساحات الحرم.','مجموعة كاملة لكل وحدة. تقدر تكتب اسم واحد للكل أو اسم مختلف لكل مجموعة.'],en:['Ten meals ten Qurans and ten tasbih counters in one set handed out to the guests of Allah at the Haram.','A full set per unit. Write one name for all or a different name for each set.']},
-    br:{ar:['عشر وجبات وعشر عبوات تمر في مجموعة وحدة نوزعها على ضيوف الرحمن في ساحات الحرم.','مجموعة كاملة لكل وحدة. تقدر تكتب اسم واحد للكل أو اسم مختلف لكل مجموعة.'],en:['Ten meals and ten packs of dates in one set handed out to the guests of Allah at the Haram.','A full set per unit. Write one name for all or a different name for each set.']},
-    nr:{ar:['سبع وجبات وسبعة مصاحف يكتب عليها الاسم في مجموعة وحدة نوزعها على ضيوف الرحمن في ساحات الحرم.','مجموعة كاملة لكل وحدة. تقدر تكتب اسم واحد للكل أو اسم مختلف لكل مجموعة.'],en:['Seven meals and seven Qurans inscribed with the name in one set handed out to the guests of Allah at the Haram.','A full set per unit. Write one name for all or a different name for each set.']}
+    jd:{ar:['عشر وجبات وعشرة مصاحف وعشرة خواتم تسبيح في مجموعة وحدة نوزعها على ضيوف الرحمن في مكة.','مجموعة كاملة لكل وحدة. تقدر تكتب اسم واحد للكل أو اسم مختلف لكل مجموعة.'],en:['Ten meals ten Qurans and ten tasbih counters in one set handed out to the guests of Allah in Makkah.','A full set per unit. Write one name for all or a different name for each set.']},
+    br:{ar:['عشر وجبات وعشر عبوات تمر في مجموعة وحدة نوزعها على ضيوف الرحمن في مكة.','مجموعة كاملة لكل وحدة. تقدر تكتب اسم واحد للكل أو اسم مختلف لكل مجموعة.'],en:['Ten meals and ten packs of dates in one set handed out to the guests of Allah in Makkah.','A full set per unit. Write one name for all or a different name for each set.']},
+    nr:{ar:['سبع وجبات وسبعة مصاحف يكتب عليها الاسم في مجموعة وحدة نوزعها على ضيوف الرحمن في مكة.','مجموعة كاملة لكل وحدة. تقدر تكتب اسم واحد للكل أو اسم مختلف لكل مجموعة.'],en:['Seven meals and seven Qurans inscribed with the name in one set handed out to the guests of Allah in Makkah.','A full set per unit. Write one name for all or a different name for each set.']}
   };
   var TX={
     ar:{best:'الأكثر طلبا',pill:'توثيق بالفيديو خلال 24 ساعة',tot:'الإجمالي لـ ',cnt:'العدد',t:'الاسم أو عبارة الإهداء',d:'مثال: عن والدتي فاطمة رحمها الله',p:'اكتب الاسم أو العبارة هنا',s:'راجع الإملاء قبل الإضافة للسلة',
         e:'اكتب الاسم أو عبارة الإهداء قبل الإضافة للسلة',qe:'اكتب اسم لكل وحدة قبل الإضافة للسلة',ok1:'بإضافتك للسلة تفوض متجر زاد الضيف بتنفيذ وتسليم هذا المنتج نيابة عنك وفق وصف الخدمة و',ok2:'سياسة التنفيذ',
-        det:'تفاصيل المنتج',inc:'يشمل طلبك:',exe:'التنفيذ:',exeT:'نجهز طلبك ونسلمه لضيوف الرحمن في الحرم ويوصلك مقطع التوثيق على واتساب خلال 24 ساعة. بدون رسوم شحن وبدون عنوان.',
+        det:'تفاصيل المنتج',inc:'يشمل طلبك:',exe:'التنفيذ:',exeT:'نجهز طلبك ونسلمه لضيوف الرحمن في مكة ويوصلك مقطع التوثيق على واتساب خلال 24 ساعة. بدون رسوم شحن وبدون عنوان.',
         dis:'زاد الضيف متجر تجاري يبيع بسعر معلن ويصدر فاتورة إلكترونية ولا يستقبل التبرعات.',
-        dp:'من موقع التسليم في الحرم',dt:'شاهد كيف نوثق طلبك',ds:'هذا نفس نوع المقطع اللي يوصلك على واتساب خلال 24 ساعة بعد تنفيذ طلبك.',demo:'عرض توضيحي',
-        st:'زاد الضيف',ss:'حساب تجاري',m1:'طلبك جاهز وكتبنا «عن والدتي رحمها الله» على الهدية ✓',m2:'وصلنا ساحة الحرم وجاري التسليم الآن',m3:'مقطع توثيق طلبك 🎥',t1:'9:12 ص',t2:'4:40 م',t3:'4:52 م',
+        dp:'من موقع التسليم في مكة',dt:'شاهد كيف نوثق طلبك',ds:'هذا نفس نوع المقطع اللي يوصلك على واتساب خلال 24 ساعة بعد تنفيذ طلبك.',demo:'عرض توضيحي',
+        st:'زاد الضيف',ss:'حساب تجاري',m1:'طلبك جاهز وكتبنا «عن والدتي رحمها الله» على الهدية ✓',m2:'وصلنا موقع التوزيع في مكة وجاري التسليم الآن',m3:'مقطع توثيق طلبك 🎥',t1:'9:12 ص',t2:'4:40 م',t3:'4:52 م',
         ft:'أسئلة شائعة',fs:'إجابات سريعة قبل ما تطلب.',rel:'العملاء اشتروا أيضا'},
     en:{best:'Best seller',pill:'Video proof within 24 hours',tot:'Total for ',cnt:'Quantity',t:'Name or dedication',d:'Example: On behalf of my mother Fatimah, may Allah have mercy on her',p:'Write the name or phrase here',s:'Check the spelling before adding to cart',
         e:'Please write the name or dedication before adding to cart',qe:'Please write a name for each unit before adding to cart',ok1:'By adding to cart you authorise Zad Al-Daif to fulfil and deliver this product on your behalf, according to the service description and the ',ok2:'fulfilment policy',
-        det:'Product details',inc:'Your order includes:',exe:'Fulfilment:',exeT:'We prepare your order and hand it to the guests of Allah at the Haram; the documentation video reaches you on WhatsApp within 24 hours. No shipping fees and no address needed.',
+        det:'Product details',inc:'Your order includes:',exe:'Fulfilment:',exeT:'We prepare your order and hand it to the guests of Allah in Makkah; the documentation video reaches you on WhatsApp within 24 hours. No shipping fees and no address needed.',
         dis:'Zad Al-Daif is a commercial store selling at listed prices with an e-invoice, and does not accept donations.',
-        dp:'From the delivery spot at the Haram',dt:'See how we document your order',ds:'This is the same kind of video you receive on WhatsApp within 24 hours after your order is fulfilled.',demo:'Demo',
-        st:'Zad Al-Daif',ss:'Business account',m1:'Your order is ready, and we wrote “On behalf of my mother, may Allah have mercy on her” on the gift ✓',m2:'We reached the Haram courtyard and are delivering now',m3:'Your order documentation video 🎥',t1:'9:12 AM',t2:'4:40 PM',t3:'4:52 PM',
+        dp:'From the delivery spot in Makkah',dt:'See how we document your order',ds:'This is the same kind of video you receive on WhatsApp within 24 hours after your order is fulfilled.',demo:'Demo',
+        st:'Zad Al-Daif',ss:'Business account',m1:'Your order is ready, and we wrote “On behalf of my mother, may Allah have mercy on her” on the gift ✓',m2:'We reached the distribution point in Makkah and are delivering now',m3:'Your order documentation video 🎥',t1:'9:12 AM',t2:'4:40 PM',t3:'4:52 PM',
         ft:'Frequently asked questions',fs:'Quick answers before you order.',rel:'Customers also bought'}
   };
   var L=TX[LG];
   var FAQ={
     ar:[['متى يوصلني مقطع التوثيق؟','يوصلك على واتساب خلال 24 ساعة من تنفيذ طلبك على رقم الجوال المسجل في الطلب.'],
         ['كيف أكتب الاسم؟','اكتب الاسم أو عبارة الإهداء في الخانة المخصصة تحت الخيارات وهي إلزامية. راجع الإملاء قبل الإضافة للسلة لأننا نكتبها مثل ما هي.'],
-        ['وش يصير بعد ما أطلب؟','نجهز طلبك ونسلمه لضيوف الرحمن في الحرم نيابة عنك وخلال 24 ساعة يوصلك مقطع التوثيق على واتساب مع الفاتورة الإلكترونية.'],
+        ['وش يصير بعد ما أطلب؟','نجهز طلبك ونسلمه لضيوف الرحمن في مكة نيابة عنك وخلال 24 ساعة يوصلك مقطع التوثيق على واتساب مع الفاتورة الإلكترونية.'],
         ['هل فيه رسوم شحن؟','لا. ما نضيف رسوم شحن وما تحتاج تكتب عنوان لإتمام الطلب.']],
     en:[['When will I get the documentation video?','It reaches you on WhatsApp within 24 hours of fulfilling your order, on the mobile number in your order.'],
         ['How do I write the name?','Write the name or dedication in the dedicated field under the options; it is required. Check the spelling before adding to cart, as we write it exactly as is.'],
-        ['What happens after I order?','We prepare your order and hand it to the guests of Allah at the Haram on your behalf, and within 24 hours you receive the documentation video on WhatsApp with the e-invoice.'],
+        ['What happens after I order?','We prepare your order and hand it to the guests of Allah in Makkah on your behalf, and within 24 hours you receive the documentation video on WhatsApp with the e-invoice.'],
         ['Are there shipping fees?','No. We add no shipping fees, and you don’t need to enter an address to complete the order.']]
   };
   var FQ={ar:['أقدر أكتب اسم مختلف لكل وحدة؟','نعم عدد خانات الأسماء يساوي العدد اللي تختاره وكل وحدة يكتب عليها اسمها.'],
