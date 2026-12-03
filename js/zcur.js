@@ -7,7 +7,7 @@
   var GH='https://kufiworld2021.github.io/zad-aldaif/img/';
   var PHONE='966598995024';
   var S=EN?'right':'left';
-  var LIST=[['SAR','ريال سعودي','Saudi Riyal','ر.س'],['USD','دولار أمريكي','US Dollar','$'],['EUR','يورو','Euro','€'],['GBP','جنيه إسترليني','British Pound','£']];
+  var LIST=[['SAR','ريال سعودي','Saudi Riyal','ر.س'],['USD','دولار أمريكي','US Dollar','$'],['GBP','جنيه إسترليني','British Pound','£'],['EUR','يورو','Euro','€']];
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function cur(){try{var c=salla.config.get('user.currency_code')||'SAR';var a=salla.config.get('currencies')||{};var x=a[c]||{};return {c:c,r:+x.amount||1,s:x.symbol||c,on:Object.keys(a)}}catch(e){return {c:'SAR',r:1,s:'ر.س',on:['SAR']}}}
   function fmt(v){var r=Math.round(v*100)/100;return r%1===0?String(r):r.toFixed(2)}
@@ -37,18 +37,28 @@
     '#zloc select{width:100%;height:48px;border:1px solid #E6DED1;border-radius:10px;background:#fff;padding:0 14px;font:inherit;font-size:15px;font-weight:600;color:#2E3A33;-webkit-appearance:none;appearance:none;cursor:pointer;outline:none;box-shadow:none}',
     '#zloc select:focus{border-color:#425548}',
     '#zloc .zl-sel:after{content:"";position:absolute;top:50%;'+S+':17px;width:8px;height:8px;border-right:2px solid #425548;border-bottom:2px solid #425548;transform:translateY(-70%) rotate(45deg);pointer-events:none}',
+    '#zloc .zl-dd{position:relative}',
+    '#zloc .zl-dv{display:flex;align-items:center;gap:6px;width:100%;height:48px;border:1px solid #E6DED1;border-radius:10px;background:#fff;padding:0 14px;font:inherit;font-size:15px;font-weight:600;color:#2E3A33;cursor:pointer;text-align:start;position:relative}',
+    '#zloc .zl-dd.op .zl-dv{border-color:#425548}',
+    '#zloc .zl-dv:after{content:"";position:absolute;top:50%;'+S+':17px;width:8px;height:8px;border-right:2px solid #425548;border-bottom:2px solid #425548;transform:translateY(-70%) rotate(45deg)}',
+    '#zloc .zl-dl{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:3;background:#fff;border:1px solid #E6DED1;border-radius:12px;box-shadow:0 18px 40px -18px rgba(46,58,51,.45);padding:5px}',
+    '#zloc .zl-dl[hidden]{display:none}',
+    '#zloc .zl-dl button{display:flex;align-items:center;gap:6px;width:100%;border:0;background:transparent;border-radius:8px;padding:10px 12px;font:inherit;font-size:15px;font-weight:600;color:#2E3A33;cursor:pointer;text-align:start}',
+    '#zloc .zl-dl button:hover{background:#F4EFE6}#zloc .zl-dl button.on{background:#425548;color:#F4EFE6}',
+    '#zloc .zl-sy{display:inline-flex;align-items:center;gap:1px;color:inherit;opacity:.85}#zloc .zl-sy .zl-sar{width:.8em;height:.9em}',
     '#zloc .zl-ok{display:block;width:100%;height:48px;margin-top:24px;border:0;border-radius:10px;background:#425548;color:#F4EFE6;font:inherit;font-size:16px;font-weight:800;cursor:pointer}',
     '#zloc .zl-ok:hover{background:#2E3A33}#zloc .zl-ok[disabled]{opacity:.7;cursor:wait}',
     '.zk-cs{font-weight:800;font-size:.8em;margin:0 .25em}'
   ].join('');
   function css(){if(document.head&&!document.getElementById('zcur-css')){var s=document.createElement('style');s.id='zcur-css';s.textContent=CSS;document.head.appendChild(s)}}
   function sym(k){return k.c==='SAR'?'<span class="zl-sar" role="img" aria-label="'+(EN?'SAR':'ريال')+'"></span>':'<span class="zl-cs">'+esc(k.s)+'</span>'}
+  function oname(x){return '<span>'+esc(EN?x[2]:x[1])+'</span><span class="zl-sy">('+(x[0]==='SAR'?'<span class="zl-sar" aria-label="'+(EN?'SAR':'ريال')+'"></span>':esc(x[3]))+')</span>'}
   function tl(k){return '<b>'+(EN?'English':'العربية')+'</b><em></em>'+sym(k)}
   /* نافذة اللغة والعملة */
   function close(){var w=document.getElementById('zloc');if(w)w.remove();document.removeEventListener('keydown',onKey)}
   function onKey(e){if(e.key==='Escape')close()}
   function setLang(L){if(L==='en'){LS('zadlang','en');location.reload();return}LS('zadlang',null);if(PATHEN()){var p=location.pathname.replace(/\/en(?=\/|$)/,'')||'/';location.href=p+location.search;return}location.reload()}
-  function apply(w){var r=w.querySelector('input[name="zl-lang"]:checked');var L=r?r.value:(EN?'en':'ar');var sel=w.querySelector('select');var k=cur();var C=sel?sel.value:k.c;var lc=(L==='en')!==EN,cc=C!==k.c;if(!lc&&!cc){close();return}
+  function apply(w){var r=w.querySelector('input[name="zl-lang"]:checked');var L=r?r.value:(EN?'en':'ar');var dd=w.querySelector('.zl-dd');var k=cur();var C=dd?dd.getAttribute('data-v'):k.c;var lc=(L==='en')!==EN,cc=C!==k.c;if(!lc&&!cc){close();return}
     var b=w.querySelector('.zl-ok');b.disabled=true;
     var p=cc?new Promise(function(res){setTimeout(res,5000);try{salla.api.currency.change(C).then(res,res)}catch(e){res()}}):Promise.resolve();
     p.then(function(){if(lc)setLang(L);else location.reload()})}
@@ -59,9 +69,13 @@
       +'<h4>'+(EN?'Language':'اللغة')+'</h4>'
       +'<label class="zl-r"><input type="radio" name="zl-lang" value="ar"'+(EN?'':' checked')+'><span>العربية</span></label>'
       +'<label class="zl-r"><input type="radio" name="zl-lang" value="en"'+(EN?' checked':'')+'><span>English</span></label>'
-      +(on.length>1?'<h4 class="zl-h2">'+(EN?'Currency':'العملة')+'</h4><div class="zl-sel"><select aria-label="'+(EN?'Currency':'العملة')+'">'+on.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===k.c?' selected':'')+'>'+esc(EN?x[2]:x[1])+'</option>'}).join('')+'</select></div>':'')
+      +(on.length>1?'<h4 class="zl-h2">'+(EN?'Currency':'العملة')+'</h4><div class="zl-dd" data-v="'+k.c+'"><button type="button" class="zl-dv" aria-haspopup="listbox" aria-label="'+(EN?'Currency':'العملة')+'">'+oname(LIST.filter(function(x){return x[0]===k.c})[0]||on[0])+'</button><div class="zl-dl" role="listbox" hidden>'+on.map(function(x){return '<button type="button" role="option" data-c="'+x[0]+'"'+(x[0]===k.c?' class="on" aria-selected="true"':'')+'>'+oname(x)+'</button>'}).join('')+'</div></div>':'')
       +'<button type="button" class="zl-ok">'+(EN?'OK':'موافق')+'</button></div>';
     document.body.appendChild(w);
+    var dd=w.querySelector('.zl-dd');if(dd){var dv=dd.querySelector('.zl-dv'),dl=dd.querySelector('.zl-dl');
+      dv.onclick=function(e){e.stopPropagation();dl.hidden=!dl.hidden;dd.classList.toggle('op',!dl.hidden)};
+      dl.addEventListener('click',function(e){var o=e.target.closest('button[data-c]');if(!o)return;e.stopPropagation();dd.setAttribute('data-v',o.getAttribute('data-c'));dv.innerHTML=o.innerHTML;[].forEach.call(dl.children,function(x){x.classList.toggle('on',x===o);x.setAttribute('aria-selected',x===o?'true':'false')});dl.hidden=true;dd.classList.remove('op')});
+      w.querySelector('.zl-box').addEventListener('click',function(e){if(!dd.contains(e.target)){dl.hidden=true;dd.classList.remove('op')}})}
     w.addEventListener('click',function(e){if(e.target===w||e.target.closest('.zl-x'))close()});
     w.querySelector('.zl-ok').onclick=function(){apply(w)};
     document.addEventListener('keydown',onKey)}
