@@ -60,6 +60,7 @@
     '@media (max-width:760px){#zh .zh2 nav .zhlo{display:flex!important}}',
     '#zft .zdn{margin:12px auto 0;max-width:560px;font-size:14px;line-height:1.9;font-weight:700;color:inherit;opacity:.92;text-align:center}',
     '#zvf{display:none!important}',
+    '.s-product-card-price .zk-pu,.s-product-card-sale-price .zk-pu{font-style:normal;font-size:11px;font-weight:600;color:#7d877f;margin-inline-start:4px;white-space:nowrap}',
     '#zft a.vf{cursor:pointer}',
     '#zcert{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,28,24,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}',
     '#zcert[hidden]{display:none}',
@@ -153,7 +154,15 @@
     m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.zc-x'))m.hidden=true});document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=true});document.body.appendChild(m)}m.hidden=false}
   function cert(){var a=document.querySelector('#zft a.vf');if(!a||a.__zc)return;a.__zc=1;a.setAttribute('role','button');a.setAttribute('tabindex','0');
     a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();certOpen()},true);a.addEventListener('keydown',function(e){if(e.key==='Enter')certOpen()})}
-  function run(){try{css()}catch(e){}try{lout()}catch(e){}try{trig()}catch(e){}try{fix()}catch(e){}try{strip()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}try{trust()}catch(e){}try{cert()}catch(e){}}
+  /* سعر الوحدة على كروت البكجات برا صفحة المنتج (عرض فقط) */
+  var UB={'1648662642':10,'1709388655':10,'61787931':10,'475158523':1,'650316536':1};
+  function upu(){[].forEach.call(document.querySelectorAll('custom-salla-product-card,salla-product-card'),function(c){var id=String(c.id||(c.getAttribute('product-id')||''));var d=UB[id];if(!d)return;
+    var pe=c.querySelector('.s-product-card-sale-price')||c.querySelector('.s-product-card-price');if(!pe||pe.getAttribute('data-zu')===pe.textContent)return;
+    if(d>1){var w=document.createTreeWalker(pe,4),n;while(n=w.nextNode()){var t=n.nodeValue;var m=t.match(/[\d٠-٩][\d٠-٩,٬٫.]*/);if(!m)continue;var ai=/[٠-٩]/.test(m[0]);var v=parseFloat(m[0].replace(/[٠-٩]/g,function(x){return String(x.charCodeAt(0)-1632)}).replace(/[,٬]/g,'').replace('٫','.'));if(!v)continue;
+      var r=Math.round(v/d*100)/100;var o=String(r);if(ai)o=o.replace(/\d/g,function(x){return String.fromCharCode(1632+ +x)}).replace('.','٫');n.nodeValue=t.replace(m[0],o);break}}
+    if(!pe.querySelector('.zk-pu')){var l=document.createElement('i');l.className='zk-pu';l.textContent=EN?'per unit':'للوحدة';pe.appendChild(l)}
+    pe.setAttribute('data-zu',pe.textContent)})}
+  function run(){try{css()}catch(e){}try{lout()}catch(e){}try{trig()}catch(e){}try{fix()}catch(e){}try{strip()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}try{trust()}catch(e){}try{cert()}catch(e){}try{upu()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
   if(document.readyState!=='loading')run();
   document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
