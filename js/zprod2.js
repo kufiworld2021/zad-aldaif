@@ -19,20 +19,20 @@
     '1020385356':{k:'qty',best:1,u:'c',ch:[1,3,5,10,50]},
     '247392077':{k:'one'},
     '1486554702':{k:'opt'},
-    '475158523':{k:'qty',u:'b',ch:[1,2,3,5,10,50],sku:1,d:'jm'},
-    '650316536':{k:'qty',u:'b',ch:[1,2,3,5,10,50],sku:1,d:'sk'},
-    '1648662642':{k:'qty',u:'b',ch:[1,2,3,5,10],sku:1,d:'jd'},
-    '1709388655':{k:'qty',u:'b',ch:[1,2,3,5,10],sku:1,d:'br'},
-    '61787931':{k:'qty',u:'b',ch:[1,2,3,5,10],sku:1,d:'nr'}
+    '475158523':{k:'qty',u:'b',ch:[5,10,20,30,40,50,60,70,80,90,100],sku:1,d:'jm'},
+    '650316536':{k:'qty',u:'b',ch:[5,10,20,30,40,50,60,70,80,90,100],sku:1,d:'sk'},
+    '1648662642':{k:'qty',u:'b',ch:[5,10,20,30,40,50,60,70,80,90,100],sku:1,d:'jd'},
+    '1709388655':{k:'qty',u:'b',ch:[5,10,20,30,40,50,60,70,80,90,100],sku:1,d:'br'},
+    '61787931':{k:'qty',u:'b',ch:[5,10,20,30,40,50,60,70,80,90,100],sku:1,d:'nr'}
   };
-  var BUN={'زاد الإحسان':{k:'qty',u:'b',ch:[1,2,3,5,10,50],sku:1,d:'jm'},'زاد العطاء':{k:'qty',u:'b',ch:[1,2,3,5,10,50],sku:1,d:'sk'},'زاد الجود':{k:'qty',u:'b',ch:[1,2,3,5,10],sku:1,d:'jd'},'زاد البركة':{k:'qty',u:'b',ch:[1,2,3,5,10],sku:1,d:'br'},'زاد النور':{k:'qty',u:'b',ch:[1,2,3,5,10],sku:1,d:'nr'}};
+  var BUN={'زاد الإحسان':{k:'qty',u:'b',ch:[5,10,20,30,40,50,60,70,80,90,100],sku:1,d:'jm'},'زاد العطاء':{k:'qty',u:'b',ch:[5,10,20,30,40,50,60,70,80,90,100],sku:1,d:'sk'},'زاد الجود':{k:'qty',u:'b',ch:[5,10,20,30,40,50,60,70,80,90,100],sku:1,d:'jd'},'زاد البركة':{k:'qty',u:'b',ch:[5,10,20,30,40,50,60,70,80,90,100],sku:1,d:'br'},'زاد النور':{k:'qty',u:'b',ch:[5,10,20,30,40,50,60,70,80,90,100],sku:1,d:'nr'}};
   var UN={
     ar:{q:['كل وحدة = مصحف. العدد اللي تختاره هو كمية طلبك.','اسم لكل مصحف','كل مصحف يكتب عليه اسمه. عدد الخانات يساوي الكمية اللي تختارها.','اسم المصحف'],
         c:['كل وحدة = كرسي. العدد اللي تختاره هو كمية طلبك.','اسم لكل كرسي','كل كرسي يكتب عليه اسمه. عدد الخانات يساوي الكمية اللي تختارها.','اسم الكرسي'],
-        b:['كل وحدة = مجموعة. العدد اللي تختاره هو كمية طلبك.','اسم لكل مجموعة','كل مجموعة يكتب عليها اسمها. عدد الخانات يساوي الكمية اللي تختارها.','اسم المجموعة']},
+        b:['كل وحدة = مجموعة. العدد اللي تختاره هو كمية طلبك.','اسم لكل مجموعة','اكتب الاسم في أول خانة ويتكتب على كل المجموعات أو اكتب اسم مختلف لكل مجموعة.','اسم المجموعة']},
     en:{q:['Each unit = one Quran. The number you pick is your order quantity.','A name for each Quran','Each Quran carries its own name. The number of fields matches the quantity you choose.','Quran name'],
         c:['Each unit = one chair. The number you pick is your order quantity.','A name for each chair','Each chair carries its own name. The number of fields matches the quantity you choose.','Chair name'],
-        b:['Each unit = one set. The number you pick is your order quantity.','A name for each set','Each set carries its own name. The number of fields matches the quantity you choose.','Set name']}
+        b:['Each unit = one set. The number you pick is your order quantity.','A name for each set','Write the name in the first field and it goes on every set, or write a different name for each set.','Set name']}
   };
   var DS={
     '880309113':{ar:['حزم مياه شرب معبأة نسلمها باسمك لضيوف الرحمن في مكة.','الحزمة فيها 20 عبوة وأقل طلب 3 حزم (60 عبوة).'],en:['Packs of bottled drinking water, handed out in your name to the guests of Allah in Makkah.','Each pack has 20 bottles; the minimum order is 3 packs (60 bottles).']},
@@ -200,9 +200,9 @@
   function setQty(n){var qi=document.querySelector('form.product-form salla-quantity-input');var q=qtyIn();try{if(qi&&qi.setValue)qi.setValue(n)}catch(e){}
     if(q&&String(q.value)!==String(n)){q.value=n;try{q.dispatchEvent(new Event('input',{bubbles:true}));q.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}}
   function setNative(v){var t=nativeNote();if(!t||t.value===v)return;t.value=v;try{t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}
-  function compose(){var b=document.getElementById('zname');if(!b)return '';if(b.__q){var ins=b.querySelectorAll('input.zn-x'),a=[];for(var i=0;i<ins.length;i++){var v=ins[i].value.trim();a.push(ins.length>1?(i+1)+'- '+v:v)}return a.join('\n')}var t=b.querySelector('textarea');return t?t.value.trim():''}
+  function compose(){var b=document.getElementById('zname');if(!b)return '';if(b.__q){var ins=b.querySelectorAll('input.zn-x'),a=[];var one=(cfg()||{}).u==='b',f0=ins[0]?ins[0].value.trim():'',df=false;for(var j=1;j<ins.length;j++){var w=ins[j].value.trim();if(w&&w!==f0)df=true}if(one&&!df)return f0;for(var i=0;i<ins.length;i++){var v=ins[i].value.trim()||(one?f0:'');a.push(ins.length>1?(i+1)+'- '+v:v)}return a.join('\n')}var t=b.querySelector('textarea');return t?t.value.trim():''}
   function sync(){setNative(compose())}
-  function filled(){var b=document.getElementById('zname');if(!b)return true;var xs=b.querySelectorAll(b.__q?'input.zn-x':'textarea');for(var i=0;i<xs.length;i++)if(!xs[i].value.trim())return false;return true}
+  function filled(){var b=document.getElementById('zname');if(!b)return true;var xs=b.querySelectorAll(b.__q?'input.zn-x':'textarea');var m=(b.__q&&(cfg()||{}).u==='b')?Math.min(1,xs.length):xs.length;for(var i=0;i<m;i++)if(!xs[i].value.trim())return false;return true}
   function hideNativeRow(){var t=nativeNote();if(!t)return;var cc=t.closest('.collapse-content');var row=t.closest('.sm\\:grid')||(cc&&cc.parentElement&&cc.parentElement.parentElement);if(!row||row.__zh)return;row.__zh=1;row.style.display='none';var sec=row.closest('section');if(sec&&!sec.contains(document.getElementById('zname'))){var other=[].some.call(sec.children,function(c){return c!==row&&c.offsetParent!==null&&c.textContent.trim()});if(!other)sec.style.display='none'}}
   /* ===== أعلى الصفحة: شارة + توثيق + السعر ===== */
   var PR={},BASE=null,SEL=null,OLD=null;
@@ -242,7 +242,7 @@
       var h2='<div class="zk-sh"><span class="zk-n">'+ard(1)+'</span><span>'+esc(L.cnt)+'</span></div><p class="zk-sd">'+esc(u[0])+'</p><div class="zk-chips zk-num">';
       c.ch.forEach(function(n){h2+='<button type="button" class="zk-chip" data-n="'+n+'">'+ard(n)+'</button>'});w2.innerHTML=h2+'</div>';
       f.insertBefore(w2,startRef(f));
-      w2.addEventListener('click',function(e){var b=e.target.closest('.zk-chip');if(!b)return;setQty(+b.getAttribute('data-n'));markQty();var nb=document.getElementById('zname');if(nb)qInputs(nb)});markQty()}}
+      w2.addEventListener('click',function(e){var b=e.target.closest('.zk-chip');if(!b)return;setQty(+b.getAttribute('data-n'));markQty();var nb=document.getElementById('zname');if(nb)qInputs(nb)});if(qty()<c.ch[0])setQty(c.ch[0]);markQty()}}
   function startRef(f){var a=f.querySelector(':scope>salla-product-options')||f.querySelector(':scope>salla-hook[name="product:single.form.start"]');return a?a.nextSibling:f.firstChild}
   function markQty(){var n=qty();[].forEach.call(document.querySelectorAll('#zk-s1 .zk-chip[data-n]'),function(b){b.classList.toggle('on',+b.getAttribute('data-n')===n)})}
   /* ===== الخطوة ٢: الاسم أو عبارة الإهداء / اسم لكل وحدة ===== */
@@ -319,5 +319,5 @@
   document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
   try{new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
   document.addEventListener('change',function(e){if(e.target&&e.target.name==='quantity'){var b=document.getElementById('zname');if(b&&b.__q)qInputs(b);markQty()}},true);
-  setInterval(function(){var b=document.getElementById('zname');if(b&&b.__q)qInputs(b);if(document.querySelector('#zk-s1 .zk-chip[data-n]'))markQty()},500);
+  setInterval(function(){var cf=cfg();if(cf&&cf.k==='qty'&&cf.ch&&cf.ch[0]>1&&document.getElementById('zk-s1')&&qtyIn()&&qty()<cf.ch[0])setQty(cf.ch[0]);var b=document.getElementById('zname');if(b&&b.__q)qInputs(b);if(document.querySelector('#zk-s1 .zk-chip[data-n]'))markQty()},500);
 })();
