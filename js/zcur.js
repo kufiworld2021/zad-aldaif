@@ -133,7 +133,7 @@
   var CRN='7033055398',ECA='0000352494';
   function tb(img,alt,l,n){return '<div class="zk-tb"><span class="zk-ti"><img src="'+GH+'trust/'+img+'" alt="'+alt+'" width="38" height="38" loading="lazy"></span><span class="zk-tx"><small>'+l+'</small><b dir="ltr">'+n+'</b></span></div>'}
   function trust(){var f=document.querySelector('#zft');if(!f)return;
-    var top=f.querySelector('.top');if(top&&!top.querySelector('.zk-reg')){var r=document.createElement('p');r.className='zk-reg';
+    var top=f.querySelector('.top');if(top&&!top.querySelector('.zk-reg')){var r=document.createElement('p');r.className='zk-reg';if(EN)r.dir='ltr';
       r.innerHTML=EN?'Zad Al-Daif is registered with the Saudi Business Center<br>E-commerce authentication number: <b dir="ltr">'+ECA+'</b>':'متجر زاد الضيف مسجل لدى المركز السعودي للأعمال<br>رقم توثيق التجارة الإلكترونية: <b dir="ltr">'+ECA+'</b>';
       var ref=top.querySelector('.zdn')||top.querySelector('.dv');if(ref)top.insertBefore(r,ref);else top.appendChild(r)}
     if(f.querySelector('.zk-tr'))return;var w=document.createElement('div');w.className='zk-tr';
