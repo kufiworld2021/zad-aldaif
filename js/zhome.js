@@ -6,11 +6,11 @@
   function LS(k){try{return localStorage.getItem(k)}catch(e){return null}}
   var EN=/(^|\/)en(\/|$)/.test(location.pathname)||LS('zadlang')==='en';
   var BN=[
-    {id:'475158523',n:'زاد الإحسان',ne:'Zad Al-Ihsan',sub:'هدية كاملة باسم من تحب',sube:'A complete gift in a loved one’s name',tag:'٥ هدايا في مجموعة',tage:'5 gifts in one set',it:['مصحف باسم من تحب','سجادة','سبحة','مسواك','تمر'],ite:['A Quran in a loved one’s name','Prayer rug','Tasbih','Miswak','Dates'],p:65,old:0,img:'jumuah',lab:'زاد الإحسان',labe:'Al-Ihsan'},
-    {id:'650316536',n:'زاد العطاء',ne:'Zad Al-Ataa',sub:'مصحف وكرسي صلاة باسم من تحب',sube:'A Quran and a prayer chair in a loved one’s name',tag:'مصحف + كرسي · توفر 10',tage:'Quran + chair · save 10',it:['مصحف باسم من تحب','كرسي صلاة قابل للطي'],ite:['A Quran in a loved one’s name','Foldable prayer chair'],p:94,old:104,img:'sakina',lab:'زاد العطاء',labe:'Al-Ataa'},
-    {id:'1648662642',n:'زاد الجود',ne:'Zad Al-Joud',sub:'وجبات ومصاحف وخواتم تسبيح باسم من تحب',sube:'Meals Qurans and tasbih counters in a loved one’s name',tag:'30 هدية في مجموعة',tage:'30 gifts in one set',it:['10 وجبات','10 مصاحف','10 خواتم تسبيح'],ite:['10 meals','10 Qurans','10 tasbih counters'],p:505,old:0,img:'karam',lab:'زاد الجود',labe:'Al-Joud'},
-    {id:'1709388655',n:'زاد البركة',ne:'Zad Al-Barakah',sub:'وجبات وتمر لضيوف الرحمن باسم من تحب',sube:'Meals and dates for the guests of Allah in a loved one’s name',tag:'20 هدية في مجموعة',tage:'20 gifts in one set',it:['10 وجبات','10 عبوات تمر'],ite:['10 meals','10 dates packs'],p:220,old:0,img:'itaam',lab:'زاد البركة',labe:'Al-Barakah'},
-    {id:'61787931',n:'زاد النور',ne:'Zad Al-Noor',sub:'وجبات ومصاحف باسم من تحب',sube:'Meals and Qurans in a loved one’s name',tag:'14 هدية في مجموعة',tage:'14 gifts in one set',it:['7 وجبات','7 مصاحف'],ite:['7 meals','7 Qurans'],p:405,old:0,img:'khair',lab:'زاد النور',labe:'Al-Noor'}
+    {id:'475158523',n:'زاد الإحسان',ne:'Zad Al-Ihsan',sub:'هدية كاملة باسم من تحب',sube:'A complete gift in a loved one’s name',tag:'٥ هدايا في مجموعة',tage:'5 gifts in one set',it:['مصحف باسم من تحب','سجادة','سبحة','مسواك','تمر'],ite:['A Quran in a loved one’s name','Prayer rug','Tasbih','Miswak','Dates'],p:65,old:0,img:'zad-ihsan',lab:'زاد الإحسان',labe:'Al-Ihsan'},
+    {id:'650316536',n:'زاد العطاء',ne:'Zad Al-Ataa',sub:'مصحف وكرسي صلاة باسم من تحب',sube:'A Quran and a prayer chair in a loved one’s name',tag:'مصحف + كرسي · توفر 10',tage:'Quran + chair · save 10',it:['مصحف باسم من تحب','كرسي صلاة قابل للطي'],ite:['A Quran in a loved one’s name','Foldable prayer chair'],p:94,old:104,img:'zad-ataa',lab:'زاد العطاء',labe:'Al-Ataa'},
+    {id:'1648662642',n:'زاد الجود',ne:'Zad Al-Joud',sub:'وجبات ومصاحف وخواتم تسبيح باسم من تحب',sube:'Meals Qurans and tasbih counters in a loved one’s name',tag:'30 هدية في مجموعة',tage:'30 gifts in one set',it:['10 وجبات','10 مصاحف','10 خواتم تسبيح'],ite:['10 meals','10 Qurans','10 tasbih counters'],p:505,old:0,img:'zad-joud',lab:'زاد الجود',labe:'Al-Joud'},
+    {id:'1709388655',n:'زاد البركة',ne:'Zad Al-Barakah',sub:'وجبات وتمر لضيوف الرحمن باسم من تحب',sube:'Meals and dates for the guests of Allah in a loved one’s name',tag:'20 هدية في مجموعة',tage:'20 gifts in one set',it:['10 وجبات','10 عبوات تمر'],ite:['10 meals','10 dates packs'],p:220,old:0,img:'zad-baraka',lab:'زاد البركة',labe:'Al-Barakah'},
+    {id:'61787931',n:'زاد النور',ne:'Zad Al-Noor',sub:'وجبات ومصاحف باسم من تحب',sube:'Meals and Qurans in a loved one’s name',tag:'14 هدية في مجموعة',tage:'14 gifts in one set',it:['7 وجبات','7 مصاحف'],ite:['7 meals','7 Qurans'],p:405,old:0,img:'zad-noor',lab:'زاد النور',labe:'Al-Noor'}
   ];
   var T={
     ar:{mq:['ما يهدى بمحبة… يبقى أثره','هدايا نافعة نجهزها بعناية','التسليم والتوثيق خلال 24 ساعة','السعر واضح داخل كل منتج','فاتورة إلكترونية مع كل طلب','تشوف تفاصيل طلبك قبل الدفع'],
@@ -70,8 +70,8 @@
     '#zk-bnd .zk-bc{display:flex;background:#F4EFE6;border-radius:22px;overflow:hidden;text-decoration:none!important;color:#2E3A33!important;min-height:250px;box-shadow:0 22px 40px -28px rgba(0,0,0,.7);transition:transform .25s}',
     '#zk-bnd .zk-bc:hover{transform:translateY(-4px)}',
     '#zk-bnd .zk-bc:last-child:nth-child(odd){grid-column:1/-1}',
-    '#zk-bnd .zk-bi{position:relative;width:44%;flex:none;background:#e9e2d6}',
-    '#zk-bnd .zk-bi img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;display:block}',
+    '#zk-bnd .zk-bi{position:relative;width:44%;flex:none;background:#F8F4EC}',
+    '#zk-bnd .zk-bi img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;display:block}',
     '#zk-bnd .zk-bt{position:absolute;top:12px;right:12px;background:#425548;color:#F4EFE6;font-weight:800;font-size:11.5px;padding:5px 11px 6px;border-radius:999px;white-space:nowrap}',
     '#zk-bnd .zk-bb{flex:1;display:flex;flex-direction:column;padding:20px 20px 18px;min-width:0}',
     '#zk-bnd .zk-bb h3{margin:0;font-size:21px;font-weight:900;color:#2E3A33}',
@@ -138,7 +138,7 @@
   function gridCards(){var g=document.getElementById('zkg');if(!g||g.querySelector('.kc[data-zb]'))return;if(!g.children.length)return;var f=g.querySelector('.kc.f');
     BN.forEach(function(b){var a=document.createElement('a');a.className='kc';a.setAttribute('data-zb',b.id);a.setAttribute('data-n',b.n);a.href=url(b);
       a.innerHTML='<div class="kp"><img alt="" loading="lazy"><div class="kl"><i></i><b></b></div><span class="kv">'+IC.play+esc(L.vid)+'</span></div><div class="kb"><div class="kt"></div><div class="ks"></div><div class="kf"><span class="kpr"><b>'+amt(b.p)+'</b>'+sym('zsar')+'</span><span class="kbt">'+IC.bag+esc(L.ord)+IC.arr+'</span></div></div>';
-      var im=a.querySelector('img');im.__cut=1;im.src=GH+'ph/'+b.img+'.jpg';im.alt=EN?b.ne:b.n;a.querySelector('.kl b').textContent=EN?b.labe:b.lab;a.querySelector('.kt').textContent=EN?b.ne:b.n;a.querySelector('.ks').textContent=EN?b.sube:b.sub;
+      var im=a.querySelector('img');im.__cut=1;im.src=GH+'bundles/'+b.img+'.jpg';im.alt=EN?b.ne:b.n;a.querySelector('.kl b').textContent=EN?b.labe:b.lab;a.querySelector('.kt').textContent=EN?b.ne:b.n;a.querySelector('.ks').textContent=EN?b.sube:b.sub;
       if(f)g.insertBefore(a,f);else g.appendChild(a)})}
   /* شاهد توثيق طلبك */
   function lookup(){if(document.getElementById('zk-look'))return;var g=document.getElementById('zkg');if(!g)return;var blk=g.closest('section.s-block')||g.parentNode;
