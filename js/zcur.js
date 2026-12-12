@@ -59,6 +59,16 @@
     '#zh .zh2 nav .zhlo{display:none!important}',
     '@media (max-width:760px){#zh .zh2 nav .zhlo{display:flex!important}}',
     '#zft .zdn{margin:12px auto 0;max-width:560px;font-size:14px;line-height:1.9;font-weight:700;color:inherit;opacity:.92;text-align:center}',
+    '#zft .zk-reg{margin:12px auto 0;max-width:560px;font-size:14px;line-height:1.9;color:inherit;opacity:.92;text-align:center}',
+    '#zft .zk-reg b{font-weight:700;unicode-bidi:isolate}',
+    '#zft .zk-tr{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px auto 8px;padding:0 12px}',
+    '#zft .zk-tb{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border:1px solid rgba(244,239,230,.18);border-radius:16px;background:rgba(244,239,230,.06);min-width:250px}',
+    '#zft .zk-ti{flex:none;width:50px;height:50px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}',
+    '#zft .zk-ti img{width:38px;height:38px;object-fit:contain;display:block}',
+    '#zft .zk-tx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.55}',
+    '#zft .zk-tx small{font-size:12.5px;opacity:.85;font-weight:500}',
+    '#zft .zk-tx b{font-size:16px;font-weight:700;letter-spacing:.6px}',
+    '@media (max-width:760px){#zft .zk-tr{flex-direction:column;align-items:center}#zft .zk-tb{width:100%;max-width:320px;min-width:0}}',
     '.zk-cs{font-weight:800;font-size:.8em;margin:0 .25em}'
   ].join('');
   function css(){if(document.head&&!document.getElementById('zcur-css')){var s=document.createElement('style');s.id='zcur-css';s.textContent=CSS;document.head.appendChild(s)}}
@@ -119,7 +129,17 @@
     a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg><span>'+(EN?'Log out':'تسجيل الخروج')+'</span>';
     a.onclick=function(e){e.stopPropagation()};return a}
   function lout(){if(guest())return;[].forEach.call(document.querySelectorAll('#zh .zh2 nav, #zh .zhdr'),function(c){if(!c.querySelector('.zhlo'))c.appendChild(mklo())})}
-  function run(){try{css()}catch(e){}try{lout()}catch(e){}try{trig()}catch(e){}try{fix()}catch(e){}try{strip()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}}
+  /* السجل التجاري وتوثيق المركز السعودي للأعمال مثل كنوز */
+  var CRN='7033055398',ECA='0000352494';
+  function tb(img,alt,l,n){return '<div class="zk-tb"><span class="zk-ti"><img src="'+GH+'trust/'+img+'" alt="'+alt+'" width="38" height="38" loading="lazy"></span><span class="zk-tx"><small>'+l+'</small><b dir="ltr">'+n+'</b></span></div>'}
+  function trust(){var f=document.querySelector('#zft');if(!f)return;
+    var top=f.querySelector('.top');if(top&&!top.querySelector('.zk-reg')){var r=document.createElement('p');r.className='zk-reg';
+      r.innerHTML=EN?'Zad Al-Daif is registered with the Saudi Business Center<br>E-commerce authentication number: <b dir="ltr">'+ECA+'</b>':'متجر زاد الضيف مسجل لدى المركز السعودي للأعمال<br>رقم توثيق التجارة الإلكترونية: <b dir="ltr">'+ECA+'</b>';
+      var ref=top.querySelector('.zdn')||top.querySelector('.dv');if(ref)top.insertBefore(r,ref);else top.appendChild(r)}
+    if(f.querySelector('.zk-tr'))return;var w=document.createElement('div');w.className='zk-tr';
+    w.innerHTML=tb('moc.png',EN?'Ministry of Commerce':'وزارة التجارة',EN?'Commercial Registration':'السجل التجاري',CRN)+tb('sbc.png',EN?'Saudi Business Center':'المركز السعودي للأعمال',EN?'E-Commerce Authentication':'توثيق التجارة الإلكترونية',ECA);
+    var lg2=f.querySelector('.lg2'),fl=f.querySelector('.fl');if(lg2)lg2.parentNode.insertBefore(w,lg2);else if(fl)fl.parentNode.insertBefore(w,fl.nextSibling);else f.appendChild(w)}
+  function run(){try{css()}catch(e){}try{lout()}catch(e){}try{trig()}catch(e){}try{fix()}catch(e){}try{strip()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}try{trust()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
   if(document.readyState!=='loading')run();
   document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
