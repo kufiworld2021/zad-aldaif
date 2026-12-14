@@ -169,9 +169,15 @@
     [].forEach.call(document.querySelectorAll('#zkg a.kc'),function(a){var id=a.getAttribute('data-zb');var p=id?LV.i[id]:LV.n[lk(a.getAttribute('data-n'))];var e=a.querySelector('.kpr');if(!p||!e)return;var sg=p.price+'|'+k.c+'|'+(p.has_options?1:0);if(e.getAttribute('data-zl')===sg)return;
       e.innerHTML=lfr(p)+'<b>'+lam(p,p.price)+'</b>'+lic('zsar');e.removeAttribute('data-sar');e.setAttribute('data-zl',sg)});
     [].forEach.call(document.querySelectorAll('.s-product-card-price[data-kz]'),function(e){var c=e.closest('custom-salla-product-card,salla-product-card');var p=c&&LV.i[String(c.id||c.getAttribute('product-id')||'')];if(!p)return;var sg=p.price+'|'+k.c+'|'+(p.has_options?1:0);if(e.getAttribute('data-zl')===sg)return;
-      e.innerHTML=lfr(p,'kzf')+lam(p,p.price)+' '+lic('zsar');e.removeAttribute('data-sar');e.setAttribute('data-zl',sg)})}
-  function lload(){if(LV||LB||LT>6)return;if(!document.querySelector('#zkg,#zk-bnd,.s-product-card-price[data-kz]'))return;if(!(window.salla&&salla.product&&salla.product.api&&salla.product.api.fetch))return;
-    LB=1;LT++;salla.product.api.fetch({source:'selected',source_value:LIDS,limit:40}).then(function(r){var d=(r&&r.data)||[];LB=0;if(!d.length)return;var i={},n={};d.forEach(function(p){i[String(p.id)]=p;n[lk(p.name)]=p});LV={i:i,n:n};lpaint()}).catch(function(){LB=0;setTimeout(lload,2500)})}
+      e.innerHTML=lfr(p,'kzf')+lam(p,p.price)+' '+lic('zsar');e.removeAttribute('data-sar');e.setAttribute('data-zl',sg)});
+    /* كروت سلة الأصلية: سلة تتأخر دقايق في تحديث القوائم فنكتب السعر الحالي من سلة مباشرة */
+    if(k.c==='SAR')[].forEach.call(document.querySelectorAll('custom-salla-product-card,salla-product-card'),function(c){var p=LV.i[String(c.id||c.getAttribute('product-id')||'')];if(!p)return;var box=c.querySelector('.s-product-card-sale-price')||c.querySelector('.s-product-card-price');if(!box||box.getAttribute('data-kz'))return;var sg=p.price+'|'+p.regular_price;if(box.getAttribute('data-zl')===sg)return;
+      var w=document.createTreeWalker(box,4),n,ns=[];while(n=w.nextNode()){if(/[\d٠-٩]/.test(n.nodeValue))ns.push(n)}if(!ns.length)return;var ai=/[٠-٩]/.test(ns[0].nodeValue);
+      var put=function(nd,v){var t=String(Math.round((+v||0)*100)/100);if(ai)t=t.replace(/\d/g,function(x){return String.fromCharCode(1632+ +x)}).replace('.','٫');nd.nodeValue=nd.nodeValue.replace(/[\d٠-٩][\d٠-٩,٬٫.]*/,t)};
+      put(ns[0],p.price);if(ns[1]){var on=p.is_on_sale&&+p.regular_price>+p.price;if(on)put(ns[1],p.regular_price);var sp=ns[1].parentElement;if(sp&&sp!==box)sp.style.display=on?'':'none'}
+      box.setAttribute('data-zl',sg)})}
+  function lload(){if(LV||LB||LT>6)return;if(!document.querySelector('#zkg,#zk-bnd,.s-product-card-price[data-kz],custom-salla-product-card,salla-product-card'))return;if(!(window.salla&&salla.product&&salla.product.api&&salla.product.api.fetch))return;
+    LB=1;LT++;salla.product.api.fetch({source:'selected',source_value:LIDS,limit:40,zt:Math.floor(Date.now()/20000)}).then(function(r){var d=(r&&r.data)||[];LB=0;if(!d.length)return;var i={},n={};d.forEach(function(p){i[String(p.id)]=p;n[lk(p.name)]=p});LV={i:i,n:n};lpaint()}).catch(function(){LB=0;setTimeout(lload,2500)})}
   function run(){try{css()}catch(e){}try{lout()}catch(e){}try{trig()}catch(e){}try{fix()}catch(e){}try{strip()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}try{trust()}catch(e){}try{cert()}catch(e){}try{lload()}catch(e){}try{lpaint()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
   if(document.readyState!=='loading')run();
