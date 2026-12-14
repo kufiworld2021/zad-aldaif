@@ -238,11 +238,7 @@
       w.innerHTML=h+'</div>';f.insertBefore(w,startRef(f));oc.classList.add('zk-h');oc.style.setProperty('display','none','important');
       w.addEventListener('click',function(e){var b=e.target.closest('.zk-chip');if(b)chooseOpt(b.getAttribute('data-v'))});
       var cur=sel.value&&OPT.vals[String(sel.value)]?String(sel.value):OPT.order[0];chooseOpt(cur);loadPrices();return}
-    if(c.k==='qty'){var w2=document.createElement('div');w2.id='zk-s1';w2.className='zk-card';if(EN)w2.setAttribute('dir','ltr');var u=UN[LG][c.u];
-      var h2='<div class="zk-sh"><span class="zk-n">'+ard(1)+'</span><span>'+esc(L.cnt)+'</span></div><p class="zk-sd">'+esc(u[0])+'</p><div class="zk-chips zk-num">';
-      c.ch.forEach(function(n){h2+='<button type="button" class="zk-chip" data-n="'+n+'">'+ard(n)+'</button>'});w2.innerHTML=h2+'</div>';
-      f.insertBefore(w2,startRef(f));
-      w2.addEventListener('click',function(e){var b=e.target.closest('.zk-chip');if(!b)return;setQty(+b.getAttribute('data-n'));markQty();var nb=document.getElementById('zname');if(nb)qInputs(nb)});if(qty()<c.ch[0])setQty(c.ch[0]);markQty()}}
+  }
   function startRef(f){var a=f.querySelector(':scope>salla-product-options')||f.querySelector(':scope>salla-hook[name="product:single.form.start"]');return a?a.nextSibling:f.firstChild}
   function markQty(){var n=qty();[].forEach.call(document.querySelectorAll('#zk-s1 .zk-chip[data-n]'),function(b){b.classList.toggle('on',+b.getAttribute('data-n')===n)})}
   /* ===== الخطوة ٢: الاسم أو عبارة الإهداء / اسم لكل وحدة ===== */
@@ -255,7 +251,7 @@
     if(c.k==='opt'&&!s1){var oc0=f.querySelector(':scope>salla-product-options');var chip=false;try{var op0=JSON.parse(oc0&&oc0.getAttribute('options')||'[]');chip=op0.length===1&&op0[0].type==='single-option'}catch(e){}if(chip)return}
     var pre=nativeNote().value;if(b)b.remove();
     b=document.createElement('div');b.id='zname';b.__v2=1;b.__q=(c.k==='qty');if(EN)b.setAttribute('dir','ltr');
-    var stepN=c.k==='one'?1:2;var u=b.__q?UN[LG][c.u]:null;
+    var stepN=(c.k==='one'||c.k==='qty')?1:2;var u=b.__q?UN[LG][c.u]:null;
     var h='<div class="zk-sh"><span class="zk-n">'+ard(stepN)+'</span><span>'+esc(b.__q?u[1]:L.t)+'</span><i>*</i></div><p class="zk-sd">'+esc(b.__q?u[2]:L.d)+'</p>';
     h+=b.__q?'<div class="zn-l"></div>':'<textarea rows="3" maxlength="120" placeholder="'+esc(L.p)+'"></textarea>';
     h+='<div class="zk-ft"><span>'+esc(L.s)+'</span>'+(b.__q?'':'<b class="zk-cnt"></b>')+'</div><p class="zn-e" hidden>'+esc(b.__q?L.qe:L.e)+'</p>';
