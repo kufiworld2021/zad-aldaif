@@ -221,7 +221,7 @@
     var tl=meta.querySelector('.zk-tl');var lab=SEL&&OPT&&OPT.vals[SEL];if(lab){var tx=L.tot+trn(lab);if(tl.textContent!==tx)tl.textContent=tx;tl.hidden=false}else tl.hidden=true}
   /* ===== الخطوة ١: اختيارات الباقة كأزرار ===== */
   var OPT=null;
-  function getPrice(id,o,v){var c='zkp:'+CUR().c+':'+id+':'+v;try{var s=sessionStorage.getItem(c);if(s)return Promise.resolve(+s)}catch(e){}
+  function getPrice(id,o,v){var c='zkp:'+CUR().c+':'+id+':'+v+':'+Math.floor(Date.now()/60000);try{var s=sessionStorage.getItem(c);if(s)return Promise.resolve(+s)}catch(e){}
     var op={};op[o]=v;if(OPT)OPT.net=1;return salla.product.getPrice({id:+id,quantity:1,options:op}).then(function(r){var p=r&&r.data&&(r.data.price!=null?r.data.price:(r.data.base_currency_price&&r.data.base_currency_price.amount));if(p!=null){try{sessionStorage.setItem(c,String(p))}catch(e){}}return p})}
   function loadPrices(){if(!OPT||OPT.loading)return;if(!(window.salla&&salla.product&&salla.product.getPrice)){setTimeout(loadPrices,700);return}OPT.loading=1;var id=cfg().id;
     OPT.net=0;OPT.order.reduce(function(pr,v){return pr.then(function(){return getPrice(id,OPT.oid,v).then(function(p){if(p!=null){PR[v]=p;var b=document.querySelector('#zk-s1 .zk-chip[data-v="'+v+'"] .zk-cp');if(b){b.innerHTML=priceText(p);b.parentNode.hidden=false}paintPrice()}}).catch(function(){})})},Promise.resolve()).then(function(){if(OPT.net)refreshNative()})}

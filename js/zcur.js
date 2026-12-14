@@ -60,7 +60,8 @@
     '@media (max-width:760px){#zh .zh2 nav .zhlo{display:flex!important}}',
     '#zft .zdn{margin:12px auto 0;max-width:560px;font-size:14px;line-height:1.9;font-weight:700;color:inherit;opacity:.92;text-align:center}',
     '#zvf{display:none!important}',
-    '.s-product-card-price .zk-pu,.s-product-card-sale-price .zk-pu{font-style:normal;font-size:11px;font-weight:600;color:#7d877f;margin-inline-start:4px;white-space:nowrap}',
+    '#zkg .kpr:not([data-zl]),#zk-bnd .zk-bp:not([data-zl]),.s-product-card-price[data-kz]:not([data-zl]){visibility:hidden}',
+    '#zk-bnd .zk-bp small{font-size:12px;font-weight:700;color:#7a827c}',
     '#zft a.vf{cursor:pointer}',
     '#zcert{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,28,24,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}',
     '#zcert[hidden]{display:none}',
@@ -154,15 +155,24 @@
     m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.zc-x'))m.hidden=true});document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=true});document.body.appendChild(m)}m.hidden=false}
   function cert(){var a=document.querySelector('#zft a.vf');if(!a||a.__zc)return;a.__zc=1;a.setAttribute('role','button');a.setAttribute('tabindex','0');
     a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();certOpen()},true);a.addEventListener('keydown',function(e){if(e.key==='Enter')certOpen()})}
-  /* سعر الوحدة على كروت البكجات برا صفحة المنتج (عرض فقط) */
-  var UB={'1648662642':10,'1709388655':10,'61787931':10,'475158523':1,'650316536':1};
-  function upu(){[].forEach.call(document.querySelectorAll('custom-salla-product-card,salla-product-card'),function(c){var id=String(c.id||(c.getAttribute('product-id')||''));var d=UB[id];if(!d)return;
-    var pe=c.querySelector('.s-product-card-sale-price')||c.querySelector('.s-product-card-price');if(!pe||pe.getAttribute('data-zu')===pe.textContent)return;
-    if(d>1){var w=document.createTreeWalker(pe,4),n;while(n=w.nextNode()){var t=n.nodeValue;var m=t.match(/[\d٠-٩][\d٠-٩,٬٫.]*/);if(!m)continue;var ai=/[٠-٩]/.test(m[0]);var v=parseFloat(m[0].replace(/[٠-٩]/g,function(x){return String(x.charCodeAt(0)-1632)}).replace(/[,٬]/g,'').replace('٫','.'));if(!v)continue;
-      var r=Math.round(v/d*100)/100;var o=String(r);if(ai)o=o.replace(/\d/g,function(x){return String.fromCharCode(1632+ +x)}).replace('.','٫');n.nodeValue=t.replace(m[0],o);break}}
-    if(!pe.querySelector('.zk-pu')){var l=document.createElement('i');l.className='zk-pu';l.textContent=EN?'per unit':'للوحدة';pe.appendChild(l)}
-    pe.setAttribute('data-zu',pe.textContent)})}
-  function run(){try{css()}catch(e){}try{lout()}catch(e){}try{trig()}catch(e){}try{fix()}catch(e){}try{strip()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}try{trust()}catch(e){}try{cert()}catch(e){}try{upu()}catch(e){}}
+  /* الأسعار مباشرة من سلة: كل سعر في الأقسام المصممة يقرأ من سلة وقت فتح الصفحة بدون أي رقم ثابت في الكود */
+  var LIDS=[475158523,650316536,1648662642,1709388655,61787931,880309113,1344516475,571002948,2144730949,463420743,1969511488,1195473729,288332354,1660205379,1020385356,247392077,1486554702];
+  var LV=null,LB=0,LT=0;
+  function lk(t){return String(t||'').replace(/[\s\u00a0\u200e\u200f\u0640\u064b-\u0652]/g,'')}
+  function lam(p,v){var k=cur();v=+v||0;if(p.currency&&p.currency!==k.c&&p.currency==='SAR')v=v*k.r;return String(Math.round(v*100)/100)}
+  function lic(cls){var k=cur();return k.c==='SAR'?'<i class="'+cls+'" aria-label="'+(EN?'SAR':'ريال')+'"></i>':'<span class="zk-cs">'+k.s+'</span>'}
+  function lfr(p,c){return p.has_options?'<small'+(c?' class="'+c+'"':'')+'>'+(EN?'From':'يبدأ من')+'</small>':''}
+  function lpaint(){if(!LV)return;var k=cur();
+    [].forEach.call(document.querySelectorAll('#zk-bnd a.zk-bc'),function(a){var m=(a.getAttribute('href')||'').match(/\/p(\d+)/);var p=m&&LV.i[m[1]];var e=a.querySelector('.zk-bp');if(!p||!e)return;var sg=p.price+'|'+p.regular_price+'|'+k.c;if(e.getAttribute('data-zl')===sg)return;
+      var old=(p.is_on_sale&&+p.regular_price>+p.price)?'<s>'+(EN?'instead of ':'بدل ')+lam(p,p.regular_price)+'</s>':'';
+      e.innerHTML=lfr(p)+'<b>'+lam(p,p.price)+'</b>'+lic('zk-sar')+old;e.setAttribute('data-zl',sg)});
+    [].forEach.call(document.querySelectorAll('#zkg a.kc'),function(a){var id=a.getAttribute('data-zb');var p=id?LV.i[id]:LV.n[lk(a.getAttribute('data-n'))];var e=a.querySelector('.kpr');if(!p||!e)return;var sg=p.price+'|'+k.c+'|'+(p.has_options?1:0);if(e.getAttribute('data-zl')===sg)return;
+      e.innerHTML=lfr(p)+'<b>'+lam(p,p.price)+'</b>'+lic('zsar');e.removeAttribute('data-sar');e.setAttribute('data-zl',sg)});
+    [].forEach.call(document.querySelectorAll('.s-product-card-price[data-kz]'),function(e){var c=e.closest('custom-salla-product-card,salla-product-card');var p=c&&LV.i[String(c.id||c.getAttribute('product-id')||'')];if(!p)return;var sg=p.price+'|'+k.c+'|'+(p.has_options?1:0);if(e.getAttribute('data-zl')===sg)return;
+      e.innerHTML=lfr(p,'kzf')+lam(p,p.price)+' '+lic('zsar');e.removeAttribute('data-sar');e.setAttribute('data-zl',sg)})}
+  function lload(){if(LV||LB||LT>6)return;if(!document.querySelector('#zkg,#zk-bnd,.s-product-card-price[data-kz]'))return;if(!(window.salla&&salla.product&&salla.product.api&&salla.product.api.fetch))return;
+    LB=1;LT++;salla.product.api.fetch({source:'selected',source_value:LIDS,limit:40}).then(function(r){var d=(r&&r.data)||[];LB=0;if(!d.length)return;var i={},n={};d.forEach(function(p){i[String(p.id)]=p;n[lk(p.name)]=p});LV={i:i,n:n};lpaint()}).catch(function(){LB=0;setTimeout(lload,2500)})}
+  function run(){try{css()}catch(e){}try{lout()}catch(e){}try{trig()}catch(e){}try{fix()}catch(e){}try{strip()}catch(e){}try{conv()}catch(e){}try{phone()}catch(e){}try{trust()}catch(e){}try{cert()}catch(e){}try{lload()}catch(e){}try{lpaint()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
   if(document.readyState!=='loading')run();
   document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
