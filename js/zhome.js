@@ -192,18 +192,23 @@
     +'<div class="zk-cm zk-cmv"><span class="zk-cv" style="background-image:url('+GH+'doc/zad-tawthiq.jpg?v=2)"><button type="button" aria-label="'+esc(L.watch)+'"><span>'+IC.play+'</span></button></span>'+esc(L.m3)+'<small>'+esc(L.t3)+'</small></div>'
     +'<div class="zk-ctyp"><i></i><i></i><i></i></div></div>'
     +'<div class="zk-cin"><span class="zk-cpl">'+pl+'</span><span class="zk-cfd">'+(EN?'Message':'رسالة')+'</span><span class="zk-cmc">'+mc+'</span></div>'
-    +'<div class="zk-cfs"><button type="button" class="zk-cx" aria-label="close">&#215;</button></div><span class="zk-ctap"></span></div>'
+    +'<div class="zk-cfs"><div class="zk-cfo"><div class="zk-cft"><button type="button" class="zk-cx" aria-label="close">'+sv('<path d="M6 6l12 12M18 6L6 18"/>')+'</button><button type="button" class="zk-csn" aria-label="sound">'+sv('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/>')+'</button></div>'
+    +'<div class="zk-cfb"><div class="zk-cfu"><span class="zk-cav"></span><b>'+esc(L.st)+VB+'</b></div><p>'+esc(L.m3)+'</p><a class="zk-cyt" href="https://youtube.com/shorts/'+YT+'" target="_blank" rel="noopener">'+sv('<path class="f" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8z"/><path class="w" d="M10 15l5-3-5-3z"/>',1)+(EN?'Watch on YouTube':'شاهده على يوتيوب')+'</a></div>'
+    +'<i class="zk-cpr"><em></em></i></div></div><span class="zk-ctap"></span></div>'
     +'<span class="zk-c24"><b>24</b><span>'+esc(L.c1)+'<br>'+esc(L.c2)+'</span></span></div></div>'}
   function chatWire(root){var ch=root.querySelector('.zk-chat');if(!ch||ch.__w)return;ch.__w=1;
-    var ms=ch.querySelectorAll('.zk-cm'),cv=ch.querySelector('.zk-cv'),scr=ch.querySelector('.zk-cscr'),fs=ch.querySelector('.zk-cfs'),tap=ch.querySelector('.zk-ctap'),done=0,open=0;
+    var ms=ch.querySelectorAll('.zk-cm'),cv=ch.querySelector('.zk-cv'),scr=ch.querySelector('.zk-cscr'),fs=ch.querySelector('.zk-cfs'),tap=ch.querySelector('.zk-ctap'),pr=ch.querySelector('.zk-cpr em'),done=0,open=0;
     function rel(el){var a=el.getBoundingClientRect(),b=scr.getBoundingClientRect(),k=(b.width/scr.offsetWidth)||1;return{l:(a.left-b.left)/k,t:(a.top-b.top)/k,w:a.width/k,h:a.height/k}}
     function box(r){fs.style.left=r.l+'px';fs.style.top=r.t+'px';fs.style.width=r.w+'px';fs.style.height=r.h+'px'}
     function full(m){if(open)return;open=1;ch.classList.add('zfs');fs.style.transition='none';box(rel(cv));fs.classList.add('on');void fs.offsetWidth;
       fs.style.transition='';box({l:0,t:0,w:scr.offsetWidth,h:scr.offsetHeight});
-      setTimeout(function(){if(!open||fs.querySelector('iframe'))return;var f=document.createElement('iframe');
-        f.src='https://www.youtube.com/embed/'+YT+'?autoplay=1&mute='+(m?1:0)+'&playsinline=1&loop=1&playlist='+YT+'&rel=0&modestbranding=1';
-        f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.title=L.watch;fs.insertBefore(f,fs.firstChild)},520)}
-    function shut(){if(!open)return;open=0;ch.classList.remove('zfs');var f=fs.querySelector('iframe');if(f)f.remove();box(rel(cv));setTimeout(function(){if(!open)fs.classList.remove('on')},480)}
+      setTimeout(function(){if(!open||fs.querySelector('video'))return;var v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;
+        v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('muted','');v.preload='auto';v.poster=GH+'doc/zad-tawthiq.jpg?v=2';v.src=GH+'doc/zad-tawthiq.mp4?v=2';
+        fs.insertBefore(v,fs.firstChild);snd(!m);var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;snd(false);v.play()});
+        v.addEventListener('timeupdate',function(){if(v.duration)pr.style.width=(v.currentTime/v.duration*100)+'%'});
+        v.addEventListener('click',function(e){e.stopPropagation();if(v.paused)v.play();else v.pause();fs.classList.toggle('zps',v.paused)})},420)}
+    function snd(on){var v=fs.querySelector('video');if(v){v.muted=!on;if(on&&v.paused)v.play()}fs.classList.toggle('zsn',!!on)}
+    function shut(){if(!open)return;open=0;ch.classList.remove('zfs');var v=fs.querySelector('video');if(v){v.pause();v.remove()}pr.style.width='0';fs.classList.remove('zps','zsn');box(rel(cv));setTimeout(function(){if(!open)fs.classList.remove('on')},480)}
     function demo(){var r=rel(cv);tap.style.left=(scr.offsetWidth*.78)+'px';tap.style.top=(scr.offsetHeight*.9)+'px';tap.classList.add('on');
       setTimeout(function(){tap.style.left=(r.l+r.w/2)+'px';tap.style.top=(r.t+r.h/2)+'px'},60);
       setTimeout(function(){tap.classList.add('hit')},1000);
@@ -211,6 +216,7 @@
     function seq(){if(done)return;done=1;var ty=ch.querySelector('.zk-ctyp');[300,1900,3500].forEach(function(t,i){setTimeout(function(){ty.classList.add('in')},t);setTimeout(function(){ty.classList.remove('in');if(ms[i])ms[i].classList.add('in');if(i===2)setTimeout(demo,1200)},t+1000)})}
     cv.querySelector('button').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();full(0)});
     fs.querySelector('.zk-cx').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();shut()});
+    fs.querySelector('.zk-csn').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();snd(!fs.classList.contains('zsn'))});
     try{var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){seq();io.disconnect()}},{threshold:.35});io.observe(ch)}catch(e){seq()}}
   function fitDoc(){var vd=document.querySelector('#zpf .vd'),ph=vd&&vd.querySelector('.zk-cph');if(!ph)return;ph.style.transform='';
     var s=Math.min(1,(vd.clientHeight-40)/ph.offsetHeight,(vd.clientWidth-96)/ph.offsetWidth);if(s>0&&s<1)ph.style.transform='scale('+s.toFixed(3)+')'}

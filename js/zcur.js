@@ -220,7 +220,10 @@
     var it=t.closest('.zmg .it,.zmg .pv');
     if(it){var its=[].slice.call(h.querySelectorAll('.zmg .it'));var on=it.classList.contains('pv')?h.querySelector('.zmg .it.on'):it;var u=purl(MEGA[its.indexOf(on)]);if(u){stop(e);location.href=u}}
   },true);
-  function run(){try{cards()}catch(e){}}
+  /* رابط يوتيوب في تابعنا */
+  function social(){[].forEach.call(document.querySelectorAll('#zft .sc a'),function(a){var t=(a.getAttribute('title')||'')+(a.getAttribute('aria-label')||'');
+    if(/يوتيوب|youtube/i.test(t)&&!a.getAttribute('href')){a.setAttribute('href','https://www.youtube.com/@zaadAlDaif');a.setAttribute('target','_blank');a.setAttribute('rel','noopener')}})}
+  function run(){try{cards()}catch(e){}try{social()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
   if(document.readyState!=='loading')run();
   document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
