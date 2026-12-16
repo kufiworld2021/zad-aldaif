@@ -318,12 +318,12 @@
     var ms=ch.querySelectorAll('.zk-cm'),cv=ch.querySelector('.zk-cv'),scr=ch.querySelector('.zk-cscr'),fs=ch.querySelector('.zk-cfs'),tap=ch.querySelector('.zk-ctap'),done=0,open=0;
     function rel(el){var a=el.getBoundingClientRect(),b=scr.getBoundingClientRect(),k=(b.width/scr.offsetWidth)||1;return{l:(a.left-b.left)/k,t:(a.top-b.top)/k,w:a.width/k,h:a.height/k}}
     function box(r){fs.style.left=r.l+'px';fs.style.top=r.t+'px';fs.style.width=r.w+'px';fs.style.height=r.h+'px'}
-    function full(m){if(open)return;open=1;fs.style.transition='none';box(rel(cv));fs.classList.add('on');void fs.offsetWidth;
+    function full(m){if(open)return;open=1;ch.classList.add('zfs');fs.style.transition='none';box(rel(cv));fs.classList.add('on');void fs.offsetWidth;
       fs.style.transition='';box({l:0,t:0,w:scr.offsetWidth,h:scr.offsetHeight});
       setTimeout(function(){if(!open||fs.querySelector('iframe'))return;var f=document.createElement('iframe');
         f.src='https://www.youtube.com/embed/'+YT+'?autoplay=1&mute='+(m?1:0)+'&playsinline=1&loop=1&playlist='+YT+'&rel=0&modestbranding=1';
         f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.setAttribute('allowfullscreen','');f.title=L.watch;fs.insertBefore(f,fs.firstChild)},520)}
-    function shut(){if(!open)return;open=0;var f=fs.querySelector('iframe');if(f)f.remove();box(rel(cv));setTimeout(function(){if(!open)fs.classList.remove('on')},480)}
+    function shut(){if(!open)return;open=0;ch.classList.remove('zfs');var f=fs.querySelector('iframe');if(f)f.remove();box(rel(cv));setTimeout(function(){if(!open)fs.classList.remove('on')},480)}
     function demo(){var r=rel(cv);tap.style.left=(scr.offsetWidth*.78)+'px';tap.style.top=(scr.offsetHeight*.9)+'px';tap.classList.add('on');
       setTimeout(function(){tap.style.left=(r.l+r.w/2)+'px';tap.style.top=(r.t+r.h/2)+'px'},60);
       setTimeout(function(){tap.classList.add('hit')},1000);

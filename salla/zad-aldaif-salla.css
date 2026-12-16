@@ -946,4 +946,8 @@ body.theme-raed #main-content>section.s-block--bundle-html-content{background:#f
 .zk-chat .zk-vb{flex:none;width:14px;height:14px;display:block}
 .zk-chat .zk-c24{top:auto;bottom:118px;left:-34px}
 .zk-chat[dir=ltr] .zk-c24{left:auto;right:-34px}
+/* ===== 16/12 د: وقت ملء الشاشة نخفي شارة 24 وزر الإغلاق بالنص فوق ===== */
+.zk-chat .zk-c24{transition:opacity .3s}
+.zk-chat.zfs .zk-c24{opacity:0;pointer-events:none}
+.zk-chat .zk-cx{top:34px;right:auto;left:50%;margin-left:-13px;width:26px;height:26px;line-height:26px;font-size:16px}
 
