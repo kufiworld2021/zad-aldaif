@@ -876,3 +876,20 @@ body.theme-raed #main-content>section.s-block--bundle-html-content{background:#f
 #main-content>section.s-block:has(#zadx-07),#main-content>section.s-block:has(#zadx-08),#main-content>section.s-block:has(#zadx-09),#main-content>section.s-block:has(#zadx-10){display:none!important}
 /* ===== منتجاتنا ما تختفي لما ترجع فوق ===== */
 .zcs.zseen .zc,.zcs.zseen .tx>*{opacity:1!important;translate:0 0!important}
+/* ===== 16/12: إصلاحات الدليل ===== */
+/* المحتوى القديم ما يظهر وقت التحميل: آراء تجريبية + بطاقات قديمة + نص الشريط */
+#main-content>section.s-block:has(#zadx-14){display:none!important}
+#zadx-06 .zcs>.zg,#zadx-06 .zcs>.s-block__title{display:none!important}
+#zmq:not([data-zok]) span{visibility:hidden}
+/* رابط كل المنتجات كان يفتح صفحة ممنوعة على الزائر والقسم نفسه يعرض كل المنتجات */
+#zkh>a{display:none!important}
+/* العرض التوضيحي يتبدل بمقطع التوثيق الحقيقي */
+#zpf .vd .cl{visibility:hidden!important}
+#zpf .tb,#zpf .rc{display:none!important}
+/* أقسام الجوال داخل القائمة */
+#zh .zh2 nav .zmc{display:none}
+@media (max-width:760px){
+#zh .zh2 nav .zmc.on{display:block;padding:2px 0 10px}
+#zh .zh2 nav .zmc a{display:block!important;margin:5px 22px!important;padding:9px 12px!important;border-radius:12px!important;background:rgba(66,85,72,.08)!important;color:#425548!important;font-size:14px!important;font-weight:700!important;text-align:center!important;border:0!important}
+#zh .zh2 nav a.mg.zmco{color:#B88458!important}
+}
