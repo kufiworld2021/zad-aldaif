@@ -951,3 +951,7 @@ body.theme-raed #main-content>section.s-block--bundle-html-content{background:#f
 .zk-chat.zfs .zk-c24{opacity:0;pointer-events:none}
 .zk-chat .zk-cx{top:34px;right:auto;left:50%;margin-left:-13px;width:26px;height:26px;line-height:26px;font-size:16px}
 
+/* ===== 16/12 هـ: شارة 24 ساعة فوق الجوال بالنص بعيد عن الاسم والمقطع ===== */
+.zk-chat .zk-c24,.zk-chat[dir=ltr] .zk-c24{top:-18px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;padding:6px 12px 7px}
+.zk-chat .zk-c24 b{font-size:22px}
+.zk-chat .zk-c24 span{font-size:10px}
