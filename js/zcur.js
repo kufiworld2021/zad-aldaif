@@ -275,18 +275,16 @@
   head();
   /* أسهم الأزرار: سهم يسار جنب نص الزر يصير يمين */
   var ARW=/(M\s*1[45][\d.]*\s*[56][\d.]*\s*[lL]\s*-?[67])|(M\s*15\s*18\s*[lL]?\s*9\s*12)|(M\s*19\s*12\s*H\s*5)|(M\s*20\s*12\s*H\s*4)|(M\s*12\s*19\s*[lL]\s*-?7)/;
-  function arrow(svg){var p=svg.querySelector('path,polyline,line');if(!p)return false;var d=(p.getAttribute('d')||p.getAttribute('points')||'').replace(/,/g,' ');
-    if(ARW.test(d))return true;var b;try{b=svg.getBoundingClientRect()}catch(e){return false}if(b.width>26)return false;
-    var cl=(svg.getAttribute('class')||'')+(svg.parentElement?' '+(svg.parentElement.getAttribute('class')||''):'');return /arr|chev|back|next|prev/i.test(cl)}
+  function arrow(svg){var ps=svg.querySelectorAll('path,polyline');for(var i=0;i<ps.length;i++){var d=(ps[i].getAttribute('d')||ps[i].getAttribute('points')||'').replace(/,/g,' ');if(ARW.test(d))return true}return false}
   var busy=0;
   function pass(){if(busy)return;busy=1;try{head();
     [].forEach.call(document.querySelectorAll('[dir="rtl"]'),function(e){if(e===H||e.closest('#zmq'))return;e.setAttribute('dir','ltr')});
     [].forEach.call(document.querySelectorAll('[lang="ar"]'),function(e){e.setAttribute('lang','en')});
-    var els=document.querySelectorAll('.zadx *,#zh *,#zft *,#zcb *,.zpg *,#zab *,main *,.s-block *,.breadcrumbs *');
-    for(var i=0;i<els.length;i++){var e=els[i];if(e.__zl||e.closest('#zmq,svg'))continue;e.__zl=1;var cs=getComputedStyle(e);
+    var els=document.querySelectorAll('body *');
+    for(var i=0;i<els.length;i++){var e=els[i];if(e.closest('#zmq,svg'))continue;var cs=getComputedStyle(e);
       if(cs.direction==='rtl'&&!/^(INPUT|TEXTAREA)$/.test(e.tagName))e.style.direction='ltr';
-      if(cs.textAlign==='right')e.style.textAlign='left';else if(cs.textAlign==='left'&&e.style.textAlign!=='left')e.style.textAlign='right'}
-    [].forEach.call(document.querySelectorAll('.zadx a svg,.zadx button svg,#zh a svg,.zadx .bt svg,.zadx [class*="btn"] svg,#zft a svg'),function(s){if(s.__za)return;s.__za=1;
+      if(cs.textAlign==='right')e.style.textAlign='left'}
+    [].forEach.call(document.querySelectorAll('a svg,button svg,[class*="btn"] svg'),function(s){if(s.__za)return;s.__za=1;
       var a=s.closest('a,button');if(!a||!(a.textContent||'').trim())return;if(arrow(s))s.classList.add('zk-flip')})
   }catch(e){}busy=0}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(pass,120)}
