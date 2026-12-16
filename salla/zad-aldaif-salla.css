@@ -955,3 +955,56 @@ body.theme-raed #main-content>section.s-block--bundle-html-content{background:#f
 .zk-chat .zk-c24,.zk-chat[dir=ltr] .zk-c24{top:-18px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;padding:6px 12px 7px}
 .zk-chat .zk-c24 b{font-size:22px}
 .zk-chat .zk-c24 span{font-size:10px}
+/* ===== 16/12 و: تصميم جوال محادثة احترافي (شريط حالة، هيدر واتساب، كتابة، شريط رسالة) ===== */
+.zk-chat .zk-cph{width:250px;height:520px;padding:7px;border-radius:40px;background:linear-gradient(145deg,#2a312d,#0e1210 60%);box-shadow:0 0 0 1.5px #3a423d,0 30px 50px -24px rgba(0,0,0,.85)}
+.zk-chat .zk-cph:before{top:15px;width:66px;height:19px;margin-left:-33px;border-radius:11px;background:#050706;z-index:7}
+.zk-chat .zk-cscr{border-radius:33px;background:#EFE8DC;background-image:radial-gradient(rgba(66,85,72,.07) 1px,transparent 1.4px);background-size:14px 14px}
+.zk-chat .zk-csb{flex:none;display:flex;align-items:center;justify-content:space-between;height:34px;padding:4px 22px 0;background:#425548;color:#fff;box-sizing:border-box}
+.zk-chat .zk-csb b{font-size:11px;font-weight:700;color:#fff;letter-spacing:.2px}
+.zk-chat .zk-csi{display:flex;align-items:flex-end;gap:1.5px;font-style:normal}
+.zk-chat .zk-csi s{display:block;width:2.5px;background:#fff;border-radius:1px;text-decoration:none}
+.zk-chat .zk-csi s:nth-child(1){height:4px}.zk-chat .zk-csi s:nth-child(2){height:5.5px}.zk-chat .zk-csi s:nth-child(3){height:7px}.zk-chat .zk-csi s:nth-child(4){height:8.5px}
+.zk-chat .zk-csi em{display:block;width:17px;height:8.5px;margin-left:5px;border:1.2px solid rgba(255,255,255,.85);border-radius:2.5px;box-sizing:border-box;background:linear-gradient(90deg,#fff 75%,transparent 75%) 1px 1px/calc(100% - 2px) calc(100% - 2px) no-repeat}
+.zk-chat .zk-chd{flex:none;gap:7px;padding:6px 10px 9px;background:#425548;box-shadow:0 1px 3px rgba(0,0,0,.12);position:relative;z-index:1}
+.zk-chat .zk-chd svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.zk-chat .zk-cbk svg{width:15px;height:15px}
+.zk-chat[dir=ltr] .zk-cbk svg{transform:scaleX(-1)}
+.zk-chat .zk-cav{width:30px;height:30px}
+.zk-chat .zk-cnm{flex:1;min-width:0}
+.zk-chat .zk-cnm b{display:flex;align-items:center;gap:4px;font-size:12.5px;white-space:nowrap}
+.zk-chat .zk-cnm small{font-size:10px}
+.zk-chat .zk-vb{width:13px;height:13px}
+.zk-chat .zk-cic{display:flex;gap:11px;flex:none}
+.zk-chat .zk-cms{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;padding:8px 9px 8px}
+.zk-chat .zk-cday{align-self:center;flex:none;background:rgba(255,255,255,.85);color:#6f7a72;font-size:9.5px;font-weight:600;border-radius:7px;padding:2px 9px;margin-bottom:2px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.zk-chat .zk-cm{display:none;opacity:1;transform:none;max-width:78%;border-radius:11px;border-start-start-radius:3px;font-size:11px;line-height:1.65;padding:6px 9px 4px}
+.zk-chat .zk-cm.in{display:block;animation:zkPop .35s ease both!important}
+.zk-chat .zk-cm small{font-size:9px}
+.zk-chat .zk-cmv{padding:4px 4px 4px}
+.zk-chat .zk-cmv small{padding:0 5px}
+.zk-chat .zk-cmv{font-size:11px}
+.zk-chat .zk-cv{width:132px;margin:0 0 4px;border-radius:8px}
+.zk-chat .zk-cv button span{width:40px;height:40px;box-shadow:0 0 0 6px rgba(255,255,255,.2)}
+.zk-chat .zk-ctyp{display:none;align-self:flex-start;flex:none;background:#fff;border-radius:11px;border-start-start-radius:3px;padding:8px 11px;gap:3px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.zk-chat .zk-ctyp.in{display:flex}
+.zk-chat .zk-ctyp i{width:5px;height:5px;border-radius:50%;background:#9aa39c;animation:zkTy 1s infinite}
+.zk-chat .zk-ctyp i:nth-child(2){animation-delay:.15s}.zk-chat .zk-ctyp i:nth-child(3){animation-delay:.3s}
+.zk-chat .zk-cin{flex:none;display:flex;align-items:center;gap:6px;padding:6px 8px 14px;background:transparent}
+.zk-chat .zk-cin svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;display:block}
+.zk-chat .zk-cpl{color:#425548}
+.zk-chat .zk-cfd{flex:1;background:#fff;border-radius:16px;padding:6px 11px;font-size:10.5px;color:#a3aaa5;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.zk-chat .zk-cmc{width:28px;height:28px;border-radius:50%;background:#425548;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.zk-chat .zk-cfs{z-index:6}
+.zk-chat .zk-cx{top:40px;z-index:8}
+.zk-chat .zk-c24,.zk-chat[dir=ltr] .zk-c24{top:46%;bottom:auto;left:-44px;right:auto;transform:none;flex-direction:column;align-items:center;gap:2px;padding:9px 10px 10px;border-radius:16px;white-space:nowrap;text-align:center;z-index:9;box-shadow:0 14px 28px -12px rgba(0,0,0,.5)}
+.zk-chat[dir=ltr] .zk-c24{left:auto;right:-44px}
+.zk-chat .zk-c24 b{font-size:26px}
+.zk-chat .zk-c24 span{font-size:9.5px;line-height:1.45}
+@keyframes zkPop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes zkTy{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-2px)}}
+
+.zk-chat .zk-cnm b{display:inline-flex;max-width:100%}
+.zk-chat .zk-vb{margin-inline-start:3px}
+.zk-chat .zk-c24{left:-58px}
+.zk-chat[dir=ltr] .zk-c24{left:auto;right:-58px}
+@media (max-width:760px){.zk-chat .zk-c24{left:-26px}.zk-chat[dir=ltr] .zk-c24{left:auto;right:-26px}}

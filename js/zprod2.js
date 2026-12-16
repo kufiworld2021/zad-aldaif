@@ -309,9 +309,16 @@
     var ti=document.title,p0=ti.split('|')[0],k=norm(p0);if(ZN[k])document.title=ti.replace(p0.trim(),ZN[k])}
   var VB='<svg class="zk-vb" viewBox="0 0 24 24" aria-label="verified"><path fill="#3B97EE" d="M12 1.5l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.9-2.5 1.7-.9 2.9-3-.2L12 22.5l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.9-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path fill="none" stroke="#fff" stroke-width="2.6" d="M7.6 12.3l3 3 5.8-6"/></svg>';
   var YT='_s1TWbH0JBk';
-  function chat(){return '<div class="zk-chat"'+(EN?' dir="ltr"':'')+'><div class="zk-cph"><div class="zk-cscr"><div class="zk-chd"><span class="zk-cav"></span><div><b>'+esc(L.st)+VB+'</b><small>'+esc(L.ss)+'</small></div></div>'
-    +'<div class="zk-cms"><div class="zk-cm">'+esc(L.m1)+'<small>'+esc(L.t1)+'</small></div><div class="zk-cm">'+esc(L.m2)+'<small>'+esc(L.t2)+'</small></div>'
-    +'<div class="zk-cm"><span class="zk-cv" style="background-image:url('+GH+'doc/zad-tawthiq.jpg?v=2)"><button type="button" aria-label="'+esc(L.watch)+'"><span>'+IC.play+'</span></button></span>'+esc(L.m3)+'<small>'+esc(L.t3)+'</small></div></div>'
+  function chat(){var sv=function(p,f){return '<svg viewBox="0 0 24 24"'+(f?' class="f"':'')+'>'+p+'</svg>'};
+    var bk=sv('<path d="M9 5l7 7-7 7"/>'),vc=sv('<rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3"/>'),pc=sv('<path d="M6.6 3.5h2.6l1.4 4.2-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/>'),
+      mc=sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),pl=sv('<path d="M12 5v14M5 12h14"/>');
+    return '<div class="zk-chat"'+(EN?' dir="ltr"':'')+'><div class="zk-cph"><div class="zk-cscr">'
+    +'<div class="zk-csb" dir="ltr"><b>9:41</b><i class="zk-csi"><s></s><s></s><s></s><s></s><em></em></i></div>'
+    +'<div class="zk-chd"><span class="zk-cbk">'+bk+'</span><span class="zk-cav"></span><div class="zk-cnm"><b>'+esc(L.st)+VB+'</b><small>'+esc(L.ss)+'</small></div><span class="zk-cic">'+vc+pc+'</span></div>'
+    +'<div class="zk-cms"><div class="zk-cday">'+(EN?'Today':'اليوم')+'</div><div class="zk-cm">'+esc(L.m1)+'<small>'+esc(L.t1)+'</small></div><div class="zk-cm">'+esc(L.m2)+'<small>'+esc(L.t2)+'</small></div>'
+    +'<div class="zk-cm zk-cmv"><span class="zk-cv" style="background-image:url('+GH+'doc/zad-tawthiq.jpg?v=2)"><button type="button" aria-label="'+esc(L.watch)+'"><span>'+IC.play+'</span></button></span>'+esc(L.m3)+'<small>'+esc(L.t3)+'</small></div>'
+    +'<div class="zk-ctyp"><i></i><i></i><i></i></div></div>'
+    +'<div class="zk-cin"><span class="zk-cpl">'+pl+'</span><span class="zk-cfd">'+(EN?'Message':'رسالة')+'</span><span class="zk-cmc">'+mc+'</span></div>'
     +'<div class="zk-cfs"><button type="button" class="zk-cx" aria-label="close">&#215;</button></div><span class="zk-ctap"></span></div>'
     +'<span class="zk-c24"><b>24</b><span>'+esc(L.c1)+'<br>'+esc(L.c2)+'</span></span></div></div>'}
   function chatWire(root){var ch=root.querySelector('.zk-chat');if(!ch||ch.__w)return;ch.__w=1;
@@ -328,7 +335,7 @@
       setTimeout(function(){tap.style.left=(r.l+r.w/2)+'px';tap.style.top=(r.t+r.h/2)+'px'},60);
       setTimeout(function(){tap.classList.add('hit')},1000);
       setTimeout(function(){tap.classList.remove('on','hit');full(1)},1350)}
-    function seq(){if(done)return;done=1;[400,1900,3400].forEach(function(t,i){setTimeout(function(){if(ms[i])ms[i].classList.add('in');if(i===2)setTimeout(demo,1100)},t)})}
+    function seq(){if(done)return;done=1;var ty=ch.querySelector('.zk-ctyp');[300,1900,3500].forEach(function(t,i){setTimeout(function(){ty.classList.add('in')},t);setTimeout(function(){ty.classList.remove('in');if(ms[i])ms[i].classList.add('in');if(i===2)setTimeout(demo,1200)},t+1000)})}
     cv.querySelector('button').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();full(0)});
     fs.querySelector('.zk-cx').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();shut()});
     try{var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){seq();io.disconnect()}},{threshold:.35});io.observe(ch)}catch(e){seq()}}
