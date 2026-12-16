@@ -267,7 +267,7 @@
   var H=document.documentElement;
   var CSS='html.zen body,html.zen .zadx,html.zen #zh,html.zen #zft,html.zen #zcb,html.zen #zvf,html.zen .zpg,html.zen #zab,html.zen .zk-chat{direction:ltr}'
    +'html.zen #zmq,html.zen #zmq *{direction:rtl}'
-   +'html.zen .zk-flip{transform:scaleX(-1)}'
+   +'html.zen .zk-flip{transform:scaleX(-1)}html.zen #zft .lk a:before{scale:-1 1}'
    +'html.zen .breadcrumbs svg,html.zen .s-breadcrumb-arrow,html.zen .sicon-keyboard_arrow_left,html.zen .sicon-arrow-left{transform:scaleX(-1);display:inline-block}';
   function head(){if(!H.classList.contains('zen')){H.classList.add('zen')}if(H.getAttribute('dir')!=='ltr')H.setAttribute('dir','ltr');if(H.getAttribute('lang')!=='en')H.setAttribute('lang','en');
     if(document.body&&document.body.getAttribute('dir')==='rtl')document.body.setAttribute('dir','ltr');
@@ -282,8 +282,8 @@
     [].forEach.call(document.querySelectorAll('[lang="ar"]'),function(e){e.setAttribute('lang','en')});
     var els=document.querySelectorAll('body *');
     for(var i=0;i<els.length;i++){var e=els[i];if(e.closest('#zmq,svg'))continue;var cs=getComputedStyle(e);
-      if(cs.direction==='rtl'&&!/^(INPUT|TEXTAREA)$/.test(e.tagName))e.style.direction='ltr';
-      if(cs.textAlign==='right')e.style.textAlign='left'}
+      if(cs.direction==='rtl'&&!/^(INPUT|TEXTAREA)$/.test(e.tagName))e.style.setProperty('direction','ltr','important');
+      if(cs.textAlign==='right')e.style.setProperty('text-align','left','important')}
     [].forEach.call(document.querySelectorAll('a svg,button svg,[class*="btn"] svg'),function(s){if(s.__za)return;s.__za=1;
       var a=s.closest('a,button');if(!a||!(a.textContent||'').trim())return;if(arrow(s))s.classList.add('zk-flip')})
   }catch(e){}busy=0}
