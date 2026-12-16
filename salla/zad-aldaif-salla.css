@@ -917,3 +917,12 @@ body.theme-raed #main-content>section.s-block--bundle-html-content{background:#f
 .zk-chat .zk-c24 span{font-size:10.5px;font-weight:700;line-height:1.5;color:#6f7a72}
 @keyframes zkCm{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.zk-chat .zk-cm{animation:none}}
+/* ===== 16/12: المحادثة تجي رسالة رسالة ثم يشتغل مقطع يوتيوب + جوال أقصر + أيقونات تسوق وأنت مطمن ===== */
+.zk-chat .zk-cm{animation:none!important;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.zk-chat .zk-cm.in{opacity:1;transform:none}
+.zk-chat .zk-cv{aspect-ratio:3/4;background:#141a17 center top/cover no-repeat}
+.zk-chat .zk-cv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.zk-chat[dir=ltr] .zk-c24{left:auto;right:-30px}
+#zk-trust .zk-tc span.zk-ti{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:#425548;margin:0 0 10px}
+#zk-trust .zk-tc span.zk-ti svg{width:21px;height:21px}
+

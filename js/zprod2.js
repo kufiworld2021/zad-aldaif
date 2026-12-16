@@ -307,13 +307,16 @@
     [].forEach.call(document.querySelectorAll('.product__description,.product__description article,.product__description [dir=rtl]'),function(x){x.setAttribute('dir','ltr');x.style.textAlign='left'});
     [].forEach.call(document.querySelectorAll('.product__description ul'),function(u){u.style.padding='0 0 0 18px'});
     var ti=document.title,p0=ti.split('|')[0],k=norm(p0);if(ZN[k])document.title=ti.replace(p0.trim(),ZN[k])}
+  var YT='_s1TWbH0JBk';
   function chat(){return '<div class="zk-chat"'+(EN?' dir="ltr"':'')+'><div class="zk-cph"><div class="zk-cscr"><div class="zk-chd"><span class="zk-cav"></span><div><b>'+esc(L.st)+'</b><small>'+esc(L.ss)+'</small></div></div>'
     +'<div class="zk-cms"><div class="zk-cm">'+esc(L.m1)+'<small>'+esc(L.t1)+'</small></div><div class="zk-cm">'+esc(L.m2)+'<small>'+esc(L.t2)+'</small></div>'
-    +'<div class="zk-cm"><span class="zk-cv"><video playsinline preload="none" poster="'+GH+'doc/zad-tawthiq.jpg?v=2"><source src="'+GH+'doc/zad-tawthiq.mp4?v=2" type="video/mp4"></video><button type="button" aria-label="'+esc(L.watch)+'"><span>'+IC.play+'</span></button></span>'+esc(L.m3)+'<small>'+esc(L.t3)+'</small></div></div></div>'
+    +'<div class="zk-cm"><span class="zk-cv" style="background-image:url('+GH+'doc/zad-tawthiq.jpg?v=2)"><button type="button" aria-label="'+esc(L.watch)+'"><span>'+IC.play+'</span></button></span>'+esc(L.m3)+'<small>'+esc(L.t3)+'</small></div></div></div>'
     +'<span class="zk-c24"><b>24</b><span>'+esc(L.c1)+'<br>'+esc(L.c2)+'</span></span></div></div>'}
-  function chatWire(root){var cv=root.querySelector('.zk-cv'),v=cv&&cv.querySelector('video'),b=cv&&cv.querySelector('button');if(!v||!b||v.__w)return;v.__w=1;
-    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();cv.classList.add('on');v.controls=true;try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(x){}});
-    v.addEventListener('ended',function(){cv.classList.remove('on');v.controls=false;try{v.load()}catch(x){}})}
+  function chatWire(root){var ch=root.querySelector('.zk-chat');if(!ch||ch.__w)return;ch.__w=1;var ms=ch.querySelectorAll('.zk-cm'),cv=ch.querySelector('.zk-cv'),b=cv.querySelector('button'),done=0;
+    function yt(m){if(cv.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+YT+'?autoplay=1&mute='+(m?1:0)+'&playsinline=1&loop=1&playlist='+YT+'&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.setAttribute('allowfullscreen','');f.title=L.watch;cv.appendChild(f);cv.classList.add('on')}
+    function seq(){if(done)return;done=1;[400,1900,3400].forEach(function(t,i){setTimeout(function(){if(ms[i])ms[i].classList.add('in');if(i===2)setTimeout(function(){yt(1)},700)},t)})}
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();yt(0)});
+    try{var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){seq();io.disconnect()}},{threshold:.35});io.observe(ch)}catch(e){seq()}}
   function run(){if(!pid())return;try{css()}catch(e){}try{top()}catch(e){}try{step1()}catch(e){}try{nameCard()}catch(e){}try{box()}catch(e){}try{details()}catch(e){}try{cleanup()}catch(e){}try{trAll()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,250)}
   if(document.readyState!=='loading')run();
