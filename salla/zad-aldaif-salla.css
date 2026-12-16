@@ -941,4 +941,9 @@ body.theme-raed #main-content>section.s-block--bundle-html-content{background:#f
 .zk-chat .zk-ctap{position:absolute;z-index:6;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 10px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:left .9s ease,top .9s ease,opacity .3s,transform .2s}
 .zk-chat .zk-ctap.on{opacity:1}
 .zk-chat .zk-ctap.hit{transform:scale(.7);background:rgba(255,255,255,.85)}
+/* ===== 16/12 ج: علامة التوثيق الزرقاء + مسافة لشارة 24 ساعة عن الاسم ===== */
+.zk-chat .zk-chd b{display:flex;align-items:center;gap:4px}
+.zk-chat .zk-vb{flex:none;width:14px;height:14px;display:block}
+.zk-chat .zk-c24{top:auto;bottom:118px;left:-34px}
+.zk-chat[dir=ltr] .zk-c24{left:auto;right:-34px}
 

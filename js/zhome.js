@@ -180,8 +180,9 @@
     L.fq.forEach(function(q,i){h+='<details'+(i===0?' open':'')+'><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'});
     s.innerHTML=h+'</div></div>';var rv=document.getElementById('zk-rev');after(rv||ref,s)}
   /* مقطع توثيق حقيقي داخل محادثة الجوال بدل العرض التوضيحي */
+  var VB='<svg class="zk-vb" viewBox="0 0 24 24" aria-label="verified"><path fill="#3B97EE" d="M12 1.5l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.9-2.5 1.7-.9 2.9-3-.2L12 22.5l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.9-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path fill="none" stroke="#fff" stroke-width="2.6" d="M7.6 12.3l3 3 5.8-6"/></svg>';
   var YT='_s1TWbH0JBk';
-  function chat(){return '<div class="zk-chat"'+(EN?' dir="ltr"':'')+'><div class="zk-cph"><div class="zk-cscr"><div class="zk-chd"><span class="zk-cav"></span><div><b>'+esc(L.st)+'</b><small>'+esc(L.ss)+'</small></div></div>'
+  function chat(){return '<div class="zk-chat"'+(EN?' dir="ltr"':'')+'><div class="zk-cph"><div class="zk-cscr"><div class="zk-chd"><span class="zk-cav"></span><div><b>'+esc(L.st)+VB+'</b><small>'+esc(L.ss)+'</small></div></div>'
     +'<div class="zk-cms"><div class="zk-cm">'+esc(L.m1)+'<small>'+esc(L.t1)+'</small></div><div class="zk-cm">'+esc(L.m2)+'<small>'+esc(L.t2)+'</small></div>'
     +'<div class="zk-cm"><span class="zk-cv" style="background-image:url('+GH+'doc/zad-tawthiq.jpg?v=2)"><button type="button" aria-label="'+esc(L.watch)+'"><span>'+IC.play+'</span></button></span>'+esc(L.m3)+'<small>'+esc(L.t3)+'</small></div></div>'
     +'<div class="zk-cfs"><button type="button" class="zk-cx" aria-label="close">&#215;</button></div><span class="zk-ctap"></span></div>'
