@@ -267,7 +267,7 @@
   var H=document.documentElement;
   var CSS='html.zen body,html.zen .zadx,html.zen #zh,html.zen #zft,html.zen #zcb,html.zen #zvf,html.zen .zpg,html.zen #zab,html.zen .zk-chat{direction:ltr}'
    +'html.zen #zmq,html.zen #zmq *{direction:rtl}'
-   +'html.zen .zk-flip{transform:scaleX(-1)}html.zen #zft .lk a:before{scale:-1 1}'
+   +'html.zen .zk-flip{transform:scaleX(-1)}html.zen #zft .lk a:before{scale:-1 1}html.zen .zk-pfa:after,html.zen .zk-pfb:before{scale:-1 1}'
    +'html.zen .breadcrumbs svg,html.zen .s-breadcrumb-arrow,html.zen .sicon-keyboard_arrow_left,html.zen .sicon-arrow-left{transform:scaleX(-1);display:inline-block}';
   function head(){if(!H.classList.contains('zen')){H.classList.add('zen')}if(H.getAttribute('dir')!=='ltr')H.setAttribute('dir','ltr');if(H.getAttribute('lang')!=='en')H.setAttribute('lang','en');
     if(document.body&&document.body.getAttribute('dir')==='rtl')document.body.setAttribute('dir','ltr');
@@ -285,7 +285,11 @@
       if(cs.direction==='rtl'&&!/^(INPUT|TEXTAREA)$/.test(e.tagName))e.style.setProperty('direction','ltr','important');
       if(cs.textAlign==='right')e.style.setProperty('text-align','left','important')}
     [].forEach.call(document.querySelectorAll('a svg,button svg,[class*="btn"] svg'),function(s){if(s.__za)return;s.__za=1;
-      var a=s.closest('a,button');if(!a||!(a.textContent||'').trim())return;if(arrow(s))s.classList.add('zk-flip')})
+      var a=s.closest('a,button');if(!a||!(a.textContent||'').trim())return;if(arrow(s))s.classList.add('zk-flip')});
+    [].forEach.call(document.querySelectorAll('a,button'),function(a){if(a.__zp||!(a.textContent||'').trim())return;a.__zp=1;if(a.closest('#zft .lk'))return;
+      [['::after','zk-pfa'],['::before','zk-pfb']].forEach(function(q){var c=getComputedStyle(a,q[0]);if(c.content==='none'||c.content==='normal')return;var w=parseFloat(c.width)||0;
+        var rot=(c.rotate&&c.rotate!=='none')||(c.transform&&c.transform!=='none');var bw=(parseFloat(c.borderTopWidth)||0)+(parseFloat(c.borderLeftWidth)||0)+(parseFloat(c.borderRightWidth)||0)+(parseFloat(c.borderBottomWidth)||0);
+        if(w>0&&w<18&&rot&&bw>0)a.classList.add(q[1])})})
   }catch(e){}busy=0}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(pass,120)}
   if(document.body)pass();document.addEventListener('DOMContentLoaded',pass);window.addEventListener('load',pass);

@@ -1032,7 +1032,7 @@ body.theme-raed #main-content>section.s-block--bundle-html-content{background:#f
 .zk-chat .zk-cfs.zps:after{opacity:1}
 
 /* ===== 16/12 ح: تنسيق عام — العناوين تنزل سطر بدل ما تنقص + مسافات بين العنوان والوصف ===== */
-.zadx .zt,.zadx .zpg .tt,.zadx #zab .tt,.zadx .zb h2.one{white-space:normal!important;text-wrap:balance;overflow-wrap:break-word}
-@media (max-width:760px){.zadx .zt{font-size:clamp(22px,6.6vw,30px)!important;line-height:1.45!important;padding-inline:8px}.zadx .zpg .tt,.zadx #zab .tt{font-size:clamp(22px,6.6vw,30px)!important;line-height:1.45!important}}
+html body .zadx .zt,html body .zadx .zpg .tt,html body .zadx #zab .tt,html body .zadx .zb h2.one{white-space:normal!important;text-wrap:balance;overflow-wrap:break-word}
+@media (max-width:760px){html body .zadx .zt{font-size:clamp(22px,6.6vw,30px)!important;line-height:1.45!important;padding-inline:8px}html body .zadx .zpg .tt,html body .zadx #zab .tt{font-size:clamp(22px,6.6vw,30px)!important;line-height:1.45!important}}
 .zadx #zpf .cd b{line-height:1.45!important;margin:0 0 6px!important}
 .zadx #zpf .cd span{display:block;line-height:1.7!important}
