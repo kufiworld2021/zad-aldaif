@@ -893,3 +893,27 @@ body.theme-raed #main-content>section.s-block--bundle-html-content{background:#f
 #zh .zh2 nav .zmc a{display:block!important;margin:5px 22px!important;padding:9px 12px!important;border-radius:12px!important;background:rgba(66,85,72,.08)!important;color:#425548!important;font-size:14px!important;font-weight:700!important;text-align:center!important;border:0!important}
 #zh .zh2 nav a.mg.zmco{color:#B88458!important}
 }
+/* ===== 16/12: محادثة التوثيق مع المقطع الحقيقي ===== */
+.zk-chat{display:flex;justify-content:center;font-family:inherit}
+.zk-chat .zk-cph{position:relative;width:250px;max-width:84%;background:#141a17;border-radius:34px;padding:9px;box-shadow:0 24px 44px -22px rgba(0,0,0,.8);box-sizing:border-box}
+.zk-chat .zk-cscr{border-radius:26px;overflow:hidden;background:#E9E2D6;display:flex;flex-direction:column;text-align:start}
+.zk-chat .zk-chd{display:flex;align-items:center;gap:8px;background:#425548;color:#fff;padding:14px 12px 10px}
+.zk-chat .zk-cav{flex:none;width:30px;height:30px;border-radius:50%;background:#F4EFE6 url(https://kufiworld2021.github.io/zad-aldaif/img/logo-olive.svg) center/70% no-repeat}
+.zk-chat .zk-chd b{display:block;font-size:13px;font-weight:800;line-height:1.3;color:#fff;margin:0}
+.zk-chat .zk-chd small{display:block;font-size:10.5px;color:#cfd8cd;line-height:1.5}
+.zk-chat .zk-cms{display:flex;flex-direction:column;gap:8px;padding:32px 10px 14px}
+.zk-chat .zk-cm{align-self:flex-start;max-width:88%;background:#fff;color:#2E3A33;border-radius:12px;padding:7px 10px 5px;font-size:11.5px;font-weight:500;line-height:1.7;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:zkCm .6s both;margin:0}
+.zk-chat .zk-cm:nth-child(2){animation-delay:.5s}
+.zk-chat .zk-cm:nth-child(3){animation-delay:1s}
+.zk-chat .zk-cm small{display:block;text-align:end;color:#8a948c;font-size:9.5px;direction:ltr}
+.zk-chat .zk-cv{position:relative;display:block;width:150px;max-width:100%;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#141a17;margin:2px 0 5px}
+.zk-chat .zk-cv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#141a17}
+.zk-chat .zk-cv button{position:absolute;inset:0;border:0;margin:0;padding:0;cursor:pointer;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45));display:flex;align-items:center;justify-content:center}
+.zk-chat .zk-cv button span{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.94);color:#425548;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(255,255,255,.18)}
+.zk-chat .zk-cv button span svg{width:20px;height:20px;margin-inline-start:2px}
+.zk-chat .zk-cv.on button{display:none}
+.zk-chat .zk-c24{position:absolute;top:36px;left:-30px;display:flex;align-items:center;gap:8px;background:#fff;color:#2E3A33;border-radius:16px;padding:7px 12px 8px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);z-index:3;text-align:start}
+.zk-chat .zk-c24 b{font-size:26px;font-weight:800;color:#B88458;line-height:1}
+.zk-chat .zk-c24 span{font-size:10.5px;font-weight:700;line-height:1.5;color:#6f7a72}
+@keyframes zkCm{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.zk-chat .zk-cm{animation:none}}

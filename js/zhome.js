@@ -25,7 +25,7 @@
             ['متى يوصلني مقطع التوثيق؟','خلال 24 ساعة من تنفيذ طلبك يوصلك على واتساب وتقدر تطلبه برقم طلبك من خانة «شاهد توثيق طلبك».'],
             ['هل فيه رسوم شحن؟','لا. ما نضيف رسوم شحن وما تحتاج تكتب عنوان لإتمام الطلب.'],
             ['أقدر أطلب من خارج السعودية؟','نعم تقدر تطلب من بريطانيا ودول الخليج وغيرها. ما نشحن المنتج لك. نوزع هديتك على ضيوف الرحمن في مكة المكرمة باسم من تحب ونرسل لك مقطع التوثيق على واتساب خلال 24 ساعة. اكتب رقم واتسابك بمفتاح الدولة.']],
-        vid:'توثيق بالفيديو',ord:'اطلب',real:'مقطع حقيقي',watch:'شاهد المقطع'},
+        vid:'توثيق بالفيديو',ord:'اطلب',real:'مقطع حقيقي',watch:'شاهد المقطع',st:'زاد الضيف',ss:'حساب تجاري',m1:'طلبك جاهز وكتبنا «عن والدتي رحمها الله» على الهدية ✓',m2:'وصلنا موقع التوزيع في مكة وجاري التسليم الآن',m3:'مقطع توثيق طلبك 🎥',t1:'9:12 ص',t2:'4:40 م',t3:'4:52 م',c1:'ساعة أو أقل',c2:'ويكون المقطع جاهز'},
     en:{mq:['What is gifted with love leaves a lasting mark','Useful gifts, prepared with care','Delivery and video proof within 24 hours','Clear prices inside every product','An e-invoice with every order','See your order details before paying'],
         bh:'A complete gift… in a loved one’s name',bs:'Ready sets we prepare and hand to the guests of Allah, with video proof within 24 hours.',order:'Order now',instead:'instead of',
         lh:'Watch your order’s documentation',ls:'Enter your order number and we’ll send the documentation video on WhatsApp.',lp:'Order number',lb:'Request video',ln:'Your order number is in the order confirmation message.',le:'Enter the order number',lw:'Hello, I’d like the documentation video for my order number: ',
@@ -38,7 +38,7 @@
             ['When will I get the documentation video?','It reaches you on WhatsApp within 24 hours of fulfilling your order, and you can request it with your order number from “Watch your order’s documentation”.'],
             ['Are there shipping fees?','No. We add no shipping fees, and you don’t need to enter an address to complete the order.'],
             ['Can I order from outside Saudi Arabia?','Yes. You can order from the UK, the Gulf countries and elsewhere. We do not ship the product to you. We distribute your gift to the guests of Allah in Makkah in a loved one’s name and send you the documentation video on WhatsApp within 24 hours. Enter your WhatsApp number with the country code.']],
-        vid:'Video proof',ord:'Order',real:'Real footage',watch:'Watch the clip'}
+        vid:'Video proof',ord:'Order',real:'Real footage',watch:'Watch the clip',st:'Zaad Al-Daif',ss:'Business account',m1:'Your order is ready, and we wrote “On behalf of my mother, may Allah have mercy on her” on the gift ✓',m2:'We reached the distribution point in Makkah and are delivering now',m3:'Your order documentation video 🎥',t1:'9:12 AM',t2:'4:40 PM',t3:'4:52 PM',c1:'hours or less',c2:'and your video is ready'}
   };
   var L=EN?T.en:T.ar;
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -78,18 +78,9 @@
     '#zk-bnd .zk-pu,#zkg .zk-pu{font-style:normal;font-size:12px;font-weight:700;color:#7d877f;margin-inline-start:3px;white-space:nowrap}',
     '#zkg .kc[data-zb] .kp{background:#F8F4EC!important}',
     '#zkg .kc[data-zb] .kp img{object-fit:contain!important}',
-    /* مقطع التوثيق الحقيقي داخل إطار جوال */
-    '#zpf .vd .zk-hv{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 90% 0%,#56705d 0%,#425548 38%,#2E3A33 100%)}',
-    '#zpf .vd .zk-hph{position:relative;width:min(62%,290px);aspect-ratio:9/16;max-height:88%;background:#141a17;border-radius:30px;padding:9px;box-shadow:0 24px 44px -20px rgba(0,0,0,.8);box-sizing:border-box}',
-    '#zpf .vd .zk-hsc{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#141a17}',
-    '#zpf .vd .zk-hsc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#141a17}',
-    '#zpf .vd .zk-hvb{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;background:rgba(20,26,23,.72);color:#fff;font-size:11px;font-weight:700;padding:4px 10px 5px;border-radius:999px;z-index:2;white-space:nowrap}',
-    '#zpf .vd .zk-hvb i{width:7px;height:7px;border-radius:50%;background:#e5533d;display:block}',
-    '#zpf .vd .zk-hsc button{position:absolute;inset:0;z-index:3;border:0;margin:0;padding:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.55));cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-family:inherit}',
-    '#zpf .vd .zk-hsc button span{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.94);color:#425548;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(255,255,255,.16)}',
-    '#zpf .vd .zk-hsc button span svg{width:26px;height:26px;margin-inline-start:3px}',
-    '#zpf .vd .zk-hsc button b{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:13px;font-weight:800}',
-    '#zpf .vd .zk-hsc.on button,#zpf .vd .zk-hsc.on .zk-hvb{display:none}',
+    /* مقطع التوثيق الحقيقي داخل محادثة الجوال */
+    '#zpf .vd .zk-hv{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center}',
+    '#zpf .vd .zk-hv .zk-cph{flex:none;max-width:none;transform-origin:center center}',
     '#zpf.zk-real .tb,#zpf.zk-real .rc{display:none!important}',
     '#zk-bnd .zk-bt{position:absolute;top:12px;right:12px;background:#425548;color:#F4EFE6;font-weight:800;font-size:11.5px;padding:5px 11px 6px;border-radius:999px;white-space:nowrap}',
     '#zk-bnd .zk-bb{flex:1;display:flex;flex-direction:column;padding:20px 20px 18px;min-width:0}',
@@ -188,14 +179,20 @@
     var h='<div class="zk-in zk-fg"><div class="zk-hd"><h2>'+esc(L.fh)+'</h2><p>'+esc(L.fs)+'</p><a class="zk-fw" href="https://wa.me/'+WA+'" target="_blank" rel="noopener">'+IC.wa+esc(L.fw)+'</a><span class="zk-fn">059 899 5024</span></div><div>';
     L.fq.forEach(function(q,i){h+='<details'+(i===0?' open':'')+'><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'});
     s.innerHTML=h+'</div></div>';var rv=document.getElementById('zk-rev');after(rv||ref,s)}
-  /* مقطع توثيق حقيقي بدل العرض التوضيحي */
-  function docvid(){var vd=document.querySelector('#zpf .vd');if(!vd||vd.__zv)return;vd.__zv=1;
-    var w=document.createElement('div');w.className='zk-hv';
-    w.innerHTML='<div class="zk-hph"><div class="zk-hsc"><video playsinline preload="none" poster="'+GH+'doc/zad-tawthiq.jpg?v=1"><source src="'+GH+'doc/zad-tawthiq.mp4?v=1" type="video/mp4"></video><span class="zk-hvb"><i></i>'+esc(L.real)+'</span><button type="button" aria-label="'+esc(L.watch)+'"><span>'+IC.play+'</span><b>'+esc(L.watch)+'</b></button></div></div>';
-    vd.appendChild(w);var sc=w.querySelector('.zk-hsc'),v=w.querySelector('video'),b=w.querySelector('button');
-    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();sc.classList.add('on');v.controls=true;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(x){}});
-    v.addEventListener('ended',function(){sc.classList.remove('on');v.controls=false;try{v.load()}catch(x){}});
-    var zp=document.getElementById('zpf');if(zp)zp.classList.add('zk-real')}
+  /* مقطع توثيق حقيقي داخل محادثة الجوال بدل العرض التوضيحي */
+  function chat(){return '<div class="zk-chat"'+(EN?' dir="ltr"':'')+'><div class="zk-cph"><div class="zk-cscr"><div class="zk-chd"><span class="zk-cav"></span><div><b>'+esc(L.st)+'</b><small>'+esc(L.ss)+'</small></div></div>'
+    +'<div class="zk-cms"><div class="zk-cm">'+esc(L.m1)+'<small>'+esc(L.t1)+'</small></div><div class="zk-cm">'+esc(L.m2)+'<small>'+esc(L.t2)+'</small></div>'
+    +'<div class="zk-cm"><span class="zk-cv"><video playsinline preload="none" poster="'+GH+'doc/zad-tawthiq.jpg?v=2"><source src="'+GH+'doc/zad-tawthiq.mp4?v=2" type="video/mp4"></video><button type="button" aria-label="'+esc(L.watch)+'"><span>'+IC.play+'</span></button></span>'+esc(L.m3)+'<small>'+esc(L.t3)+'</small></div></div></div>'
+    +'<span class="zk-c24"><b>24</b><span>'+esc(L.c1)+'<br>'+esc(L.c2)+'</span></span></div></div>'}
+  function chatWire(root){var cv=root.querySelector('.zk-cv'),v=cv&&cv.querySelector('video'),b=cv&&cv.querySelector('button');if(!v||!b||v.__w)return;v.__w=1;
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();cv.classList.add('on');v.controls=true;try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(x){}});
+    v.addEventListener('ended',function(){cv.classList.remove('on');v.controls=false;try{v.load()}catch(x){}})}
+  function fitDoc(){var vd=document.querySelector('#zpf .vd'),ph=vd&&vd.querySelector('.zk-cph');if(!ph)return;ph.style.transform='';
+    var s=Math.min(1,(vd.clientHeight-40)/ph.offsetHeight,(vd.clientWidth-96)/ph.offsetWidth);if(s>0&&s<1)ph.style.transform='scale('+s.toFixed(3)+')'}
+  function docvid(){var vd=document.querySelector('#zpf .vd');if(!vd)return;if(vd.__zv){fitDoc();return}vd.__zv=1;
+    var w=document.createElement('div');w.className='zk-hv';w.innerHTML=chat();vd.appendChild(w);chatWire(w);
+    var zp=document.getElementById('zpf');if(zp)zp.classList.add('zk-real');
+    fitDoc();window.addEventListener('resize',fitDoc)}
   /* كل الهدايا: لما يجي الزائر من صفحة ثانية ننزل به على المجموعات والمنتجات */
   var allDone=0;
   function allgo(){if(allDone||location.hash!=='#zall')return;var t=document.getElementById('zk-bnd')||document.getElementById('zkh');if(!t)return;allDone=1;

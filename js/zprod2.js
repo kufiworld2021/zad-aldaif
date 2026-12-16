@@ -58,14 +58,14 @@
         e:'اكتب الاسم أو عبارة الإهداء قبل الإضافة للسلة',qe:'اكتب اسم لكل وحدة قبل الإضافة للسلة',ok1:'بإضافتك للسلة تفوض متجر زاد الضيف بتنفيذ وتسليم هذا المنتج نيابة عنك وفق وصف الخدمة و',ok2:'سياسة التنفيذ',
         det:'تفاصيل المنتج',inc:'يشمل طلبك:',exe:'التنفيذ:',exeT:'نجهز طلبك ونسلمه لضيوف الرحمن في مكة ويوصلك مقطع التوثيق على واتساب خلال 24 ساعة. بدون رسوم شحن وبدون عنوان.',
         dis:'زاد الضيف متجر تجاري يبيع بسعر معلن ويصدر فاتورة إلكترونية ولا يستقبل التبرعات.',
-        dp:'من موقع التسليم في مكة',dt:'شاهد كيف نوثق طلبك',ds:'هذا نفس نوع المقطع اللي يوصلك على واتساب خلال 24 ساعة بعد تنفيذ طلبك.',demo:'عرض توضيحي',real:'مقطع حقيقي',watch:'شاهد المقطع',
+        dp:'من موقع التسليم في مكة',dt:'شاهد كيف نوثق طلبك',ds:'هذا نفس نوع المقطع اللي يوصلك على واتساب خلال 24 ساعة بعد تنفيذ طلبك.',demo:'عرض توضيحي',real:'مقطع حقيقي',watch:'شاهد المقطع',c1:'ساعة أو أقل',c2:'ويكون المقطع جاهز',
         st:'زاد الضيف',ss:'حساب تجاري',m1:'طلبك جاهز وكتبنا «عن والدتي رحمها الله» على الهدية ✓',m2:'وصلنا موقع التوزيع في مكة وجاري التسليم الآن',m3:'مقطع توثيق طلبك 🎥',t1:'9:12 ص',t2:'4:40 م',t3:'4:52 م',
         ft:'أسئلة شائعة',fs:'إجابات سريعة قبل ما تطلب.',rel:'العملاء اشتروا أيضا'},
     en:{best:'Best seller',pill:'Video proof within 24 hours',tot:'Total for ',cnt:'Quantity',t:'Name or dedication',d:'Example: On behalf of my mother Fatimah, may Allah have mercy on her',p:'Write the name or phrase here',s:'Check the spelling before adding to cart',
         e:'Please write the name or dedication before adding to cart',qe:'Please write a name for each unit before adding to cart',ok1:'By adding to cart you authorise Zaad Al-Daif to fulfil and deliver this product on your behalf, according to the service description and the ',ok2:'fulfilment policy',
         det:'Product details',inc:'Your order includes:',exe:'Fulfilment:',exeT:'We prepare your order and hand it to the guests of Allah in Makkah; the documentation video reaches you on WhatsApp within 24 hours. No shipping fees and no address needed.',
         dis:'Zaad Al-Daif is a commercial store selling at listed prices with an e-invoice, and does not accept donations.',
-        dp:'From the delivery spot in Makkah',dt:'See how we document your order',ds:'This is the same kind of video you receive on WhatsApp within 24 hours after your order is fulfilled.',demo:'Demo',real:'Real footage',watch:'Watch the clip',
+        dp:'From the delivery spot in Makkah',dt:'See how we document your order',ds:'This is the same kind of video you receive on WhatsApp within 24 hours after your order is fulfilled.',demo:'Demo',real:'Real footage',watch:'Watch the clip',c1:'hours or less',c2:'and your video is ready',
         st:'Zaad Al-Daif',ss:'Business account',m1:'Your order is ready, and we wrote “On behalf of my mother, may Allah have mercy on her” on the gift ✓',m2:'We reached the distribution point in Makkah and are delivering now',m3:'Your order documentation video 🎥',t1:'9:12 AM',t2:'4:40 PM',t3:'4:52 PM',
         ft:'Frequently asked questions',fs:'Quick answers before you order.',rel:'Customers also bought'}
   };
@@ -181,15 +181,6 @@
     '#zk-doc .zk-vid:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45))}',
     '#zk-doc .zk-vid span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:#425548;display:flex;align-items:center;justify-content:center;z-index:1}',
     '#zk-doc .zk-vid span svg{width:18px;height:18px;margin-inline-start:2px}',
-    '#zk-doc .zk-scr.zk-vp{display:block;height:auto;aspect-ratio:9/16;background:#141a17}',
-    '#zk-doc .zk-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#141a17}',
-    '#zk-doc .zk-vb{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;background:rgba(20,26,23,.72);color:#fff;font-size:11px;font-weight:700;padding:4px 10px 5px;border-radius:999px;z-index:2;white-space:nowrap}',
-    '#zk-doc .zk-vb i{width:7px;height:7px;border-radius:50%;background:#e5533d;display:block}',
-    '#zk-doc .zk-vplay{position:absolute;inset:0;z-index:3;border:0;margin:0;padding:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.55));cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-family:inherit}',
-    '#zk-doc .zk-vplay span{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.94);color:#425548;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(255,255,255,.16)}',
-    '#zk-doc .zk-vplay span svg{width:24px;height:24px;margin-inline-start:3px}',
-    '#zk-doc .zk-vplay b{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12.5px;font-weight:800}',
-    '#zk-doc .zk-vp.on .zk-vplay,#zk-doc .zk-vp.on .zk-vb{display:none}',
     '@keyframes zkMsg{0%{opacity:0;transform:translateY(8px)}6%{opacity:1;transform:none}88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(8px)}}',
     '#zfaq{margin:18px 0}',
     '#zfaq h3{margin:0;font-size:17px;font-weight:800;color:#2E3A33}',
@@ -289,11 +280,8 @@
     var det=document.getElementById('zk-det');
     if(det&&!document.getElementById('zk-doc')){var doc=document.createElement('div');doc.id='zk-doc';if(EN)doc.setAttribute('dir','ltr');var im=slideImg();
       doc.innerHTML='<span class="zk-dpill">'+IC.pin+esc(L.dp)+'</span><h3>'+esc(L.dt)+'</h3><p>'+esc(L.ds)+'</p>'
-        +'<div class="zk-ph"><div class="zk-scr zk-vp"><video class="zk-v" playsinline preload="none" poster="'+GH+'doc/zad-tawthiq.jpg?v=1"><source src="'+GH+'doc/zad-tawthiq.mp4?v=1" type="video/mp4"></video>'
-        +'<span class="zk-vb"><i></i>'+esc(L.real)+'</span><button type="button" class="zk-vplay" aria-label="'+esc(L.watch)+'"><span>'+IC.play+'</span><b>'+esc(L.watch)+'</b></button></div></div>';
-      (function(){var sc=doc.querySelector('.zk-vp'),v=doc.querySelector('video.zk-v'),b=doc.querySelector('.zk-vplay');if(!sc||!v||!b)return;
-        b.addEventListener('click',function(e){e.preventDefault();sc.classList.add('on');v.controls=true;try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(x){}});
-        v.addEventListener('ended',function(){sc.classList.remove('on');v.controls=false;try{v.load()}catch(x){}})})();
+        +chat();
+      chatWire(doc);
       det.parentNode.insertBefore(doc,det.nextSibling)}
     else if(det){var vd=document.querySelector('#zk-doc .zk-vid');if(vd&&!vd.style.backgroundImage){var im2=slideImg();if(im2)vd.style.backgroundImage='url("'+im2.replace(/"/g,'')+'")'}}
     var docEl=document.getElementById('zk-doc');var fq=document.getElementById('zfaq');
@@ -319,6 +307,13 @@
     [].forEach.call(document.querySelectorAll('.product__description,.product__description article,.product__description [dir=rtl]'),function(x){x.setAttribute('dir','ltr');x.style.textAlign='left'});
     [].forEach.call(document.querySelectorAll('.product__description ul'),function(u){u.style.padding='0 0 0 18px'});
     var ti=document.title,p0=ti.split('|')[0],k=norm(p0);if(ZN[k])document.title=ti.replace(p0.trim(),ZN[k])}
+  function chat(){return '<div class="zk-chat"'+(EN?' dir="ltr"':'')+'><div class="zk-cph"><div class="zk-cscr"><div class="zk-chd"><span class="zk-cav"></span><div><b>'+esc(L.st)+'</b><small>'+esc(L.ss)+'</small></div></div>'
+    +'<div class="zk-cms"><div class="zk-cm">'+esc(L.m1)+'<small>'+esc(L.t1)+'</small></div><div class="zk-cm">'+esc(L.m2)+'<small>'+esc(L.t2)+'</small></div>'
+    +'<div class="zk-cm"><span class="zk-cv"><video playsinline preload="none" poster="'+GH+'doc/zad-tawthiq.jpg?v=2"><source src="'+GH+'doc/zad-tawthiq.mp4?v=2" type="video/mp4"></video><button type="button" aria-label="'+esc(L.watch)+'"><span>'+IC.play+'</span></button></span>'+esc(L.m3)+'<small>'+esc(L.t3)+'</small></div></div></div>'
+    +'<span class="zk-c24"><b>24</b><span>'+esc(L.c1)+'<br>'+esc(L.c2)+'</span></span></div></div>'}
+  function chatWire(root){var cv=root.querySelector('.zk-cv'),v=cv&&cv.querySelector('video'),b=cv&&cv.querySelector('button');if(!v||!b||v.__w)return;v.__w=1;
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();cv.classList.add('on');v.controls=true;try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(x){}});
+    v.addEventListener('ended',function(){cv.classList.remove('on');v.controls=false;try{v.load()}catch(x){}})}
   function run(){if(!pid())return;try{css()}catch(e){}try{top()}catch(e){}try{step1()}catch(e){}try{nameCard()}catch(e){}try{box()}catch(e){}try{details()}catch(e){}try{cleanup()}catch(e){}try{trAll()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,250)}
   if(document.readyState!=='loading')run();
