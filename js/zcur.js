@@ -288,9 +288,9 @@
   if(!EN||window.__zLtr)return;window.__zLtr=1;
   var H=document.documentElement;
   var CSS='html.zen body,html.zen .zadx,html.zen #zh,html.zen #zft,html.zen #zcb,html.zen #zvf,html.zen .zpg,html.zen #zab,html.zen .zk-chat{direction:ltr}'
-   +'html.zen #zmq,html.zen #zmq *{direction:rtl}'
+   +'html.zen .zadx #zmq,html.zen .zadx #zmq div,html.zen .zadx #zmq span{direction:ltr!important}'+'html.zen .swiper,html.zen .swiper-container{direction:rtl}html.zen .swiper-slide{direction:ltr}'
    +'html.zen .zk-flip{transform:scaleX(-1)}html.zen #zft .lk a:before{scale:-1 1}html.zen .zk-pfa:after,html.zen .zk-pfb:before{scale:-1 1}'
-   +'html.zen .breadcrumbs svg,html.zen .s-breadcrumb-arrow,html.zen .sicon-keyboard_arrow_left,html.zen .sicon-arrow-left{transform:scaleX(-1);display:inline-block}';
+   +'html.zen .s-breadcrumb-arrow svg,html.zen .sicon-keyboard_arrow_left,html.zen .sicon-arrow-left{transform:scaleX(-1);display:inline-block}';
   function head(){if(!H.classList.contains('zen')){H.classList.add('zen')}if(H.getAttribute('dir')!=='ltr')H.setAttribute('dir','ltr');if(H.getAttribute('lang')!=='en')H.setAttribute('lang','en');
     if(document.body&&document.body.getAttribute('dir')==='rtl')document.body.setAttribute('dir','ltr');
     if(!document.getElementById('zen-css')&&document.head){var s=document.createElement('style');s.id='zen-css';s.textContent=CSS;document.head.appendChild(s)}}
@@ -303,10 +303,10 @@
   function pass(){if(busy)return;busy=1;try{head();
     [].forEach.call(document.querySelectorAll('[dir="rtl"]'),function(e){if(e===H||e.closest('#zmq'))return;e.setAttribute('dir','ltr')});
     [].forEach.call(document.querySelectorAll('[lang="ar"]'),function(e){e.setAttribute('lang','en')});
-    try{var tw=document.createTreeWalker(document.body,4),tn;while(tn=tw.nextNode()){if(/[\u0660-\u0669]/.test(tn.nodeValue)&&!tn.parentNode.closest('script,style,textarea,input,#zmq')){tn.nodeValue=tn.nodeValue.replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)})}}}catch(e){}
+    try{var tw=document.createTreeWalker(document.body,4),tn;while(tn=tw.nextNode()){if(/[\u0660-\u0669]/.test(tn.nodeValue)&&!tn.parentNode.closest('script,style,textarea,input,#zmq')){tn.nodeValue=tn.nodeValue.replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)})}if(/البحث عن/.test(tn.nodeValue))tn.nodeValue=tn.nodeValue.replace(/البحث عن\s*/,'Results for ');}}catch(e){}
     [].forEach.call(document.querySelectorAll('apple-pay-button,[locale^="ar"]'),function(e){if(/^ar/i.test(e.getAttribute('locale')||'')||/^ar/i.test(e.getAttribute('lang')||'')){e.setAttribute('locale','en-US');e.setAttribute('lang','en-US')}});
     var els=document.querySelectorAll('body *');
-    for(var i=0;i<els.length;i++){var e=els[i];if(e.closest('#zmq,svg'))continue;var cs=getComputedStyle(e);
+    for(var i=0;i<els.length;i++){var e=els[i];if(e.closest('#zmq,svg')||e.matches('.swiper,.swiper-container'))continue;var cs=getComputedStyle(e);
       if(cs.direction==='rtl'&&!/^(INPUT|TEXTAREA)$/.test(e.tagName))e.style.setProperty('direction','ltr','important');
       if(cs.textAlign==='right')e.style.setProperty('text-align','left','important')}
     [].forEach.call(document.querySelectorAll('a svg,button svg,[class*="btn"] svg'),function(s){if(s.__za)return;s.__za=1;
