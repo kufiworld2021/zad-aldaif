@@ -242,6 +242,7 @@
   /* واتساب والدعم: يرتفعون فوق شريط السلة الثابت في صفحة المنتج */
   function flt(){var bar=null;[].forEach.call(document.querySelectorAll('.sticky-product-bar,salla-sticky-bar,.s-sticky-bar'),function(b){var c=getComputedStyle(b);if(c.position==='fixed'&&c.display!=='none'&&b.offsetHeight>20)bar=b});
     var up=0;if(bar){var r=bar.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>innerHeight-60)up=Math.max(0,innerHeight-r.top)+10}
+    if(!up&&innerHeight+pageYOffset>document.documentElement.scrollHeight-80)up=64;
     [].forEach.call(document.querySelectorAll('.zad-wa,#zcb'),function(e){if(e.__zb0==null){e.style.removeProperty('bottom');e.__zb0=parseFloat(getComputedStyle(e).bottom)||0}
       var nb=up?(up+(e.id==='zcb'?0:e.__zb0-(innerWidth<=760?12:20)+ (e.id==='zcb'?0:0))):e.__zb0;if(e.id!=='zcb'&&up)nb=up+((e.__zb0||54)-12);
       e.style.setProperty('bottom',Math.round(nb)+'px','important');e.style.setProperty('transition','bottom .25s')})}
@@ -249,7 +250,13 @@
   /* زر «تواصل معنا» يفتح واتساب، وزر «اختر هديتك» ينزل لمنتجاتنا */
   function btns(){var c=document.querySelector('#zct a.bt');if(c&&!c.getAttribute('href')){c.setAttribute('href','https://wa.me/966598995024');c.setAttribute('target','_blank');c.setAttribute('rel','noopener')}
     var g=document.querySelector('#zpf a.bn');if(g&&!g.__zg){g.__zg=1;g.setAttribute('href','#zkh');g.addEventListener('click',function(e){var t=document.getElementById('zkh')||document.getElementById('zk-bnd');if(!t)return;e.preventDefault();e.stopPropagation();var y=t.getBoundingClientRect().top+pageYOffset-90;try{scrollTo({top:y,behavior:'smooth'})}catch(x){scrollTo(0,y)}},true)}}
-  function run(){try{cards()}catch(e){}try{social()}catch(e){}try{bnr()}catch(e){}try{flt()}catch(e){}try{btns()}catch(e){}}
+  /* عامة: إخفاء رابط العروض الفاضي، شارة السلة 00، رقم الموديل، صندوق «لا توجد تقييمات»، تكرار اسم المتجر في العنوان */
+  function tidy(){[].forEach.call(document.querySelectorAll('#zh a[data-t="العروض"],#zh .zhdr a'),function(a){if(/^\s*(العروض|Offers)/.test(a.textContent)||a.getAttribute('data-t')==='العروض')a.style.setProperty('display','none','important')});
+    [].forEach.call(document.querySelectorAll('#zh button.zhc i'),function(i){var v=i.textContent.trim();i.style.visibility=(/^0*$/.test(v))?'hidden':''});
+    [].forEach.call(document.querySelectorAll('.product-sku'),function(e){var r=e.parentElement;if(r&&r.children.length<=3&&r.textContent.length<90)r.style.setProperty('display','none','important')});
+    [].forEach.call(document.querySelectorAll('salla-comments'),function(c){if(c.querySelector('.s-comments-placeholder')&&!c.querySelector('.s-comments-item,.comment-item,[class*="comment-item"]'))c.style.setProperty('display','none','important')});
+    var t=document.title;var m=t.match(/^(.*?)( - (Zaad Al-Daif|زاد الضيف))\2+$/);if(m)document.title=m[1]+m[2]}
+  function run(){try{cards()}catch(e){}try{social()}catch(e){}try{bnr()}catch(e){}try{flt()}catch(e){}try{btns()}catch(e){}try{tidy()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
   if(document.readyState!=='loading')run();
   document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
@@ -293,7 +300,7 @@
   var H=document.documentElement;
   var CSS='html.zen body,html.zen .zadx,html.zen #zh,html.zen #zft,html.zen #zcb,html.zen #zvf,html.zen .zpg,html.zen #zab,html.zen .zk-chat{direction:ltr}'
    +'html.zen .zadx #zmq,html.zen .zadx #zmq div,html.zen .zadx #zmq span{direction:ltr!important}'+'html.zen .swiper,html.zen .swiper-container{direction:rtl}html.zen .swiper-slide{direction:ltr}'
-   +'html.zen .zk-flip{transform:scaleX(-1)}html.zen #zft .lk a:before{scale:-1 1}html.zen .zk-pfa:after,html.zen .zk-pfb:before{scale:-1 1}'
+   +'html.zen .s-quantity-input-container{flex-direction:row-reverse}'+'html.zen .zk-flip{transform:scaleX(-1)}html.zen #zft .lk a:before{scale:-1 1}html.zen .zk-pfa:after,html.zen .zk-pfb:before{scale:-1 1}'
    +'html.zen .s-breadcrumb-arrow svg,html.zen .sicon-keyboard_arrow_left,html.zen .sicon-arrow-left{transform:scaleX(-1);display:inline-block}';
   function head(){if(!H.classList.contains('zen')){H.classList.add('zen')}if(H.getAttribute('dir')!=='ltr')H.setAttribute('dir','ltr');if(H.getAttribute('lang')!=='en')H.setAttribute('lang','en');
     if(document.body&&document.body.getAttribute('dir')==='rtl')document.body.setAttribute('dir','ltr');
@@ -303,11 +310,24 @@
   var ARW=/(M\s*1[45][\d.]*\s*[56][\d.]*\s*[lL]\s*-?[67])|(M\s*15\s*18\s*[lL]?\s*9\s*12)|(M\s*19\s*12\s*H\s*5)|(M\s*20\s*12\s*H\s*4)|(M\s*12\s*19\s*[lL]\s*-?7)/;
   function arrow(svg){var ps=svg.querySelectorAll('path,polyline');for(var i=0;i<ps.length;i++){var d=(ps[i].getAttribute('d')||ps[i].getAttribute('points')||'').replace(/,/g,' ');if(ARW.test(d))return true}return false}
   var PAYX='[class*="apple"],[class*="Apple"],salla-apple-pay,salla-quick-buy,[class*="quick-buy"],[class*="payment"],.s-payments-list';
+  /* إصلاحات الإنجليزي: أرقام الخطوات 1 2 3، عناوين البنرات، زر الكرسي المتحرك، العداد − 1 + */
+  function enFix(){
+    [].forEach.call(document.querySelectorAll('#zadx-05 .it svg.n'),function(sv,i){if(sv.__zn)return;var p=sv.querySelector('path');if(!p)return;sv.__zn=1;
+      var its=[].slice.call(document.querySelectorAll('#zadx-05 .it'));var k=its.indexOf(sv.closest('.it'))+1||i+1;var cs=getComputedStyle(p);
+      var t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','50');t.setAttribute('y','86');t.setAttribute('text-anchor','middle');t.setAttribute('font-family','Alexandria, sans-serif');t.setAttribute('font-weight','900');t.setAttribute('font-size','104');
+      t.setAttribute('fill',cs.fill);t.setAttribute('stroke',cs.stroke);t.setAttribute('stroke-width',p.getAttribute('stroke-width')||cs.strokeWidth||'0');if(p.getAttribute('opacity'))t.setAttribute('opacity',p.getAttribute('opacity'));if(p.getAttribute('fill-opacity'))t.setAttribute('fill-opacity',p.getAttribute('fill-opacity'));
+      t.textContent=String(k);[].forEach.call(sv.querySelectorAll('path'),function(q){q.style.display='none'});sv.setAttribute('viewBox','0 0 100 100');sv.appendChild(t)});
+    [].forEach.call(document.querySelectorAll('a.cta'),function(a){var tx=a.closest('.tx');if(!tx)return;var h=tx.querySelector('h2');var b=h&&h.querySelector('b');
+      if(h&&b&&/^\s*Prayer chair\s*$/.test(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.nodeValue:'')&&/^Foldable$/.test(b.textContent.trim())){h.firstChild.nodeValue='Foldable ';b.textContent='prayer chair'}
+      if(b&&b.textContent.trim()==="In a loved one's name")b.textContent="in a loved one's name";
+      if(/Wheelchair/i.test(tx.textContent)&&a.textContent.trim()==='Order the chair'){var w=document.createTreeWalker(a,4),n;while(n=w.nextNode()){if(/Order the chair/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace('Order the chair','Order the wheelchair')}}});
+  }
   var busy=0;
   function pass(){if(busy)return;busy=1;try{head();
     [].forEach.call(document.querySelectorAll('[dir="rtl"]'),function(e){if(e===H||e.closest('#zmq'))return;e.setAttribute('dir','ltr')});
     [].forEach.call(document.querySelectorAll('[lang="ar"]'),function(e){e.setAttribute('lang','en')});
     try{var tw=document.createTreeWalker(document.body,4),tn;while(tn=tw.nextNode()){if(/[\u0660-\u0669]/.test(tn.nodeValue)&&!tn.parentNode.closest('script,style,textarea,input,#zmq')){tn.nodeValue=tn.nodeValue.replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)})}if(/البحث عن/.test(tn.nodeValue))tn.nodeValue=tn.nodeValue.replace(/البحث عن\s*/,'Results for ');}}catch(e){}
+    try{enFix()}catch(e){}
     [].forEach.call(document.querySelectorAll('apple-pay-button,[locale^="ar"]'),function(e){if(/^ar/i.test(e.getAttribute('locale')||'')||/^ar/i.test(e.getAttribute('lang')||'')){e.setAttribute('locale','en-US');e.setAttribute('lang','en-US')}});
     var els=document.querySelectorAll('body *');
     for(var i=0;i<els.length;i++){var e=els[i];if(e.closest('#zmq,svg')||e.matches('.swiper,.swiper-container'))continue;var cs=getComputedStyle(e);

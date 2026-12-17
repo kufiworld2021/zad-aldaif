@@ -1043,3 +1043,6 @@ html body .zadx .zt,html body .zadx .zpg .tt,html body .zadx #zab .tt,html body 
 #zcb{display:none!important}
 /* ===== 17/12: جوال التوثيق ما يطلع فوق شريط السلة الثابت ===== */
 .zk-chat{position:relative;z-index:1;isolation:isolate}
+/* ===== 17/12 ب: روابط مهمة بدون فراغ + شارة 24 ساعة في الإنجليزي ما تغطي أول رسالة ===== */
+#zft .lk{align-content:start!important;align-items:start!important}
+.zk-chat[dir=ltr] .zk-c24{top:auto!important;bottom:20%!important}
