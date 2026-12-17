@@ -140,7 +140,7 @@
   /* هدية كاملة… باسم من تحب */
   function bundles(){if(document.getElementById('zk-bnd'))return;var g=document.getElementById('zkg');if(!g)return;var blk=g.closest('section.s-block')||g.parentNode;
     var s=sec('zk-bnd');var h='<div class="zk-in"><div class="zk-hd"><h2>'+esc(L.bh)+'</h2><p>'+esc(L.bs)+'</p></div><div class="zk-bg">';
-    BN.forEach(function(b){var items=EN?b.ite:b.it;h+='<a class="zk-bc" href="'+esc(url(b))+'"><div class="zk-bi"><img src="'+GH+'bundles/'+b.img+'.jpg?v=3" alt="'+esc(EN?b.ne:b.n)+'" loading="lazy"><span class="zk-bt">'+esc(EN?b.tage:b.tag)+'</span></div>'
+    BN.forEach(function(b){var items=EN?b.ite:b.it;h+='<a class="zk-bc" href="'+esc(url(b))+'"><div class="zk-bi"><img src="'+GH+'bundles/'+(EN?'en/':'')+b.img+'.jpg?v=3" alt="'+esc(EN?b.ne:b.n)+'" loading="lazy"><span class="zk-bt">'+esc(EN?b.tage:b.tag)+'</span></div>'
       +'<div class="zk-bb"><h3>'+esc(EN?b.ne:b.n)+'</h3><p>'+esc(EN?b.sube:b.sub)+'</p><ul>'+items.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
       +'<div class="zk-bf"><span class="zk-bp" data-zlp="'+b.id+'"></span><span class="zk-bo">'+esc(L.order)+IC.arr+'</span></div></div></a>'});
     s.innerHTML=h+'</div></div>';blk.parentNode.insertBefore(s,blk)}
