@@ -148,7 +148,7 @@
   function gridCards(){var g=document.getElementById('zkg');if(!g||g.querySelector('.kc[data-zb]'))return;if(!g.children.length)return;var f=g.querySelector('.kc.f');
     BN.forEach(function(b){var a=document.createElement('a');a.className='kc';a.setAttribute('data-zb',b.id);a.setAttribute('data-n',b.n);a.href=url(b);
       a.innerHTML='<div class="kp"><img alt="" loading="lazy"><div class="kl"><i></i><b></b></div><span class="kv">'+IC.play+esc(L.vid)+'</span></div><div class="kb"><div class="kt"></div><div class="ks"></div><div class="kf"><span class="kpr" data-zlp="'+b.id+'"></span><span class="kbt">'+IC.bag+esc(L.ord)+IC.arr+'</span></div></div>';
-      var im=a.querySelector('img');im.__cut=1;im.src=GH+'bundles/'+b.img+'.jpg?v=3';im.alt=EN?b.ne:b.n;a.querySelector('.kl b').textContent=EN?b.labe:b.lab;a.querySelector('.kt').textContent=EN?b.ne:b.n;a.querySelector('.ks').textContent=EN?b.sube:b.sub;
+      var im=a.querySelector('img');im.__cut=1;im.src=GH+'bundles/'+(EN?'en/':'')+b.img+'.jpg?v=3';im.alt=EN?b.ne:b.n;a.querySelector('.kl b').textContent=EN?b.labe:b.lab;a.querySelector('.kt').textContent=EN?b.ne:b.n;a.querySelector('.ks').textContent=EN?b.sube:b.sub;
       if(f)g.insertBefore(a,f);else g.appendChild(a)})}
   /* شاهد توثيق طلبك */
   function lookup(){if(document.getElementById('zk-look'))return;var g=document.getElementById('zkg');if(!g)return;var blk=g.closest('section.s-block')||g.parentNode;
