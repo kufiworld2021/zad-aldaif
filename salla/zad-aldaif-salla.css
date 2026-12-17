@@ -1036,3 +1036,6 @@ html body .zadx .zt,html body .zadx .zpg .tt,html body .zadx #zab .tt,html body 
 @media (max-width:760px){html body .zadx .zt{font-size:clamp(22px,6.6vw,30px)!important;line-height:1.45!important;padding-inline:8px}html body .zadx .zpg .tt,html body .zadx #zab .tt{font-size:clamp(22px,6.6vw,30px)!important;line-height:1.45!important}}
 .zadx #zpf .cd b{line-height:1.45!important;margin:0 0 6px!important}
 .zadx #zpf .cd span{display:block;line-height:1.7!important}
+/* ===== 17/12: الكمية تحت السعر في كروت منتجاتنا ===== */
+#zkg .kpr{flex-wrap:wrap;row-gap:2px}
+#zkg .kpr .zkq{display:block;flex:0 0 100%;width:100%;font-style:normal;font-size:12px;font-weight:700;color:#9a7b5c;line-height:1.4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
