@@ -1051,3 +1051,15 @@ html body .zadx .zt,html body .zadx .zpg .tt,html body .zadx #zab .tt,html body 
 @media (prefers-reduced-motion:reduce){.zadx #zst .n text{animation:none;stroke-dashoffset:0;fill-opacity:.3;stroke-opacity:0}}
 /* ===== 17/12: إخفاء رقم الموديل من صفحة المنتج ===== */
 .product-sku-wrapper{display:none!important}
+/* ===== 17/12: بيانات شهادة التوثيق بنص واضح + زر التحقق الرسمي ===== */
+#zcert .zc-b{max-height:92vh;overflow:auto}
+#zcert .zc-d{margin:14px 16px 10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-family:'Alexandria',sans-serif}
+#zcert .zc-d div{background:#F7F3EC;border:1px solid #E8DFD2;border-radius:12px;padding:9px 12px}
+#zcert .zc-d dt{font-size:11.5px;font-weight:600;color:#7a827c;margin:0 0 3px}
+#zcert .zc-d dd{margin:0;font-size:15px;font-weight:800;color:#2E3A33;letter-spacing:.3px}
+#zcert .zc-d div.ok dd{color:#2f7a45}
+#zcert .zc-v{display:block;margin:4px 16px 4px;padding:12px 14px;border-radius:12px;background:#425548;color:#fff!important;text-align:center;font:800 14px 'Alexandria',sans-serif;text-decoration:none}
+#zcert .zc-n{margin:4px 16px 12px;text-align:center;font:600 12px 'Alexandria',sans-serif;color:#7a827c}
+#zcert .zc-i{display:block;margin:0 16px 16px}
+#zcert .zc-i img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #eee}
+@media (max-width:520px){#zcert .zc-d{grid-template-columns:1fr}}
