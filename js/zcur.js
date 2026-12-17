@@ -253,9 +253,13 @@
     var g=document.querySelector('#zpf a.bn');if(g&&!g.__zg){g.__zg=1;g.setAttribute('href','#zkh');g.addEventListener('click',function(e){var t=document.getElementById('zkh')||document.getElementById('zk-bnd');if(!t)return;e.preventDefault();e.stopPropagation();var y=t.getBoundingClientRect().top+pageYOffset-90;try{scrollTo({top:y,behavior:'smooth'})}catch(x){scrollTo(0,y)}},true)}}
   /* عامة: إخفاء رابط العروض الفاضي، شارة السلة 00، رقم الموديل، صندوق «لا توجد تقييمات»، تكرار اسم المتجر في العنوان */
   function tidy(){[].forEach.call(document.querySelectorAll('#zh a[data-t="العروض"],#zh .zhdr a'),function(a){if(/^\s*(العروض|Offers)/.test(a.textContent)||a.getAttribute('data-t')==='العروض')a.style.setProperty('display','none','important')});
-    [].forEach.call(document.querySelectorAll('#zh button.zhc i'),function(i){var v=i.textContent.trim();i.style.visibility=(/^0*$/.test(v))?'hidden':''});
+    [].forEach.call(document.querySelectorAll('#zh button.zhc i'),function(i){var v=i.textContent.trim();i.style.visibility=(/^[0\u0660]*$/.test(v))?'hidden':''});
     [].forEach.call(document.querySelectorAll('.product-sku'),function(e){var r=e.parentElement;if(r&&r.children.length<=3&&r.textContent.length<90)r.style.setProperty('display','none','important')});
     [].forEach.call(document.querySelectorAll('salla-comments'),function(c){if(c.querySelector('.s-comments-placeholder')&&!c.querySelector('.s-comments-item,.comment-item,[class*="comment-item"]'))c.style.setProperty('display','none','important')});
+    /* الأسعار دايما بأرقام 123 وبنفس رمز العملة في كل الصفحات */
+    try{var PS='[class*="price"],[class*="Price"],[class*="total"],.s-cart-summary,salla-cart-summary,.sticky-product-bar,.s-product-options-wrapper,salla-product-options,#zh button.zhc i,.cart-item,salla-cart-item';
+      [].forEach.call(document.querySelectorAll(PS),function(r){if(r.closest('textarea,input,script,style'))return;var w=document.createTreeWalker(r,4),n;while(n=w.nextNode()){var v=n.nodeValue;if(!/[\u0660-\u0669\u066B\u066C]|£UK|UK£/.test(v))continue;
+        v=v.replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/\u066B/g,'.').replace(/\u066C/g,',').replace(/(\d),(\d{2})(?!\d)/g,'$1.$2').replace(/£UK|UK£/g,'£');if(v!==n.nodeValue)n.nodeValue=v}})}catch(e){}
     var t=document.title;var m=t.match(/^(.*?)( - (Zaad Al-Daif|زاد الضيف))\2+$/);if(m)document.title=m[1]+m[2]}
   function run(){try{cards()}catch(e){}try{social()}catch(e){}try{bnr()}catch(e){}try{flt()}catch(e){}try{btns()}catch(e){}try{tidy()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
