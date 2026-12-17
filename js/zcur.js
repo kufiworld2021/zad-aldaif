@@ -319,8 +319,7 @@
     try{enImg()}catch(e){}
     [].forEach.call(document.querySelectorAll('#zadx-05 .it svg.n'),function(sv,i){if(sv.__zn)return;var p=sv.querySelector('path');if(!p)return;sv.__zn=1;
       var its=[].slice.call(document.querySelectorAll('#zadx-05 .it'));var k=its.indexOf(sv.closest('.it'))+1||i+1;var cs=getComputedStyle(p);
-      var t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','50');t.setAttribute('y','86');t.setAttribute('text-anchor','middle');t.setAttribute('font-family','Alexandria, sans-serif');t.setAttribute('font-weight','900');t.setAttribute('font-size','104');
-      t.setAttribute('fill',cs.fill);t.setAttribute('stroke',cs.stroke);t.setAttribute('stroke-width',p.getAttribute('stroke-width')||cs.strokeWidth||'0');if(p.getAttribute('opacity'))t.setAttribute('opacity',p.getAttribute('opacity'));if(p.getAttribute('fill-opacity'))t.setAttribute('fill-opacity',p.getAttribute('fill-opacity'));
+      var t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','50');t.setAttribute('y','88');t.setAttribute('text-anchor','middle');t.setAttribute('font-family','Alexandria, sans-serif');t.setAttribute('font-weight','900');
       t.textContent=String(k);[].forEach.call(sv.querySelectorAll('path'),function(q){q.style.display='none'});sv.setAttribute('viewBox','0 0 100 100');sv.appendChild(t)});
     [].forEach.call(document.querySelectorAll('a.cta'),function(a){var tx=a.closest('.tx');if(!tx)return;var h=tx.querySelector('h2');var b=h&&h.querySelector('b');
       if(h&&b&&/^\s*Prayer chair\s*$/.test(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.nodeValue:'')&&/^Foldable$/.test(b.textContent.trim())){h.firstChild.nodeValue='Foldable ';b.textContent='prayer chair'}

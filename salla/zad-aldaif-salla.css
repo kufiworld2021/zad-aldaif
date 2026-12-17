@@ -1046,3 +1046,6 @@ html body .zadx .zt,html body .zadx .zpg .tt,html body .zadx #zab .tt,html body 
 /* ===== 17/12 ب: روابط مهمة بدون فراغ + شارة 24 ساعة في الإنجليزي ما تغطي أول رسالة ===== */
 #zft .lk{align-content:start!important;align-items:start!important}
 .zk-chat[dir=ltr] .zk-c24{top:auto!important;bottom:20%!important}
+/* ===== 17/12: أرقام الخطوات بالإنجليزي 1 2 3 بنفس ستايل وحركة الأرقام العربية ===== */
+.zadx #zst .n text{font:700 108px 'Alexandria',sans-serif;fill:rgb(63,107,76);fill-opacity:0;stroke:rgb(63,107,76);stroke-width:1.6;stroke-opacity:.7;stroke-linejoin:round;stroke-dasharray:560;stroke-dashoffset:560;animation:zstDraw 6.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.zadx #zst .n text{animation:none;stroke-dashoffset:0;fill-opacity:.3;stroke-opacity:0}}
