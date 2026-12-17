@@ -245,7 +245,10 @@
       var nb=up?(up+(e.id==='zcb'?0:e.__zb0-(innerWidth<=760?12:20)+ (e.id==='zcb'?0:0))):e.__zb0;if(e.id!=='zcb'&&up)nb=up+((e.__zb0||54)-12);
       e.style.setProperty('bottom',Math.round(nb)+'px','important');e.style.setProperty('transition','bottom .25s')})}
   window.addEventListener('scroll',function(){flt()},{passive:true});window.addEventListener('resize',flt);setInterval(flt,1500);
-  function run(){try{cards()}catch(e){}try{social()}catch(e){}try{bnr()}catch(e){}try{flt()}catch(e){}}
+  /* زر «تواصل معنا» يفتح واتساب، وزر «اختر هديتك» ينزل لمنتجاتنا */
+  function btns(){var c=document.querySelector('#zct a.bt');if(c&&!c.getAttribute('href')){c.setAttribute('href','https://wa.me/966598995024');c.setAttribute('target','_blank');c.setAttribute('rel','noopener')}
+    var g=document.querySelector('#zpf a.bn');if(g&&!g.__zg){g.__zg=1;g.setAttribute('href','#zkh');g.addEventListener('click',function(e){var t=document.getElementById('zkh')||document.getElementById('zk-bnd');if(!t)return;e.preventDefault();e.stopPropagation();var y=t.getBoundingClientRect().top+pageYOffset-90;try{scrollTo({top:y,behavior:'smooth'})}catch(x){scrollTo(0,y)}},true)}}
+  function run(){try{cards()}catch(e){}try{social()}catch(e){}try{bnr()}catch(e){}try{flt()}catch(e){}try{btns()}catch(e){}}
   var tm=0;function later(){clearTimeout(tm);tm=setTimeout(run,200)}
   if(document.readyState!=='loading')run();
   document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
