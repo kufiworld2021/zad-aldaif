@@ -231,7 +231,8 @@
   },true);
   /* رابط يوتيوب في تابعنا */
   function social(){[].forEach.call(document.querySelectorAll('#zft .sc a'),function(a){var t=(a.getAttribute('title')||'')+(a.getAttribute('aria-label')||'');
-    if(/يوتيوب|youtube/i.test(t)&&!a.getAttribute('href')){a.setAttribute('href','https://www.youtube.com/@zaadAlDaif');a.setAttribute('target','_blank');a.setAttribute('rel','noopener')}})}
+    if(/يوتيوب|youtube/i.test(t)&&!a.getAttribute('href')){a.setAttribute('href','https://www.youtube.com/@zaadAlDaif');a.setAttribute('target','_blank');a.setAttribute('rel','noopener')}
+    if(/فيسبوك|facebook/i.test(t)&&!a.getAttribute('href')){a.setAttribute('href','https://www.facebook.com/profile.php?id=61597191981086');a.setAttribute('target','_blank');a.setAttribute('rel','noopener')}})}
   /* أزرار بنرات الواجهة تفتح صفحة المنتج */
   var BN=[[/متحرك|wheelchair/i,'/كرسي-متحرك/p247392077'],[/كرسي|chair/i,'/كرسي-صلاة-قابل-للطي/p1020385356'],[/مصحف|مصاحف|قرآن|quran/i,'/قرآن-كريم/p2144730949'],[/سجاد|rug/i,'/سجادة-صلاة/p463420743'],[/عمرة|إحرام|احرام|umrah|ihram/i,'/طقم-إحرام/p1486554702'],[/وجب|meal/i,'/وجبة/p571002948'],[/مستلزمات|essential|suppl/i,'/مستلزمات-الحجاج/p1660205379'],[/مظل|umbrella/i,'/مظلة-الحاج/p288332354'],[/تمر|date/i,'/تمر-الضيافة/p1344516475'],[/ماء|water/i,'/سقيا-ماء/p880309113']];
   function bnr(){[].forEach.call(document.querySelectorAll('a.cta'),function(a){if(a.getAttribute('href')&&a.__zb)return;var box=a.closest('.tx')||a.parentElement;var sl=box&&box.parentElement;
