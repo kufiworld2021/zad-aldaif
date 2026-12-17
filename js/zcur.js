@@ -311,7 +311,12 @@
   function arrow(svg){var ps=svg.querySelectorAll('path,polyline');for(var i=0;i<ps.length;i++){var d=(ps[i].getAttribute('d')||ps[i].getAttribute('points')||'').replace(/,/g,' ');if(ARW.test(d))return true}return false}
   var PAYX='[class*="apple"],[class*="Apple"],salla-apple-pay,salla-quick-buy,[class*="quick-buy"],[class*="payment"],.s-payments-list';
   /* إصلاحات الإنجليزي: أرقام الخطوات 1 2 3، عناوين البنرات، زر الكرسي المتحرك، العداد − 1 + */
+  /* صور البكجات في سلة (صفحة المنتج والكروت): نسخة إنجليزية بدل الصورة اللي فيها كلام عربي */
+  var ENIMG={'d79fb88f-4ab8-48bc-9e14-5dd5a9215f85':'zad-noor','9a1b5ede-3b5a-485b-8152-ac0f51232c74':'zad-ihsan','f6712f06-e76b-41ff-b2f8-58d07091444b':'zad-ataa','c7aa328b-6f5c-48a1-9a28-3b2a80e8bee6':'zad-joud','b2637aef-3556-408a-be27-bd494d6e5fd7':'zad-baraka'};
+  var ENB='https://kufiworld2021.github.io/zad-aldaif/img/bundles/en/';
+  function enImg(){[].forEach.call(document.querySelectorAll('img[src*="cdn.salla.sa"],a[href*="cdn.salla.sa"]'),function(e){var at=e.tagName==='A'?'href':'src';var v=e.getAttribute(at)||'';var m=v.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/);if(m&&ENIMG[m[1]]){e.setAttribute(at,ENB+ENIMG[m[1]]+'.jpg?v=1');if(e.tagName==='IMG')e.removeAttribute('srcset')}})}
   function enFix(){
+    try{enImg()}catch(e){}
     [].forEach.call(document.querySelectorAll('#zadx-05 .it svg.n'),function(sv,i){if(sv.__zn)return;var p=sv.querySelector('path');if(!p)return;sv.__zn=1;
       var its=[].slice.call(document.querySelectorAll('#zadx-05 .it'));var k=its.indexOf(sv.closest('.it'))+1||i+1;var cs=getComputedStyle(p);
       var t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','50');t.setAttribute('y','86');t.setAttribute('text-anchor','middle');t.setAttribute('font-family','Alexandria, sans-serif');t.setAttribute('font-weight','900');t.setAttribute('font-size','104');
