@@ -303,6 +303,7 @@
   function pass(){if(busy)return;busy=1;try{head();
     [].forEach.call(document.querySelectorAll('[dir="rtl"]'),function(e){if(e===H||e.closest('#zmq'))return;e.setAttribute('dir','ltr')});
     [].forEach.call(document.querySelectorAll('[lang="ar"]'),function(e){e.setAttribute('lang','en')});
+    [].forEach.call(document.querySelectorAll('apple-pay-button,[locale^="ar"]'),function(e){if(/^ar/i.test(e.getAttribute('locale')||'')||/^ar/i.test(e.getAttribute('lang')||'')){e.setAttribute('locale','en-US');e.setAttribute('lang','en-US')}});
     var els=document.querySelectorAll('body *');
     for(var i=0;i<els.length;i++){var e=els[i];if(e.closest('#zmq,svg'))continue;var cs=getComputedStyle(e);
       if(cs.direction==='rtl'&&!/^(INPUT|TEXTAREA)$/.test(e.tagName))e.style.setProperty('direction','ltr','important');
